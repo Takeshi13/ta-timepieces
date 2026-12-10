@@ -1,0 +1,490 @@
+[
+ {
+  "slug": "tissot-prx-t137-410",
+  "ref": "T137.410.11.041.00",
+  "php": 34500,
+  "eur": 495,
+  "brand": "Tissot",
+  "name": "Tissot PRX 40mm Quartz T137.410.11.041.00",
+  "model": "PRX 40mm Quartz",
+  "card_spec": "Blue dial · 40mm · Swiss quartz · Steel integrated bracelet · Date",
+  "images": [
+   {
+    "src": "assets/tissot-prx.webp",
+    "kind": "cut",
+    "w": 750,
+    "h": 1196,
+    "alt": "Tissot PRX 40mm Quartz T137.410.11.041.00, front"
+   },
+   {
+    "src": "assets/tissot-prx-2.webp",
+    "kind": "cut fill",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Tissot PRX 40mm Quartz T137.410.11.041.00, angled three-quarter view"
+   },
+   {
+    "src": "assets/tissot-prx-3.webp",
+    "kind": "scene",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Tissot PRX 40mm Quartz T137.410.11.041.00, lifestyle shot, front"
+   },
+   {
+    "src": "assets/tissot-prx-4.webp",
+    "kind": "scene",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Tissot PRX 40mm Quartz T137.410.11.041.00, lifestyle shot, three-quarter view"
+   },
+   {
+    "src": "assets/tissot-prx-5.webp",
+    "kind": "scene",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Tissot PRX 40mm Quartz T137.410.11.041.00, side profile with crown"
+   }
+  ],
+  "dep_php": [
+   10350,
+   17250
+  ],
+  "dep_eur": [
+   149,
+   248
+  ],
+  "desc": "The PRX 40mm Quartz is Tissot's modern take on its 1978 quartz original: a slim tonneau-shaped 316L steel case with an integrated bracelet, a blue dial with nickel-plated indexes and hands, a sapphire crystal and a Swiss Made quartz movement.",
+  "specs": [
+   [
+    "Reference",
+    "T137.410.11.041.00"
+   ],
+   [
+    "Case size",
+    "40 mm"
+   ],
+   [
+    "Thickness",
+    "10.4 mm"
+   ],
+   [
+    "Case material",
+    "316L stainless steel"
+   ],
+   [
+    "Crystal",
+    "Sapphire"
+   ],
+   [
+    "Movement",
+    "Swiss Made quartz, 3 hands, end-of-battery-life indicator"
+   ],
+   [
+    "Water resistance",
+    "10 bar (100 m)"
+   ],
+   [
+    "Bracelet",
+    "316L stainless steel, quick-change system, butterfly clasp with push-buttons"
+   ],
+   [
+    "Lug width",
+    "12 mm"
+   ]
+  ],
+  "sources": [
+   "https://www.tissotwatches.com/de-de/T1374101104100.html (official brand page)"
+  ],
+  "og_image": "assets/og-tissot-prx-t137-410.jpg"
+ },
+ {
+  "slug": "seiko-5-srpd55",
+  "ref": "SRPD55K1",
+  "php": 28000,
+  "eur": 400,
+  "brand": "Seiko",
+  "name": "Seiko 5 Sports SRPD55K1",
+  "model": "5 Sports SRPD55K1 (SKX series)",
+  "card_spec": "Black dial and bezel · 42.5mm · Automatic 4R36 · Steel bracelet · Day-date",
+  "images": [
+   {
+    "src": "assets/seiko-srpd55.webp",
+    "kind": "cut",
+    "w": 857,
+    "h": 1200,
+    "alt": "Seiko 5 Sports SRPD55K1, front"
+   },
+   {
+    "src": "assets/seiko-srpd55-2.webp",
+    "kind": "scene",
+    "w": 1000,
+    "h": 1000,
+    "alt": "Seiko 5 Sports SRPD55K1, lifestyle shot on a desk"
+   },
+   {
+    "src": "assets/seiko-srpd55-3.webp",
+    "kind": "scene",
+    "w": 1000,
+    "h": 1000,
+    "alt": "Seiko 5 Sports SRPD55K1, lifestyle shot with outdoor gear"
+   }
+  ],
+  "dep_php": [
+   8400,
+   14000
+  ],
+  "dep_eur": [
+   120,
+   200
+  ],
+  "desc": "The Seiko 5 Sports SRPD55K1 is an automatic diver-style watch with a black dial and a unidirectional rotating bezel. It runs on the Seiko 4R36 movement, shows day and date, and has LumiBrite on the hands and indexes.",
+  "specs": [
+   [
+    "Reference",
+    "SRPD55K1"
+   ],
+   [
+    "Case size",
+    "42.5 mm (lug to lug 46.0 mm)"
+   ],
+   [
+    "Thickness",
+    "13.4 mm"
+   ],
+   [
+    "Case material",
+    "Stainless steel"
+   ],
+   [
+    "Crystal",
+    "Hardlex"
+   ],
+   [
+    "Movement",
+    "Caliber 4R36, automatic with manual winding, 24 jewels, day/date"
+   ],
+   [
+    "Water resistance",
+    "10 bar"
+   ],
+   [
+    "Clasp",
+    "Three-fold clasp with secure lock, push-button release"
+   ],
+   [
+    "Lug width",
+    "22 mm"
+   ],
+   [
+    "Power reserve",
+    "Approx. 41 hours"
+   ],
+   [
+    "Magnetic resistance",
+    "4,800 A/m"
+   ],
+   [
+    "Case back",
+    "See-through, screw-down"
+   ]
+  ],
+  "sources": [
+   "https://www.seikowatches.com/global-en/products/5sports/srpd55 (official brand page)",
+   "https://www.seikowatches.com/de-de/products/5sports/srpd55 (official brand page, German)"
+  ],
+  "og_image": "assets/og-seiko-5-srpd55.jpg"
+ },
+ {
+  "slug": "junghans-milano-solar-14-4061-44",
+  "ref": "14/4061.44",
+  "php": 43000,
+  "eur": 615,
+  "brand": "Junghans",
+  "name": "Junghans Milano Solar 14/4061.44",
+  "model": "Milano Solar",
+  "card_spec": "Black dial · 37mm · Solar quartz J622.10 · Milanese mesh · Date",
+  "images": [
+   {
+    "src": "assets/junghans-milano.webp",
+    "kind": "cut",
+    "w": 682,
+    "h": 1200,
+    "alt": "Junghans Milano Solar 14/4061.44, front"
+   },
+   {
+    "src": "assets/junghans-milano-2.webp",
+    "kind": "cut",
+    "w": 649,
+    "h": 1200,
+    "alt": "Junghans Milano Solar 14/4061.44, angled view on mesh bracelet"
+   },
+   {
+    "src": "assets/junghans-milano-3.webp",
+    "kind": "cut",
+    "w": 580,
+    "h": 1013,
+    "alt": "Junghans Milano Solar 14/4061.44, caseback"
+   }
+  ],
+  "dep_php": [
+   12900,
+   21500
+  ],
+  "dep_eur": [
+   185,
+   308
+  ],
+  "desc": "The Junghans Milano Solar 14/4061.44 is a slim, understated dress watch. Solar cells behind the black glass dial power the J622.10 quartz movement with up to four months of reserve in the dark, and a steel Milanese mesh bracelet completes the look.",
+  "specs": [
+   [
+    "Reference",
+    "14/4061.44"
+   ],
+   [
+    "Case size",
+    "37.0 mm"
+   ],
+   [
+    "Thickness",
+    "7.5 mm"
+   ],
+   [
+    "Case material",
+    "Stainless steel"
+   ],
+   [
+    "Crystal",
+    "Sapphire"
+   ],
+   [
+    "Movement",
+    "Solar quartz, caliber J622.10, hours, minutes, seconds, date at 6 o'clock"
+   ],
+   [
+    "Water resistance",
+    "5 bar (50 m)"
+   ],
+   [
+    "Bracelet",
+    "Stainless steel Milanese mesh with safety clasp"
+   ],
+   [
+    "Lug width",
+    "20 mm"
+   ],
+   [
+    "Power reserve",
+    "Up to 4 months in the dark"
+   ]
+  ],
+  "sources": [
+   "https://www.hungeling.de/junghans/junghans-milano-solar-14/4061.44.html (authorised retailer)",
+   "https://juwelier-schick.de/Milano-Solar/14-4061.44 (authorised retailer)",
+   "https://zeitjuwel.de/products/junghans-milano-solar-14-4061-44 (authorised retailer)",
+   "https://juwelier-maximilian.de/14-4061.44-Milano-Solar (authorised retailer, power reserve and caliber cross-check)"
+  ],
+  "og_image": "assets/og-junghans-milano-solar-14-4061-44.jpg"
+ },
+ {
+  "slug": "hamilton-khaki-field-h70605540",
+  "ref": "H70605540",
+  "php": 65000,
+  "eur": 935,
+  "brand": "Hamilton",
+  "name": "Hamilton Khaki Field Auto 42mm H70605540",
+  "model": "Khaki Field Auto 42mm",
+  "card_spec": "Blue dial · Brown leather · Automatic H-10 · 80h reserve · Date",
+  "images": [
+   {
+    "src": "assets/hamilton-khaki.webp",
+    "kind": "cut",
+    "w": 709,
+    "h": 1200,
+    "alt": "Hamilton Khaki Field Auto 42mm H70605540, front"
+   },
+   {
+    "src": "assets/hamilton-khaki-2.webp",
+    "kind": "cut",
+    "w": 1200,
+    "h": 752,
+    "alt": "Hamilton Khaki Field Auto 42mm H70605540, angled view with strap"
+   },
+   {
+    "src": "assets/hamilton-khaki-3.webp",
+    "kind": "cut fill",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Hamilton Khaki Field Auto 42mm H70605540, caseback"
+   },
+   {
+    "src": "assets/hamilton-khaki-4.webp",
+    "kind": "scene",
+    "w": 1000,
+    "h": 1000,
+    "alt": "Hamilton Khaki Field Auto 42mm H70605540, dial close-up"
+   }
+  ],
+  "dep_php": [
+   19500,
+   32500
+  ],
+  "dep_eur": [
+   281,
+   468
+  ],
+  "desc": "The Khaki Field Auto 42mm is inspired by Hamilton's original soldiers' watch. A navy sunray dial with a snailed hour ring sits in a 42mm steel case, driven by the H-10 automatic caliber with up to 80 hours of power reserve and a Nivachron hairspring.",
+  "specs": [
+   [
+    "Reference",
+    "H70605540"
+   ],
+   [
+    "Case size",
+    "42 mm (lug to lug 53 mm)"
+   ],
+   [
+    "Thickness",
+    "11 mm"
+   ],
+   [
+    "Case material",
+    "Stainless steel"
+   ],
+   [
+    "Crystal",
+    "Sapphire"
+   ],
+   [
+    "Movement",
+    "Caliber H-10, automatic, 3 hands with date, Nivachron hairspring"
+   ],
+   [
+    "Water resistance",
+    "10 bar (100 m)"
+   ],
+   [
+    "Strap",
+    "Brown leather, pin buckle"
+   ],
+   [
+    "Lug width",
+    "22 mm"
+   ],
+   [
+    "Power reserve",
+    "80 hours"
+   ],
+   [
+    "Case back",
+    "Open (see-through)"
+   ]
+  ],
+  "sources": [
+   "https://www.hamiltonwatch.com/de-de/h70605540-khaki-field-auto.html (official brand page, fetched with WebFetch)",
+   "https://www.hamiltonwatch.com/en-int/h70605540-khaki-field-auto.html (official brand page, English, via web search)",
+   "https://shoshanyjewelers.com/products/hamilton-khaki-field-auto-42mm-h70605540 and https://lamaisonmonaco.com/en/products/hamilton-khaki-field-auto-42mm-h70605540 (retailers, cross-check of steel, sapphire, H-10, 80 h, 100 m, leather)"
+  ],
+  "og_image": "assets/og-hamilton-khaki-field-h70605540.jpg"
+ },
+ {
+  "slug": "seiko-speedtimer-ssc961",
+  "ref": "SSC961P1",
+  "php": 67500,
+  "eur": 965,
+  "brand": "Seiko",
+  "name": "Seiko Prospex Speedtimer SSC961P1",
+  "model": "Prospex Speedtimer Solar Chronograph",
+  "card_spec": "White panda dial · 39mm · Solar V192 · Steel bracelet · Chronograph and tachymeter · 2026 release",
+  "images": [
+   {
+    "src": "assets/seiko-ssc961.webp",
+    "kind": "cut",
+    "w": 819,
+    "h": 1200,
+    "alt": "Seiko Prospex Speedtimer SSC961P1, front"
+   },
+   {
+    "src": "assets/seiko-ssc961-2.webp",
+    "kind": "scene",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Seiko Prospex Speedtimer SSC961P1, lifestyle campaign shot"
+   },
+   {
+    "src": "assets/seiko-ssc961-3.webp",
+    "kind": "cut fill",
+    "w": 1100,
+    "h": 1100,
+    "alt": "Seiko Prospex Speedtimer SSC961P1, angled close-up on bracelet"
+   }
+  ],
+  "dep_php": [
+   20250,
+   33750
+  ],
+  "dep_eur": [
+   290,
+   483
+  ],
+  "desc": "The Seiko Prospex Speedtimer SSC961P1 is a solar chronograph with a white panda dial in a 39 mm case. It is powered by the V192 solar caliber with about six months of reserve on a full charge, and has a domed sapphire crystal, tachymeter scale and a 60-minute chronograph in 1/5-second steps.",
+  "specs": [
+   [
+    "Reference",
+    "SSC961P1"
+   ],
+   [
+    "Case size",
+    "39.0 mm (lug to lug 45.5 mm)"
+   ],
+   [
+    "Thickness",
+    "13.3 mm"
+   ],
+   [
+    "Case material",
+    "Stainless steel, partly carbon-titanium coated"
+   ],
+   [
+    "Crystal",
+    "Domed sapphire with inner anti-reflective coating"
+   ],
+   [
+    "Movement",
+    "Caliber V192, solar chronograph, accuracy ±15 seconds per month"
+   ],
+   [
+    "Functions",
+    "60-minute chronograph in 1/5-second steps, 24-hour hand, small seconds, date, tachymeter, power-reserve indicator"
+   ],
+   [
+    "Water resistance",
+    "10 bar"
+   ],
+   [
+    "Bracelet",
+    "Safety folding clasp, circumference 205 mm"
+   ],
+   [
+    "Lug width",
+    "20 mm"
+   ],
+   [
+    "Power reserve",
+    "About 6 months on a full charge"
+   ],
+   [
+    "Magnetic resistance",
+    "4,800 A/m"
+   ],
+   [
+    "Case back",
+    "Screw-down"
+   ]
+  ],
+  "sources": [
+   "https://www.seikowatches.com/de-de/products/prospex/ssc961 (official brand page)",
+   "https://www.seikoboutique.eu/de/de/prospex/11495-uhr-herren-prospex-speedtimer-solar-chronograph-ssc961p1.html (Seiko boutique; case-material wording differs, see notes)"
+  ],
+  "og_image": "assets/og-seiko-speedtimer-ssc961.jpg"
+ }
+]
