@@ -1,4 +1,4 @@
-# T&A Timepieces
+# Stilhaus
 
 Static watch catalog, version 6. The site root is this repository. Netlify publishes `.` with no build command (`netlify.toml`).
 
