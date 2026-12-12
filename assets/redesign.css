@@ -75,3 +75,10 @@ h1,h2,h3{color:#3B1418}
 .mission p,.mission li{color:#3B2A22!important;line-height:1.65}
 .mission ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;padding-left:20px}
 .contact{max-width:1160px;width:min(calc(100% - 40px),1160px);margin-inline:auto}
+/* Watch images on pure white, no two-tone */
+.watch-photo,.cc-track,.cc-slide,.hero-show,.hero-slide,.gallery-frame,.gallery-track,.gallery-slide,.thumb,.choice-card img{background:#fff!important}
+.watch-photo img,.cc-slide img,.hero-slide img,.gallery-slide img,.thumb img,.choice-card img{background:#fff!important}
+.story__chapter{background:#fff!important}
+.story--enhanced .story__stage{background:#fff!important}
+.story--enhanced .story__chapter{background:#fff!important}
+.story__chapter img{background:#fff!important}
