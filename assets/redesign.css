@@ -1,0 +1,50 @@
+/* StilHaus redesign 2026-12-12: cream / dark red, story stage, reveals. Loaded after site.css. */
+:root{--cream:#FAF5EC;--paper:#FFFDF7;--ink:#241611;--ink-soft:#5C4A3F;--muted:#6b584c;--red:#6E1423;--red-deep:#4A0E18;--brass:#A9824F;--line:#E7DAC8;--page:#FAF5EC;--radius:20px;--shadow:0 20px 50px rgb(74 14 24/.10)}
+body{background:var(--cream);color:var(--ink)}
+.nav{background:rgba(250,245,236,.92);border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,'Times New Roman',serif;font-size:24px;color:var(--red);letter-spacing:-.02em}
+.button{background:var(--red);color:#FFFDF7;box-shadow:0 10px 24px rgb(110 20 35/.18)}
+.button:hover{background:var(--red-deep)}
+.button.outline{background:transparent;color:var(--red);border-color:var(--red)}
+.hero{padding-top:56px}
+.hero h1,.catalog h2,.mission h2,.contact h2{font-family:Georgia,'Times New Roman',serif;color:var(--red);letter-spacing:-.03em}
+.hero h1{font-size:clamp(40px,7vw,76px)}
+.eyebrow{color:var(--brass)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+@media(hover:hover){.card{transition:transform .35s ease}.card:hover{transform:translateY(-4px)}.card img{transition:transform .5s ease}.card:hover img{transform:scale(1.03)}}
+.mission{background:var(--red);color:var(--cream);border-radius:28px;padding:clamp(32px,6vw,72px);margin-top:72px;margin-bottom:72px}
+.mission h2{color:var(--cream)}
+.contact{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(32px,6vw,64px);margin-bottom:72px}
+.footer{background:var(--red-deep);color:var(--cream)}
+.footer a{color:var(--cream)}
+/* Story stage: static stacked by default, enhanced by JS */
+.story{margin:24px auto;max-width:1160px;width:min(calc(100% - 40px),1160px)}
+.story__chapter{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;margin:16px 0;text-align:center}
+.story__chapter img{max-height:52vh;width:auto;max-width:100%;object-fit:contain}
+.story__kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--brass);font-weight:700}
+.story__title{font-family:Georgia,serif;color:var(--red);font-size:clamp(28px,5vw,52px);line-height:1.05;margin:8px 0}
+.story__body{color:var(--ink-soft);max-width:56ch;margin:0 auto}
+.story__buy{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.story__price{font-weight:700;color:var(--red);font-size:20px}
+.story--enhanced{width:100%;max-width:none;margin:0}
+.story--enhanced .story__runway{height:calc(100svh + 2*60svh)}
+.story--enhanced .story__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 38%,#FFFDF7 0,#FAF5EC 55%,#F1E4CF 100%);display:flex;align-items:center;justify-content:center}
+.story--enhanced .story__chapter{position:absolute;inset:0;background:transparent;border:0;border-radius:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 20px 28px;opacity:0;pointer-events:none;will-change:transform,opacity}
+.story--enhanced .story__chapter img{height:min(52svh,520px)}
+.story--enhanced .story__chapter.is-active{pointer-events:auto}
+.story__progress{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(280px,60vw);height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.story__progress i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+/* Reveals: finished state default, enhancement only */
+@supports (animation-timeline: view()){
+ @media (prefers-reduced-motion: no-preference){
+  .card,.mission,.contact{animation:sh-rise 1ms linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ }
+}
+@keyframes sh-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+html.js-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+html.js-reveal .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .story--enhanced .story__runway{height:auto}.story--enhanced .story__stage{position:static;height:auto}
+ .story--enhanced .story__chapter{position:static;opacity:1!important;pointer-events:auto}
+}

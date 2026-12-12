@@ -1,0 +1,165 @@
+[
+  {
+    "slug": "tissot-prx-t137-410",
+    "brand": "Tissot",
+    "model": "PRX 40mm Quartz",
+    "reference": "T137.410.11.041.00",
+    "tagline": "Blue dial \u00b7 40mm \u00b7 Swiss quartz",
+    "eur": 495,
+    "php": 34500,
+    "featured": true,
+    "images": [
+      "assets/tissot-prx.webp",
+      "assets/tissot-prx-2.webp",
+      "assets/tissot-prx-3.webp",
+      "assets/tissot-prx-4.webp"
+    ],
+    "name": "Tissot PRX 40mm Quartz",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Tissot PRX 40mm Quartz",
+        "body": "Blue dial \u00b7 40mm \u00b7 Swiss quartz. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  },
+  {
+    "slug": "seiko-5-srpd55",
+    "brand": "Seiko",
+    "model": "5 Sports",
+    "reference": "SRPD55K1",
+    "tagline": "Black dial \u00b7 42.5mm \u00b7 Automatic",
+    "eur": 400,
+    "php": 28000,
+    "images": [
+      "assets/seiko-srpd55.webp",
+      "assets/seiko-srpd55-2.webp",
+      "assets/seiko-srpd55-3.webp"
+    ],
+    "name": "Seiko 5 Sports",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Seiko 5 Sports",
+        "body": "Black dial \u00b7 42.5mm \u00b7 Automatic. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  },
+  {
+    "slug": "junghans-milano-solar-14-4061-44",
+    "brand": "Junghans",
+    "model": "Milano Solar",
+    "reference": "14/4061.44",
+    "tagline": "37mm \u00b7 Solar quartz \u00b7 Milanese mesh",
+    "eur": 615,
+    "php": 43000,
+    "images": [
+      "assets/junghans-milano.webp",
+      "assets/junghans-milano-2.webp",
+      "assets/junghans-milano-3.webp"
+    ],
+    "name": "Junghans Milano Solar",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Junghans Milano Solar",
+        "body": "37mm \u00b7 Solar quartz \u00b7 Milanese mesh. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  },
+  {
+    "slug": "hamilton-khaki-field-h70605540",
+    "brand": "Hamilton",
+    "model": "Khaki Field Auto 42mm",
+    "reference": "H70605540",
+    "tagline": "Blue dial \u00b7 42mm \u00b7 Automatic H-10",
+    "eur": 935,
+    "php": 65000,
+    "images": [
+      "assets/hamilton-khaki.webp",
+      "assets/hamilton-khaki-2.webp",
+      "assets/hamilton-khaki-3.webp",
+      "assets/hamilton-khaki-4.webp"
+    ],
+    "name": "Hamilton Khaki Field Auto 42mm",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Hamilton Khaki Field Auto 42mm",
+        "body": "Blue dial \u00b7 42mm \u00b7 Automatic H-10. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  },
+  {
+    "slug": "seiko-speedtimer-ssc961",
+    "brand": "Seiko",
+    "model": "Prospex Speedtimer",
+    "reference": "SSC961P1",
+    "tagline": "39mm \u00b7 Solar chronograph",
+    "eur": 965,
+    "php": 67500,
+    "images": [
+      "assets/seiko-ssc961.webp",
+      "assets/seiko-ssc961-2.webp",
+      "assets/seiko-ssc961-3.webp"
+    ],
+    "name": "Seiko Prospex Speedtimer",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Seiko Prospex Speedtimer",
+        "body": "39mm \u00b7 Solar chronograph. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  }
+]
