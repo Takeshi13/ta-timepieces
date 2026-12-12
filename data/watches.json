@@ -107,7 +107,7 @@
     "eur": 1112.5,
     "php": 77608,
     "images": [
-      "assets/certina-ds-action.webp"
+      "assets/certina-ds-action.svg"
     ],
     "name": "Certina DS Action Diver 38mm Powermatic 80",
     "story": [
@@ -137,7 +137,7 @@
     "eur": 1243.75,
     "php": 86764,
     "images": [
-      "assets/hamilton-ventura.webp"
+      "assets/hamilton-ventura.svg"
     ],
     "name": "Hamilton Ventura Quartz",
     "story": [
@@ -167,7 +167,7 @@
     "eur": 1123.75,
     "php": 78393,
     "images": [
-      "assets/moonswatch-snoopy.webp"
+      "assets/moonswatch-snoopy.svg"
     ],
     "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
     "story": [
