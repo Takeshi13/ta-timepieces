@@ -114,3 +114,17 @@ body::before{opacity:.5;background-image:radial-gradient(rgba(90,50,25,.10) .7px
 .chip[aria-pressed=true]::after{right:0}
 .filter-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a7b68;margin:18px 0 2px}
 @media(max-width:650px){.chips{gap:22px}.chip{font-size:14px}}
+
+/* Ask us contact menu */
+.buy-actions{align-items:flex-start;flex-wrap:wrap}
+.ask-us{position:relative;display:inline-block}
+.ask-us-toggle{border-radius:999px!important;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:8px}
+.ask-us-toggle span{font-size:18px;line-height:1;transition:transform .25s ease}
+.ask-us-toggle[aria-expanded=true] span{transform:rotate(180deg)}
+.ask-us-menu{position:absolute;z-index:30;top:calc(100% + 10px);left:0;width:min(280px,calc(100vw - 32px));padding:8px;background:rgba(255,253,247,.98);border:1px solid rgba(110,20,35,.16);border-radius:20px;box-shadow:0 24px 60px rgba(80,35,20,.20);backdrop-filter:blur(14px)}
+.ask-us-menu[hidden]{display:none}
+.ask-us-menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 15px;border-radius:14px;color:#2B1B14;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.ask-us-menu a:hover,.ask-us-menu a:focus-visible{background:rgba(110,20,35,.07);color:var(--red);transform:translateX(2px);outline:none}
+.ask-us-menu span{font-weight:650}
+.ask-us-menu small{color:#8A7466;font-size:12px;white-space:nowrap}
+@media(max-width:650px){.ask-us{flex:1}.ask-us-toggle{width:100%;justify-content:center}.ask-us-menu{left:50%;transform:translateX(-50%)}}
