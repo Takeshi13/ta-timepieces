@@ -23,3 +23,38 @@ var names={'tissot-prx-t137-410':'Tissot PRX 40mm Quartz T137.410.11.041.00','ju
 var slug=new URLSearchParams(window.location.search).get('watch');
 if(slug&&names[slug]){document.querySelectorAll('[data-reserve-whatsapp]').forEach(function(a){a.href='https://wa.me/639524111566?text='+encodeURIComponent('Hello, I would like to reserve the '+names[slug]+'.')})}
 })();
+
+/* Mobile reveal stagger + subtle hero parallax. No scroll chapters. */
+(function(){'use strict';
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)return;
+var mobile=window.matchMedia('(max-width: 820px)').matches;
+/* Stagger cards/sections on all sizes, stronger on mobile. Replace view-timeline with IO for stagger control. */
+if('IntersectionObserver' in window){
+ document.documentElement.classList.add('js-reveal');
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.10,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.card,.mission,.contact,.section-head,.trustbar,.faq-list details,.gallery-frame,.detail-layout').forEach(function(el,i){
+   el.classList.add('reveal');
+   el.style.setProperty('--reveal-delay',((i%3)*(mobile?90:60))+'ms');
+   io.observe(el);
+ });
+ /* Safety: reveal anything still hidden after 2.5s */
+ setTimeout(function(){document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add('is-in')})},2500);
+}
+/* Subtle hero parallax, mobile + desktop, rAF throttled */
+var hero=document.querySelector('.hero-show');
+if(hero){
+ var img=hero.querySelector('img'), ticking=false;
+ function update(){
+   ticking=false;
+   var r=hero.getBoundingClientRect();
+   if(r.bottom<0||r.top>window.innerHeight)return;
+   var p=(window.innerHeight-r.top)/(window.innerHeight+r.height); /* 0..1 */
+   var shift=(p-.5)*(mobile?14:10);
+   hero.style.transform='translateY('+shift.toFixed(1)+'px)';
+   if(img)img.style.transform='scale(1.04) translateY('+(-shift*.45).toFixed(1)+'px)';
+ }
+ window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+ update();
+}
+})();

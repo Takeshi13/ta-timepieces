@@ -201,3 +201,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
  body{padding-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.button,.watch-photo img{transition:none}}
+
+/* Mobile experience 2026-12-12l */
+@media(max-width:820px){
+ body{overflow-x:hidden}
+ .hero{padding:36px 0 28px}
+ .hero h1{font-size:clamp(44px,13vw,64px)}
+ .hero-show{border-radius:22px!important;will-change:transform}
+ .hero-show img{will-change:transform}
+ .card{border-radius:20px!important;-webkit-tap-highlight-color:transparent}
+ .card:active{transform:scale(.985);box-shadow:var(--shadow-soft)!important}
+ .button:active,.chip:active,.thumb:active{transform:scale(.97)}
+ .button{min-height:48px}
+ .chip{min-height:44px}
+ .nav-links{gap:14px;overflow-x:auto;scrollbar-width:none}
+ .nav-links::-webkit-scrollbar{display:none}
+ .sticky-bar{transform:translateY(0);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+ .sticky-bar.is-hidden{transform:translateY(110%);opacity:0;pointer-events:none}
+ .faq-list summary{padding:18px 18px;font-size:17px;min-height:52px}
+ .faq-list .answer{padding:0 18px 18px}
+ html.js-reveal .reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
+ html.js-reveal .reveal.is-in{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-show,.hero-show img,.card,.sticky-bar{transform:none!important;transition:none!important}
+ html.js-reveal .reveal{opacity:1!important;transform:none!important}
+}
+html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
