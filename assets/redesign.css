@@ -48,3 +48,12 @@ html.js-reveal .reveal.is-in{opacity:1;transform:none}
  .story--enhanced .story__runway{height:auto}.story--enhanced .story__stage{position:static;height:auto}
  .story--enhanced .story__chapter{position:static;opacity:1!important;pointer-events:auto}
 }
+
+/* Rich cozy background */
+body{background:radial-gradient(1200px 600px at 15% -5%,rgba(110,20,35,.14),transparent 60%),radial-gradient(1000px 500px at 90% 10%,rgba(190,140,70,.18),transparent 55%),linear-gradient(180deg,#FBF3E4 0%,#F6EBD8 45%,#EFE0C8 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(110,20,35,.06) 1px,transparent 1px);background-size:22px 22px;z-index:-1}
+.card{background:linear-gradient(180deg,#FFFDF8,#F8EEDC);box-shadow:0 18px 40px rgba(80,35,20,.14),0 2px 8px rgba(80,35,20,.08);border-color:rgba(110,20,35,.18)}
+.mission{background:linear-gradient(160deg,#5A0F1D,#7A1A2B);color:#FAF5EC;border-radius:24px;box-shadow:0 24px 50px rgba(90,15,29,.28)}
+.mission p,.mission li{color:#F3E7D3}
+h1,h2,h3{color:#3B1418}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
