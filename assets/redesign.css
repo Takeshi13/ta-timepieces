@@ -128,3 +128,13 @@ body::before{opacity:.5;background-image:radial-gradient(rgba(90,50,25,.10) .7px
 .ask-us-menu span{font-weight:650}
 .ask-us-menu small{color:#8A7466;font-size:12px;white-space:nowrap}
 @media(max-width:650px){.ask-us{flex:1}.ask-us-toggle{width:100%;justify-content:center}.ask-us-menu{left:50%;transform:translateX(-50%)}}
+
+/* Reserve Now contact menu */
+.ask-us-menu.menu-up{top:auto;bottom:calc(100% + 10px)}
+.ask-us-menu.menu-right{left:auto;right:0}
+.ask-us-menu.menu-center{left:50%;transform:translateX(-50%)}
+.nav .ask-us,.sticky-top .ask-us{flex:none}
+.nav .ask-us-toggle,.sticky-top .ask-us-toggle{width:auto}
+.cta .ask-us-menu a{background:transparent;color:#2B1B14;padding:13px 15px;border-radius:14px}
+.cta .ask-us-menu a:hover,.cta .ask-us-menu a:focus-visible{background:rgba(110,20,35,.07);color:var(--red)}
+@media(max-width:650px){.ask-us-menu.menu-right{left:auto;right:0;transform:none}.ask-us-menu.menu-center{left:50%;transform:translateX(-50%)}.card-actions .ask-us{flex:none}.card-actions .ask-us-toggle{width:auto}}
