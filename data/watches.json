@@ -4,7 +4,7 @@
     "brand": "Tissot",
     "model": "PRX 40mm Quartz",
     "reference": "T137.410.11.041.00",
-    "tagline": "Blue dial \u00b7 40mm \u00b7 Swiss quartz",
+    "tagline": "Blue dial · 40mm · Swiss quartz",
     "eur": 495,
     "php": 34500,
     "featured": true,
@@ -19,39 +19,7 @@
       {
         "kicker": "The dial",
         "title": "Tissot PRX 40mm Quartz",
-        "body": "Blue dial \u00b7 40mm \u00b7 Swiss quartz. Brand new, sourced in Europe."
-      },
-      {
-        "kicker": "The details",
-        "title": "Checked before it ships",
-        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
-      },
-      {
-        "kicker": "The reserve",
-        "title": "Reserved with a clear deposit",
-        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
-      }
-    ]
-  },
-  {
-    "slug": "seiko-5-srpd55",
-    "brand": "Seiko",
-    "model": "5 Sports",
-    "reference": "SRPD55K1",
-    "tagline": "Black dial \u00b7 42.5mm \u00b7 Automatic",
-    "eur": 400,
-    "php": 28000,
-    "images": [
-      "assets/seiko-srpd55.webp",
-      "assets/seiko-srpd55-2.webp",
-      "assets/seiko-srpd55-3.webp"
-    ],
-    "name": "Seiko 5 Sports",
-    "story": [
-      {
-        "kicker": "The dial",
-        "title": "Seiko 5 Sports",
-        "body": "Black dial \u00b7 42.5mm \u00b7 Automatic. Brand new, sourced in Europe."
+        "body": "Blue dial · 40mm · Swiss quartz. Brand new, sourced in Europe."
       },
       {
         "kicker": "The details",
@@ -70,7 +38,7 @@
     "brand": "Junghans",
     "model": "Milano Solar",
     "reference": "14/4061.44",
-    "tagline": "37mm \u00b7 Solar quartz \u00b7 Milanese mesh",
+    "tagline": "37mm · Solar quartz · Milanese mesh",
     "eur": 615,
     "php": 43000,
     "images": [
@@ -83,7 +51,7 @@
       {
         "kicker": "The dial",
         "title": "Junghans Milano Solar",
-        "body": "37mm \u00b7 Solar quartz \u00b7 Milanese mesh. Brand new, sourced in Europe."
+        "body": "37mm · Solar quartz · Milanese mesh. Brand new, sourced in Europe."
       },
       {
         "kicker": "The details",
@@ -102,7 +70,7 @@
     "brand": "Hamilton",
     "model": "Khaki Field Auto 42mm",
     "reference": "H70605540",
-    "tagline": "Blue dial \u00b7 42mm \u00b7 Automatic H-10",
+    "tagline": "Blue dial · 42mm · Automatic H-10",
     "eur": 935,
     "php": 65000,
     "images": [
@@ -116,7 +84,7 @@
       {
         "kicker": "The dial",
         "title": "Hamilton Khaki Field Auto 42mm",
-        "body": "Blue dial \u00b7 42mm \u00b7 Automatic H-10. Brand new, sourced in Europe."
+        "body": "Blue dial · 42mm · Automatic H-10. Brand new, sourced in Europe."
       },
       {
         "kicker": "The details",
@@ -131,24 +99,82 @@
     ]
   },
   {
-    "slug": "seiko-speedtimer-ssc961",
-    "brand": "Seiko",
-    "model": "Prospex Speedtimer",
-    "reference": "SSC961P1",
-    "tagline": "39mm \u00b7 Solar chronograph",
-    "eur": 965,
-    "php": 67500,
+    "slug": "certina-ds-action-diver-38-c0488071109100",
+    "brand": "Certina",
+    "model": "DS Action Diver 38mm Powermatic 80",
+    "reference": "C048.807.11.091.00",
+    "tagline": "Green dial · 38mm · Automatic Powermatic 80",
+    "eur": 1112.5,
+    "php": 77608,
     "images": [
-      "assets/seiko-ssc961.webp",
-      "assets/seiko-ssc961-2.webp",
-      "assets/seiko-ssc961-3.webp"
+      "assets/certina-ds-action.webp"
     ],
-    "name": "Seiko Prospex Speedtimer",
+    "name": "Certina DS Action Diver 38mm Powermatic 80",
     "story": [
       {
         "kicker": "The dial",
-        "title": "Seiko Prospex Speedtimer",
-        "body": "39mm \u00b7 Solar chronograph. Brand new, sourced in Europe."
+        "title": "Certina DS Action Diver 38mm Powermatic 80",
+        "body": "Green dial · 38mm · Automatic Powermatic 80. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  },
+  {
+    "slug": "hamilton-ventura-quartz-h24411732",
+    "brand": "Hamilton",
+    "model": "Ventura Quartz",
+    "reference": "H24411732",
+    "tagline": "Black dial · 32 × 50mm · Quartz",
+    "eur": 1243.75,
+    "php": 86764,
+    "images": [
+      "assets/hamilton-ventura.webp"
+    ],
+    "name": "Hamilton Ventura Quartz",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Hamilton Ventura Quartz",
+        "body": "Black dial · 32 × 50mm · Quartz. Brand new, sourced in Europe."
+      },
+      {
+        "kicker": "The details",
+        "title": "Checked before it ships",
+        "body": "Correct model, visible condition, packaging and serial documented with photos before dispatch."
+      },
+      {
+        "kicker": "The reserve",
+        "title": "Reserved with a clear deposit",
+        "body": "30% up to PHP 100,000, 50% above. Balance confirmed before shipping."
+      }
+    ]
+  },
+  {
+    "slug": "moonswatch-snoopy-s033w701l",
+    "brand": "Swatch x Omega",
+    "model": "MoonSwatch Mission to Earthphase Cold Moon Snoopy",
+    "reference": "S033W701L",
+    "tagline": "White dial · 42mm · Quartz chronograph",
+    "eur": 1123.75,
+    "php": 78393,
+    "images": [
+      "assets/moonswatch-snoopy.webp"
+    ],
+    "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
+    "story": [
+      {
+        "kicker": "The dial",
+        "title": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
+        "body": "White dial · 42mm · Quartz chronograph. Brand new, sourced in Europe."
       },
       {
         "kicker": "The details",
