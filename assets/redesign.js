@@ -4,7 +4,7 @@
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var saveData=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
 var watches=window.STILHAUS_WATCHES||[];
-function base(){return location.pathname.indexOf('/watches/')>-1||location.pathname.indexOf('/faq/')>-1||location.pathname.indexOf('/reserve/')>-1||location.pathname.indexOf('/terms/')>-1?'../':''}
+function base(){if(/\/watches\/[^/]+\//.test(location.pathname))return '../../';if(/\/(faq|reserve|terms)\//.test(location.pathname))return '../';return ''}
 function fmt(n,c){return c==='PHP'?'\u20B1'+Math.round(n).toLocaleString('en-US'):'\u20AC'+Math.round(n)}
 function currency(){try{var v=localStorage.getItem('ta-currency');if(v==='EUR'||v==='PHP')return v}catch(e){}return 'PHP'}
 function chapterHTML(w,ch,img,i){
