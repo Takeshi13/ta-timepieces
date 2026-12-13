@@ -45,3 +45,7 @@ img,svg,video{max-width:100%}
  body{padding-bottom:92px}
 }
 @media(max-width:420px){.trustbar{grid-template-columns:1fr}.nav-links{gap:2px 12px;font-size:13px}}
+.faq-wrap{width:min(820px,calc(100% - 40px));margin-inline:auto;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
+.faq-list summary{padding-left:20px!important;padding-right:20px!important}
+.faq-list .answer{padding-left:20px!important;padding-right:20px!important}
+@media(max-width:640px){.faq-wrap{width:calc(100% - 32px);padding-left:20px!important;padding-right:20px!important}.faq-list summary,.faq-list .answer{padding-left:16px!important;padding-right:16px!important}}
