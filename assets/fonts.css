@@ -49,3 +49,10 @@ img,svg,video{max-width:100%}
 .faq-list summary{padding-left:20px!important;padding-right:20px!important}
 .faq-list .answer{padding-left:20px!important;padding-right:20px!important}
 @media(max-width:640px){.faq-wrap{width:calc(100% - 32px);padding-left:20px!important;padding-right:20px!important}.faq-list summary,.faq-list .answer{padding-left:16px!important;padding-right:16px!important}}
+/* Font unification 2026-12-13m: DM Sans everywhere, identical card titles */
+html body,html body *:not(svg):not(svg *){font-family:'DM Sans',Inter,Arial,sans-serif!important}
+.card .model,.card h3,.card-body h3,.card-copy .model{font-size:22px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.02em!important;margin:0 0 6px!important;min-height:2.5em}
+.card .brand{font-size:11px!important;font-weight:700!important;letter-spacing:.16em!important;margin:0 0 6px!important}
+.card .spec{font-size:14px!important;line-height:1.55!important;min-height:3.1em;margin:0 0 8px!important}
+.card .price{font-size:18px!important;font-weight:700!important}
+@media(max-width:640px){.card .model,.card h3,.card-body h3{min-height:0}.card .spec{min-height:0}}
