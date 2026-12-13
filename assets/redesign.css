@@ -228,3 +228,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
  html.js-reveal .reveal{opacity:1!important;transform:none!important}
 }
 html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
+
+/* TA Stilhaus clothing-label logo */
+.logo{display:inline-flex;align-items:center;flex:none}.logo::after{display:none}.brand-logo{display:block;width:132px;height:44px;object-fit:contain;object-position:left center}
+.footer .wrap{gap:18px}.footer-logo{display:block;width:150px;height:64px;object-fit:contain;background:#FAF5EC;border-radius:6px;padding:4px;flex:none}
+@media(max-width:650px){.brand-logo{width:104px;height:38px}.footer-logo{width:132px;height:56px}}
