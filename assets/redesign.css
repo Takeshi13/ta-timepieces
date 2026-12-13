@@ -2,12 +2,12 @@
 :root{--cream:#FAF5EC;--paper:#FFFDF7;--ink:#241611;--ink-soft:#5C4A3F;--muted:#6b584c;--red:#6E1423;--red-deep:#4A0E18;--brass:#A9824F;--line:#E7DAC8;--page:#FAF5EC;--radius:20px;--shadow:0 20px 50px rgb(74 14 24/.10)}
 body{background:var(--cream);color:var(--ink)}
 .nav{background:rgba(250,245,236,.92);border-bottom:1px solid var(--line)}
-.logo{font-family:Georgia,'Times New Roman',serif;font-size:24px;color:var(--red);letter-spacing:-.02em}
+.logo{font-family:'DM Sans',Inter,Arial,sans-serif;font-size:24px;color:var(--red);letter-spacing:-.02em}
 .button{background:var(--red);color:#FFFDF7;box-shadow:0 10px 24px rgb(110 20 35/.18)}
 .button:hover{background:var(--red-deep)}
 .button.outline{background:transparent;color:var(--red);border-color:var(--red)}
 .hero{padding-top:56px}
-.hero h1,.catalog h2,.mission h2,.contact h2{font-family:Georgia,'Times New Roman',serif;color:var(--red);letter-spacing:-.03em}
+.hero h1,.catalog h2,.mission h2,.contact h2{font-family:'DM Sans',Inter,Arial,sans-serif;color:var(--red);letter-spacing:-.03em}
 .hero h1{font-size:clamp(40px,7vw,76px)}
 .eyebrow{color:var(--brass)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -51,7 +51,7 @@ h1,h2,h3{color:#3B1418}
 @media(max-width:700px){.watch-photo{aspect-ratio:1/1!important}.watch-photo img{padding:12px}}
 /* Mission/Vision/Goals: wide cream card like Contact */
 .mission{max-width:1160px!important;width:min(calc(100% - 40px),1160px);margin:56px auto!important;padding:clamp(28px,5vw,56px)!important;background:linear-gradient(180deg,#FFFDF8,#F8EEDC)!important;color:#241611!important;border:1px solid rgba(110,20,35,.18);border-radius:28px;box-shadow:0 18px 40px rgba(80,35,20,.12);text-align:left}
-.mission h2{font-family:Georgia,serif;color:#6E1423!important;font-size:clamp(26px,3.5vw,38px);margin:26px 0 8px}
+.mission h2{font-family:'DM Sans',Inter,Arial,sans-serif;color:#6E1423!important;font-size:clamp(26px,3.5vw,38px);margin:26px 0 8px}
 .mission h2:first-child{margin-top:0}
 .mission p,.mission li{color:#3B2A22!important;line-height:1.65}
 .mission ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;padding-left:20px}
@@ -98,7 +98,7 @@ body::before{opacity:.5;background-image:radial-gradient(rgba(90,50,25,.10) .7px
 @media(max-width:700px){.card:nth-child(even){transform:none}.hero::before{display:none}.hero{padding-top:40px}}
 .watch-photo{border-radius:6px 6px 0 0;background:#fff!important}
 .brand{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;color:var(--red)}
-.model,.card h3{font-family:Georgia,serif;color:#241611}
+.model,.card h3{font-family:'DM Sans',Inter,Arial,sans-serif;color:#241611}
 .price{font-weight:700;color:var(--red);font-size:18px}
 .mission,.contact{border-radius:6px;box-shadow:12px 12px 0 rgba(110,20,35,.10),0 20px 44px rgba(80,35,20,.12)}
 .footer{background:linear-gradient(160deg,#3D0A12,#5A0F1D)}
@@ -143,7 +143,7 @@ body::before{opacity:.5;background-image:radial-gradient(rgba(90,50,25,.10) .7px
 :root{--radius:20px;--shadow-soft:0 12px 34px rgba(80,35,20,.10),0 2px 8px rgba(80,35,20,.05);--shadow-hover:0 22px 48px rgba(80,35,20,.15),0 4px 12px rgba(80,35,20,.07);--line-soft:rgba(110,20,35,.11)}
 html{scroll-behavior:smooth}
 body{font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,.model{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.025em;line-height:1.08}
+h1,h2,h3,.model{font-family:'DM Sans',Inter,Arial,sans-serif;letter-spacing:-.025em;line-height:1.08}
 h2{font-size:clamp(34px,4.6vw,54px)}
 h3{font-size:clamp(20px,2.2vw,26px)}
 p{line-height:1.7}
@@ -187,7 +187,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 /* FAQ smooth accordion */
 .faq-list details,.faq-list .faq-item{border:1px solid var(--line-soft);border-radius:18px;background:rgba(255,253,247,.78);box-shadow:0 6px 20px rgba(80,35,20,.05);margin-bottom:12px;overflow:hidden;transition:box-shadow .25s ease,border-color .25s ease}
 .faq-list details[open]{box-shadow:var(--shadow-soft);border-color:rgba(110,20,35,.18)}
-.faq-list summary{cursor:pointer;padding:20px 22px;font-family:Georgia,serif;font-size:19px;color:#2B1B14;list-style:none;transition:color .2s ease}
+.faq-list summary{cursor:pointer;padding:20px 22px;font-family:'DM Sans',Inter,Arial,sans-serif;font-size:19px;color:#2B1B14;list-style:none;transition:color .2s ease}
 .faq-list summary::-webkit-details-marker{display:none}
 .faq-list summary:hover{color:var(--red)}
 .faq-list .answer{padding:0 22px 20px;color:#4A382C;line-height:1.7;animation:faq-in .32s ease}

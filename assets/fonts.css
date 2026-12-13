@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap');
+/* Font combo 1: Neue Montreal headings (commercial, not licensed here) approximated with DM Sans; DM Sans body. */
+:root{--font-body:'DM Sans',Inter,Arial,sans-serif;--font-heading:'DM Sans',Inter,Arial,sans-serif}
+html,body,button,input,select,textarea{font-family:var(--font-body)!important}
+h1,h2,h3,h4,.collection,.manifesto h2,.home-hero h1,.shop-head h1{font-family:var(--font-heading)!important;font-weight:600;letter-spacing:-.035em}
+h1 em,h2 em{font-style:italic;font-weight:500}
+.eyebrow,.brand{letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.grid{align-items:stretch!important}
+.card{display:flex!important;flex-direction:column;height:100%}
+.watch-photo{aspect-ratio:1/1!important;background:#fff!important;display:grid;place-items:center}
+.watch-photo img{width:100%;height:100%;object-fit:contain!important;background:#fff;padding:18px}
+.card-body{display:flex;flex-direction:column;flex:1}
+.card-body h3{min-height:2.6em;line-height:1.3}
+.card-body .price{margin-top:auto;padding-top:14px;font-weight:700}
+.card-actions{margin-top:12px}
+@media(max-width:640px){.card-body h3{min-height:0}.watch-photo img{padding:12px}}
