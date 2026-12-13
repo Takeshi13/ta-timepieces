@@ -39,7 +39,7 @@ if('IntersectionObserver' in window){
    io.observe(el);
  });
  /* Safety: reveal anything still hidden after 2.5s */
- var safety=setInterval(function(){var left=0;document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0){el.classList.add('is-in')}else{left++}});if(!left)clearInterval(safety)},700);
+ var safety=setInterval(function(){var left=0;document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.2&&r.bottom>0){el.classList.add('is-in')}else{left++}});if(!left)clearInterval(safety)},350);setTimeout(function(){document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('is-in')})},1800);window.addEventListener('pageshow',function(){document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('is-in')})});
 }
 /* Subtle hero parallax, mobile + desktop, rAF throttled */
 var hero=document.querySelector('.hero-show');
