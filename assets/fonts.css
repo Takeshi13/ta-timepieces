@@ -81,3 +81,11 @@ html body,html body *:not(svg):not(svg *){font-family:'DM Sans',Inter,Arial,sans
 .ask-us-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px}.ask-us-toggle span{display:inline-flex;align-items:center;justify-content:center;line-height:1!important;transform:translateY(-1px)}.ask-us-toggle[aria-expanded=true] span{transform:translateY(-1px) rotate(180deg)}
 
 .cc-arrow,.gallery-arrow{display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:50%!important;transform:translateY(-50%)!important;z-index:5;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 16px rgba(0,0,0,.16);cursor:pointer;font-size:22px;line-height:1}.cc-arrow.prev,.gallery-arrow.prev{left:10px!important;right:auto!important}.cc-arrow.next,.gallery-arrow.next{right:10px!important;left:auto!important}
+
+/* Card alignment + reserve chevron v20261213t */
+.card-copy,.card-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+.card .price{margin-top:auto!important}
+.card-actions{margin-top:12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px}
+.ask-us-toggle{line-height:1!important}
+.ask-us-toggle span{font-size:15px!important;line-height:1!important;height:1em;display:inline-flex!important;align-items:center!important;transform:translateY(-3px)!important}
+.ask-us-toggle[aria-expanded=true] span{transform:translateY(-3px) rotate(180deg)!important}
