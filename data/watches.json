@@ -5,8 +5,8 @@
     "model": "PRX 40mm Quartz",
     "reference": "T137.410.11.041.00",
     "tagline": "Blue dial · 40mm · Swiss quartz",
-    "eur": 495,
-    "php": 34500,
+    "eur": 434.5,
+    "php": 30311,
     "featured": true,
     "images": [
       "assets/tissot-prx.webp",
@@ -14,7 +14,9 @@
       "assets/tissot-prx-3.webp",
       "assets/tissot-prx-4.webp"
     ],
-    "name": "Tissot PRX 40mm Quartz"
+    "name": "Tissot PRX 40mm Quartz",
+    "deposit": 9093,
+    "depositPercent": 30
   },
   {
     "slug": "junghans-milano-solar-14-4061-44",
@@ -22,14 +24,16 @@
     "model": "Milano Solar",
     "reference": "14/4061.44",
     "tagline": "37mm · Solar quartz · Milanese mesh",
-    "eur": 615,
-    "php": 43000,
+    "eur": 539.0,
+    "php": 37601,
     "images": [
       "assets/junghans-milano.webp",
       "assets/junghans-milano-2.webp",
       "assets/junghans-milano-3.webp"
     ],
-    "name": "Junghans Milano Solar"
+    "name": "Junghans Milano Solar",
+    "deposit": 11280,
+    "depositPercent": 30
   },
   {
     "slug": "hamilton-khaki-field-h70605540",
@@ -37,15 +41,17 @@
     "model": "Khaki Field Auto 42mm",
     "reference": "H70605540",
     "tagline": "Blue dial · 42mm · Automatic H-10",
-    "eur": 935,
-    "php": 65000,
+    "eur": 819.5,
+    "php": 57168,
     "images": [
       "assets/hamilton-khaki.webp",
       "assets/hamilton-khaki-2.webp",
       "assets/hamilton-khaki-3.webp",
       "assets/hamilton-khaki-4.webp"
     ],
-    "name": "Hamilton Khaki Field Auto 42mm"
+    "name": "Hamilton Khaki Field Auto 42mm",
+    "deposit": 17150,
+    "depositPercent": 30
   },
   {
     "slug": "certina-ds-action-diver-38-c0488071109100",
@@ -53,12 +59,14 @@
     "model": "DS Action Diver 38mm Powermatic 80",
     "reference": "C048.807.11.091.00",
     "tagline": "Green dial · 38mm · Automatic Powermatic 80",
-    "eur": 1112.5,
-    "php": 77608,
+    "eur": 979.0,
+    "php": 68295,
     "images": [
       "assets/certina-ds-action.svg"
     ],
-    "name": "Certina DS Action Diver 38mm Powermatic 80"
+    "name": "Certina DS Action Diver 38mm Powermatic 80",
+    "deposit": 20489,
+    "depositPercent": 30
   },
   {
     "slug": "hamilton-ventura-quartz-h24411732",
@@ -66,12 +74,14 @@
     "model": "Ventura Quartz",
     "reference": "H24411732",
     "tagline": "Black dial · 32 × 50mm · Quartz",
-    "eur": 1243.75,
-    "php": 86764,
+    "eur": 1094.5,
+    "php": 76352,
     "images": [
       "assets/hamilton-ventura.svg"
     ],
-    "name": "Hamilton Ventura Quartz"
+    "name": "Hamilton Ventura Quartz",
+    "deposit": 22906,
+    "depositPercent": 30
   },
   {
     "slug": "moonswatch-snoopy-s033w701l",
@@ -79,11 +89,118 @@
     "model": "MoonSwatch Mission to Earthphase Cold Moon Snoopy",
     "reference": "S033W701L",
     "tagline": "White dial · 42mm · Quartz chronograph",
-    "eur": 1123.75,
-    "php": 78393,
+    "eur": 988.9,
+    "php": 68986,
     "images": [
       "assets/moonswatch-snoopy.svg"
     ],
-    "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy"
+    "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
+    "deposit": 20696,
+    "depositPercent": 30
+  },
+  {
+    "slug": "junghans-milano-solar-014-4062-00",
+    "brand": "Junghans",
+    "model": "Milano Solar Leather",
+    "reference": "014/4062.00",
+    "tagline": "Black dial · 37mm · Solar quartz · Leather strap",
+    "eur": 484.0,
+    "php": 33764,
+    "deposit": 10129,
+    "depositPercent": 30,
+    "images": [
+      "assets/junghans-milano-leather.svg"
+    ],
+    "name": "Junghans Milano Solar Leather"
+  },
+  {
+    "slug": "baltic-hms-002",
+    "brand": "Baltic",
+    "model": "HMS 002",
+    "reference": "HMS 002",
+    "tagline": "Silver sector dial · 38mm · Automatic Miyota 8315",
+    "eur": 423.5,
+    "php": 29543,
+    "deposit": 8863,
+    "depositPercent": 30,
+    "images": [
+      "assets/baltic-hms-002.svg"
+    ],
+    "name": "Baltic HMS 002"
+  },
+  {
+    "slug": "sternglas-naos-automatik-38",
+    "brand": "Sternglas",
+    "model": "Naos Automatik 38",
+    "reference": "S02-NA44-PR04",
+    "tagline": "White dial · 38mm · Automatic Miyota 821A",
+    "eur": 471.9,
+    "php": 32920,
+    "deposit": 9876,
+    "depositPercent": 30,
+    "images": [
+      "assets/sternglas-naos.svg"
+    ],
+    "name": "Sternglas Naos Automatik 38"
+  },
+  {
+    "slug": "junghans-form-ladies-34",
+    "brand": "Junghans",
+    "model": "FORM Ladies 34",
+    "reference": "047/4055.00",
+    "tagline": "Silver-white dial · 34.1mm · Quartz · Light blue leather",
+    "eur": 539.0,
+    "php": 37601,
+    "deposit": 11280,
+    "depositPercent": 30,
+    "images": [
+      "assets/junghans-form-ladies.svg"
+    ],
+    "name": "Junghans FORM Ladies 34"
+  },
+  {
+    "slug": "zeppelin-atlantic-8466-3",
+    "brand": "Zeppelin",
+    "model": "Atlantic Automatic",
+    "reference": "8466-3",
+    "tagline": "Dark blue dial · 41mm · Automatic Miyota 8205",
+    "eur": 383.9,
+    "php": 26781,
+    "deposit": 8034,
+    "depositPercent": 30,
+    "images": [
+      "assets/zeppelin-atlantic.svg"
+    ],
+    "name": "Zeppelin Atlantic Automatic"
+  },
+  {
+    "slug": "laco-stuttgart-pro-watchtime-852141-1",
+    "brand": "Laco",
+    "model": "Stuttgart Pro WatchTime Edition",
+    "reference": "852141_1",
+    "tagline": "Taupe sunray dial · 40mm · Automatic Laco 200",
+    "eur": 1628.0,
+    "php": 113569,
+    "deposit": 56785,
+    "depositPercent": 50,
+    "images": [
+      "assets/laco-stuttgart-pro.svg"
+    ],
+    "name": "Laco Stuttgart Pro WatchTime Edition"
+  },
+  {
+    "slug": "laco-koeln-mb-862191-mb",
+    "brand": "Laco",
+    "model": "Köln MB",
+    "reference": "862191.MB",
+    "tagline": "Black matt dial · 41mm · Automatic Laco 200 · Ceramic bezel",
+    "eur": 1364.0,
+    "php": 95153,
+    "deposit": 28546,
+    "depositPercent": 30,
+    "images": [
+      "assets/laco-koeln-mb.svg"
+    ],
+    "name": "Laco Köln MB"
   }
 ]
