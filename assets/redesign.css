@@ -230,9 +230,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
 
 /* TA Stilhaus clothing-label logo */
-.logo{display:inline-flex;align-items:center;flex:none}.logo::after{display:none}.brand-logo{display:block;width:190px;height:72px;object-fit:contain;object-position:left center}
-.footer .wrap{gap:18px}.footer-logo{display:block;width:230px;height:104px;object-fit:contain;background:#FAF5EC;border-radius:6px;padding:6px;flex:none}
-@media(max-width:650px){.brand-logo{width:150px;height:58px}.footer-logo{width:190px;height:86px}}
+.logo{display:inline-flex;align-items:center;flex:none}.logo::after{display:none}.brand-logo{display:block;width:138px;height:101px;object-fit:contain;object-position:left center}
+.footer .wrap{gap:18px}.footer-logo{display:block;width:230px;height:169px;object-fit:contain;flex:none}
+@media(max-width:650px){.brand-logo{width:112px;height:82px}.footer-logo{width:190px;height:140px}}
 
-.nav{min-height:84px}.nav-inner{min-height:84px}
+.nav{min-height:108px}.nav-inner{min-height:84px}
 @media(max-width:650px){.nav,.nav-inner{min-height:72px}}
