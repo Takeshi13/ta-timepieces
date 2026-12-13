@@ -236,3 +236,9 @@ html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
 
 .nav{min-height:108px}.nav-inner{min-height:84px}
 @media(max-width:650px){.nav,.nav-inner{min-height:72px}}
+
+/* Hero headline overflow fix 2026-12-13 */
+.hero h1{font-size:clamp(42px,6vw,72px);max-width:11ch;position:relative;z-index:2;overflow-wrap:break-word}
+.hero-show{position:relative;z-index:1}
+@media(min-width:901px){.hero{grid-template-columns:minmax(340px,6fr) 6fr;column-gap:40px}}
+@media(max-width:700px){.hero h1{font-size:clamp(40px,11vw,56px);max-width:11ch}}
