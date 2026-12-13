@@ -14,3 +14,34 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .card-body .price{margin-top:auto;padding-top:14px;font-weight:700}
 .card-actions{margin-top:12px}
 @media(max-width:640px){.card-body h3{min-height:0}.watch-photo img{padding:12px}}
+/* Mobile responsive fixes */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%}
+@media(max-width:820px){
+ .wrap{width:calc(100% - 32px)!important}
+ .nav{height:auto!important;min-height:0!important}
+ .nav-inner{height:auto!important;min-height:0!important;flex-wrap:wrap;padding:10px 0 8px;gap:6px 12px}
+ .brand-logo{width:104px!important;height:auto!important}
+ .nav-links{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;overflow:visible!important;gap:2px 16px;font-size:13.5px;white-space:normal}
+ .nav-links a{min-height:36px;padding:6px 0}
+ .nav-links a span{margin-left:4px}
+ .home-hero{padding:32px 0 40px;gap:24px}
+ .home-hero h1{font-size:clamp(38px,11vw,52px)}
+ .lede{font-size:17px}
+ .hero-card{transform:none;width:100%;padding:20px}
+ .cta-row .button{flex:1 1 auto;text-align:center}
+ .section-head{flex-wrap:wrap}
+ .grid{grid-template-columns:1fr!important}
+ .trustbar{grid-template-columns:1fr 1fr;font-size:13px}
+ .community,.contact{padding:28px 22px!important}
+ .contact-icons .icon-link{width:100%;justify-content:flex-start}
+ .sticky-bar{padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px)!important}
+ .sticky-top{gap:12px}
+ .sticky-copy{flex:1;min-width:0}
+ .sticky-name{max-width:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sticky-sub,.sticky-price{white-space:normal}
+ .sticky-note,.sticky-badge-line{display:none!important}
+ .sticky-top .ask-us-toggle{white-space:nowrap;padding-inline:16px}
+ body{padding-bottom:92px}
+}
+@media(max-width:420px){.trustbar{grid-template-columns:1fr}.nav-links{gap:2px 12px;font-size:13px}}
