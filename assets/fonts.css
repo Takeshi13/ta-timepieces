@@ -56,3 +56,4 @@ html body,html body *:not(svg):not(svg *){font-family:'DM Sans',Inter,Arial,sans
 .card .spec{font-size:14px!important;line-height:1.55!important;min-height:3.1em;margin:0 0 8px!important}
 .card .price{font-size:18px!important;font-weight:700!important}
 @media(max-width:640px){.card .model,.card h3,.card-body h3{min-height:0}.card .spec{min-height:0}}
+.card[hidden]{display:none!important}
