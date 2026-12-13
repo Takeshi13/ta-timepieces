@@ -39,3 +39,13 @@
 .contact-icons svg .fill{fill:currentColor;stroke:none}
 .contact-icons span{display:grid;text-align:left;line-height:1.15}
 .contact-icons small{font-weight:500;color:#7a6a61;margin-top:2px}
+.hero-card{transform:none!important;position:relative;min-height:560px}
+.hero-slide2{position:absolute;inset:28px;display:grid;justify-items:center;align-content:center;gap:16px;opacity:0;visibility:hidden;transition:opacity .6s ease;text-align:center}
+.hero-slide2.active{opacity:1;visibility:visible;position:relative;inset:auto}
+.hero-slide2 img{max-height:430px;max-width:100%;object-fit:contain;background:#fff;transform:none!important}
+.hero-slide2 span{display:grid;color:#6B6B70}.hero-slide2 strong{color:#1D1D1F;font-size:22px}
+.hero-dots2{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.hero-dots2 button{width:9px;height:9px;border-radius:99px;border:0;background:#d8c3ae;cursor:pointer;padding:0}
+.hero-dots2 button.active{background:#6E1423;width:24px}
+@media(max-width:820px){.hero-card{min-height:480px}.hero-slide2 img{max-height:340px}}
+@media(prefers-reduced-motion:reduce){.hero-slide2{transition:none}}
