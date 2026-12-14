@@ -259,3 +259,9 @@ html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
  .nav-links{flex-wrap:wrap;overflow:visible;gap:4px 12px;font-size:13px}
  .currency-toggle button{min-width:42px;min-height:32px}
 }
+
+/* 2026-12-14l footer logo/links */
+.footer-logo{width:180px!important;height:auto!important;object-fit:contain}
+.footer .wrap{flex-wrap:wrap}
+.footer nav,.footer-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:650px){.footer-logo{width:140px!important}.footer .wrap{gap:14px}.footer a{white-space:normal}}
