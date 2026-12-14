@@ -166,6 +166,9 @@ html.js-reveal .reveal.is-in{opacity:1!important;transform:none!important;filter
  .sticky-copy{min-width:0}
 }
 
-/* Reserve/Ask chevron centering v20261214b */
-.ask-us-toggle span{transform:translateY(0)!important;transform-origin:center center!important}
-.ask-us-toggle[aria-expanded=true] span{transform:translateY(0) rotate(180deg)!important}
+/* Reserve/Ask chevron centering v20261214c: CSS-drawn icon, no glyph baseline */
+.ask-us-toggle{align-items:center!important}
+.ask-us-toggle>span[aria-hidden="true"]{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 16px!important;width:16px!important;height:16px!important;min-width:16px!important;font-size:0!important;line-height:0!important;color:transparent!important;transform:none!important;transform-origin:center center!important}
+.ask-us-toggle>span[aria-hidden="true"]::before{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;color:#fff;transform:translateY(-2px) rotate(45deg);transform-origin:center center;transition:transform .25s ease}
+.ask-us-toggle.outline>span[aria-hidden="true"]::before{color:#6E1423}
+.ask-us-toggle[aria-expanded=true]>span[aria-hidden="true"]::before{transform:translateY(2px) rotate(225deg)}
