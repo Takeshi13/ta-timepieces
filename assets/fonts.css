@@ -165,3 +165,7 @@ html.js-reveal .reveal.is-in{opacity:1!important;transform:none!important;filter
  .sticky-top{min-width:0}
  .sticky-copy{min-width:0}
 }
+
+/* Reserve/Ask chevron centering v20261214b */
+.ask-us-toggle span{transform:translateY(0)!important;transform-origin:center center!important}
+.ask-us-toggle[aria-expanded=true] span{transform:translateY(0) rotate(180deg)!important}
