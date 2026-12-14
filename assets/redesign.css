@@ -244,3 +244,18 @@ html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
 @media(max-width:700px){.hero h1{font-size:clamp(40px,11vw,56px);max-width:11ch}}
 
 .soon{font-size:10px;color:#A9824F;font-weight:700;margin-left:4px;vertical-align:super}.brand-logo{width:138px;height:101px;object-fit:contain}
+
+/* 2026-12-14h header/category exact */
+.chip{background:transparent!important;border:0!important}
+.chip[aria-pressed=true]{background:transparent!important;color:#6E1423!important;font-weight:650}
+.chip[aria-pressed=true]::after{right:0!important;background:#6E1423!important}
+.currency-toggle button[aria-pressed=true]{background:#6E1423!important;color:#fff!important}
+.soon{display:inline-block;margin-left:3px;vertical-align:super;font-size:10px;color:#A9824F;font-weight:700;white-space:nowrap}
+.nav-links a{white-space:nowrap}
+@media(max-width:650px){
+ .brand-logo{width:76px!important;height:auto!important}
+ .nav,.nav-inner{min-height:0!important}
+ .nav-inner{flex-wrap:wrap;gap:6px 10px;padding-top:8px;padding-bottom:8px}
+ .nav-links{flex-wrap:wrap;overflow:visible;gap:4px 12px;font-size:13px}
+ .currency-toggle button{min-width:42px;min-height:32px}
+}
