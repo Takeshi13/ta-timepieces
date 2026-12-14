@@ -9,10 +9,11 @@
     "php": 30311,
     "featured": true,
     "images": [
-      "assets/tissot-prx-800.svg?v=20261213zz",
-      "assets/tissot-prx-2-800.svg?v=20261213zz",
-      "assets/tissot-prx-3-800.svg?v=20261213zz",
-      "assets/tissot-prx-4-800.svg?v=20261213zz"
+      "assets/tissot-prx-800.svg?v=20261214d",
+      "assets/tissot-prx-2-800.svg?v=20261214d",
+      "assets/tissot-prx-3-800.svg?v=20261214d",
+      "assets/tissot-prx-4-800.svg?v=20261214d",
+      "assets/tissot-prx-5-800.svg?v=20261214d"
     ],
     "name": "Tissot PRX 40mm Quartz",
     "deposit": 9093,
@@ -27,9 +28,9 @@
     "eur": 539.0,
     "php": 37601,
     "images": [
-      "assets/junghans-milano-800.svg?v=20261213zz",
-      "assets/junghans-milano-2-800.svg?v=20261213zz",
-      "assets/junghans-milano-3-800.svg?v=20261213zz"
+      "assets/junghans-milano-800.svg?v=20261214d",
+      "assets/junghans-milano-2-800.svg?v=20261214d",
+      "assets/junghans-milano-3-800.svg?v=20261214d"
     ],
     "name": "Junghans Milano Solar",
     "deposit": 11280,
@@ -44,10 +45,10 @@
     "eur": 819.5,
     "php": 57168,
     "images": [
-      "assets/hamilton-khaki-800.svg?v=20261213zz",
-      "assets/hamilton-khaki-2-800.svg?v=20261213zz",
-      "assets/hamilton-khaki-3-800.svg?v=20261213zz",
-      "assets/hamilton-khaki-4-800.svg?v=20261213zz"
+      "assets/hamilton-khaki-800.svg?v=20261214d",
+      "assets/hamilton-khaki-2-800.svg?v=20261214d",
+      "assets/hamilton-khaki-3-800.svg?v=20261214d",
+      "assets/hamilton-khaki-4-800.svg?v=20261214d"
     ],
     "name": "Hamilton Khaki Field Auto 42mm",
     "deposit": 17150,
@@ -62,9 +63,9 @@
     "eur": 979.0,
     "php": 68295,
     "images": [
-      "assets/certina-ds-action.svg?v=20261213w",
-      "assets/certina-ds-action-2.svg?v=20261213w",
-      "assets/certina-ds-action-3.svg?v=20261213w"
+      "assets/certina-ds-action.svg?v=20261214d",
+      "assets/certina-ds-action-2.svg?v=20261214d",
+      "assets/certina-ds-action-3.svg?v=20261214d"
     ],
     "name": "Certina DS Action Diver 38mm Powermatic 80",
     "deposit": 20489,
@@ -79,9 +80,9 @@
     "eur": 1094.5,
     "php": 76352,
     "images": [
-      "assets/hamilton-ventura.svg?v=20261213w",
-      "assets/hamilton-ventura-2.svg?v=20261213w",
-      "assets/hamilton-ventura-3.svg?v=20261213w"
+      "assets/hamilton-ventura.svg?v=20261214d",
+      "assets/hamilton-ventura-2.svg?v=20261214d",
+      "assets/hamilton-ventura-3.svg?v=20261214d"
     ],
     "name": "Hamilton Ventura Quartz",
     "deposit": 22906,
@@ -96,9 +97,8 @@
     "eur": 988.9,
     "php": 68986,
     "images": [
-      "assets/moonswatch-snoopy.svg?v=20261213w",
-      "assets/moonswatch-snoopy-2.svg?v=20261213w",
-      "assets/moonswatch-snoopy-3.svg?v=20261213w"
+      "assets/moonswatch-snoopy.svg?v=20261214d",
+      "assets/moonswatch-snoopy-3.svg?v=20261214d"
     ],
     "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
     "deposit": 20696,
@@ -115,9 +115,9 @@
     "deposit": 10129,
     "depositPercent": 30,
     "images": [
-      "assets/junghans-milano-leather.svg?v=20261213w",
-      "assets/junghans-milano-leather-2.svg?v=20261213w",
-      "assets/junghans-milano-leather-3.svg?v=20261213w"
+      "assets/junghans-milano-leather.svg?v=20261214d",
+      "assets/junghans-milano-leather-2.svg?v=20261214d",
+      "assets/junghans-milano-leather-3.svg?v=20261214d"
     ],
     "name": "Junghans Milano Solar Leather"
   },
@@ -132,9 +132,8 @@
     "deposit": 8863,
     "depositPercent": 30,
     "images": [
-      "assets/baltic-hms-002.svg?v=20261214b",
-      "assets/baltic-hms-002-2.svg?v=20261213w",
-      "assets/baltic-hms-002-3.svg?v=20261213w"
+      "assets/baltic-hms-002.svg?v=20261214d",
+      "assets/baltic-hms-002-2.svg?v=20261214d"
     ],
     "name": "Baltic HMS 002"
   },
@@ -149,9 +148,9 @@
     "deposit": 9876,
     "depositPercent": 30,
     "images": [
-      "assets/sternglas-naos.svg?v=20261213w",
-      "assets/sternglas-naos-2.svg?v=20261213w",
-      "assets/sternglas-naos-3.svg?v=20261213w"
+      "assets/sternglas-naos.svg?v=20261214d",
+      "assets/sternglas-naos-2.svg?v=20261214d",
+      "assets/sternglas-naos-3.svg?v=20261214d"
     ],
     "name": "Sternglas Naos Automatik 38"
   },
@@ -166,9 +165,9 @@
     "deposit": 11280,
     "depositPercent": 30,
     "images": [
-      "assets/junghans-form-ladies.svg?v=20261213w",
-      "assets/junghans-form-ladies-2.svg?v=20261213w",
-      "assets/junghans-form-ladies-3.svg?v=20261213w"
+      "assets/junghans-form-ladies.svg?v=20261214d",
+      "assets/junghans-form-ladies-2.svg?v=20261214d",
+      "assets/junghans-form-ladies-3.svg?v=20261214d"
     ],
     "name": "Junghans FORM Ladies 34"
   },
@@ -183,9 +182,9 @@
     "deposit": 8034,
     "depositPercent": 30,
     "images": [
-      "assets/zeppelin-atlantic.svg?v=20261213w",
-      "assets/zeppelin-atlantic-2.svg?v=20261213w",
-      "assets/zeppelin-atlantic-3.svg?v=20261213w"
+      "assets/zeppelin-atlantic.svg?v=20261214d",
+      "assets/zeppelin-atlantic-2.svg?v=20261214d",
+      "assets/zeppelin-atlantic-3.svg?v=20261214d"
     ],
     "name": "Zeppelin Atlantic Automatic"
   },
@@ -200,9 +199,7 @@
     "deposit": 56785,
     "depositPercent": 50,
     "images": [
-      "assets/laco-stuttgart-pro.svg?v=20261213w",
-      "assets/laco-stuttgart-pro-2.svg?v=20261213w",
-      "assets/laco-stuttgart-pro-3.svg?v=20261213w"
+      "assets/laco-stuttgart-pro.svg?v=20261214d"
     ],
     "name": "Laco Stuttgart Pro WatchTime Edition"
   },
@@ -211,15 +208,15 @@
     "brand": "Laco",
     "model": "Köln MB",
     "reference": "862191.MB",
-    "tagline": "Black matt dial · 41mm · Automatic Laco 200 · Ceramic bezel",
+    "tagline": "Black matte dial · 41mm · Automatic Laco 200 · Ceramic bezel",
     "eur": 1364.0,
     "php": 95153,
     "deposit": 28546,
     "depositPercent": 30,
     "images": [
-      "assets/laco-koeln-mb.svg?v=20261213w",
-      "assets/laco-koeln-mb-2.svg?v=20261213w",
-      "assets/laco-koeln-mb-3.svg?v=20261213w"
+      "assets/laco-koeln-mb.svg?v=20261214d",
+      "assets/laco-koeln-mb-2.svg?v=20261214d",
+      "assets/laco-koeln-mb-3.svg?v=20261214d"
     ],
     "name": "Laco Köln MB"
   },
@@ -233,9 +230,8 @@
     "php": 32229,
     "deposit": 9669,
     "images": [
-      "assets/laco-navy-valencia-42.svg?v=20261214a",
-      "assets/laco-navy-valencia-42-2.svg?v=20261214b",
-      "assets/laco-navy-valencia-42-3.svg?v=20261214b"
+      "assets/laco-navy-valencia-42.svg?v=20261214d",
+      "assets/laco-navy-valencia-42-2.svg?v=20261214d"
     ],
     "name": "Laco Navy Valencia 42",
     "depositPercent": 30
@@ -250,9 +246,9 @@
     "php": 36066,
     "deposit": 10820,
     "images": [
-      "assets/laco-navy-casablanca-39.svg?v=20261214a",
-      "assets/laco-navy-casablanca-39-2.svg?v=20261214c",
-      "assets/laco-navy-casablanca-39-3.svg?v=20261214c"
+      "assets/laco-navy-casablanca-39.svg?v=20261214d",
+      "assets/laco-navy-casablanca-39-2.svg?v=20261214d",
+      "assets/laco-navy-casablanca-39-3.svg?v=20261214d"
     ],
     "name": "Laco Navy Casablanca 39",
     "depositPercent": 30
