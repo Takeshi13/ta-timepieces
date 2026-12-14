@@ -222,5 +222,39 @@
       "assets/laco-koeln-mb-3.svg?v=20261213w"
     ],
     "name": "Laco Köln MB"
+  },
+  {
+    "slug": "laco-navy-valencia-42-861651-2",
+    "brand": "Laco",
+    "model": "Navy Valencia 42",
+    "reference": "861651.2",
+    "tagline": "Cream luminous dial · 42mm · Automatic Laco 21 · Brown calf leather",
+    "eur": 462,
+    "php": 32229,
+    "deposit": 9669,
+    "images": [
+      "assets/laco-navy-valencia-42.svg?v=20261214a",
+      "assets/laco-navy-valencia-42-2.svg?v=20261214a",
+      "assets/laco-navy-valencia-42-3.svg?v=20261214a"
+    ],
+    "name": "Laco Navy Valencia 42",
+    "depositPercent": 30
+  },
+  {
+    "slug": "laco-navy-casablanca-39-862115",
+    "brand": "Laco",
+    "model": "Navy Casablanca 39",
+    "reference": "862115",
+    "tagline": "Cream luminous dial · 39mm · Automatic Laco 21 · Black PVD",
+    "eur": 517,
+    "php": 36066,
+    "deposit": 10820,
+    "images": [
+      "assets/laco-navy-casablanca-39.svg?v=20261214a",
+      "assets/laco-navy-casablanca-39-2.svg?v=20261214a",
+      "assets/laco-navy-casablanca-39-3.svg?v=20261214a"
+    ],
+    "name": "Laco Navy Casablanca 39",
+    "depositPercent": 30
   }
 ]
