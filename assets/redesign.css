@@ -242,3 +242,5 @@ html.js-reveal .reveal{transition-delay:var(--reveal-delay,0ms)}
 .hero-show{position:relative;z-index:1}
 @media(min-width:901px){.hero{grid-template-columns:minmax(340px,6fr) 6fr;column-gap:40px}}
 @media(max-width:700px){.hero h1{font-size:clamp(40px,11vw,56px);max-width:11ch}}
+
+.soon{font-size:10px;color:#A9824F;font-weight:700;margin-left:4px;vertical-align:super}.brand-logo{width:138px;height:101px;object-fit:contain}
