@@ -182,7 +182,7 @@
     "deposit": 8034,
     "depositPercent": 30,
     "images": [
-      "/assets/zeppelin-atlantic.svg?v=20261214e",
+      "/assets/zeppelin-atlantic.svg?v=20261215a",
       "/assets/zeppelin-atlantic-2.svg?v=20261214e",
       "/assets/zeppelin-atlantic-3.svg?v=20261214e"
     ],
@@ -199,7 +199,9 @@
     "deposit": 56785,
     "depositPercent": 50,
     "images": [
-      "/assets/laco-stuttgart-pro.svg?v=20261214e"
+      "/assets/laco-stuttgart-pro.svg?v=20261215a",
+      "/assets/laco-stuttgart-pro-2.svg?v=20261215a",
+      "/assets/laco-stuttgart-pro-3.svg?v=20261215a"
     ],
     "name": "Laco Stuttgart Pro WatchTime Edition"
   },

@@ -213,7 +213,7 @@ html.js-reveal .reveal.is-in{opacity:1!important;transform:none!important;filter
 .card[hidden]{display:none!important}
 .filter-row{overflow:visible!important}
 
-/* === Unified header (20261214r): identical on every page === */
+/* === Unified header (20261215a): identical on every page === */
 html body header.nav{height:auto!important;min-height:0!important;position:sticky;top:0}
 html body header.nav .nav-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;min-height:0!important;height:auto!important;gap:4px 12px!important;padding-top:10px!important;padding-bottom:8px!important}
 html body header.nav .logo{display:inline-flex!important;flex:none!important;max-width:none!important;align-items:center}
