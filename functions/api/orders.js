@@ -1,0 +1,36 @@
+import { json, sha256, validateItems, rateLimit, verifyTurnstile, notifyNewRequest } from '../_lib.js';
+
+// POST /api/orders  talk-first cart request, NOT autonomous checkout/payment.
+// Name/phone/city optional. Nothing confirmed until StilHaus talks with
+// customer and agrees deposit/payment/shipping/import in chat.
+export async function onRequestPost({ request, env }) {
+  if (!env.DB) return json({ error: 'database not configured' }, 503);
+  const body = await request.json().catch(() => null);
+  if (!body || !body.sessionId) return json({ error: 'sessionId required' }, 400);
+  if (body.website) return json({ ok: true }); // honeypot
+  if (!(await rateLimit(env, 'order:' + body.sessionId, 10))) return json({ error: 'rate limited' }, 429);
+  if (!(await verifyTurnstile(env, body.turnstileToken, request.headers.get('CF-Connecting-IP'))))
+    return json({ error: 'verification failed' }, 400);
+  let v;
+  try { v = validateItems(body.items || []); } catch (e) { return json({ error: e.message }, 400); }
+  if (!v.items.length) return json({ error: 'cart empty' }, 400);
+  const channel = ['whatsapp', 'messenger', 'viber', 'instagram', 'copy'].includes(body.channel) ? body.channel : 'whatsapp';
+  const year = new Date().getUTCFullYear();
+  const now = new Date().toISOString();
+  await env.DB.prepare(`INSERT INTO order_counter (year,next_number) VALUES (?,1)
+    ON CONFLICT(year) DO UPDATE SET next_number=next_number+1`).bind(year).run();
+  const row = await env.DB.prepare(`SELECT next_number FROM order_counter WHERE year=?`).bind(year).first();
+  const requestId = 'SH-' + year + '-' + String(row.next_number).padStart(3, '0');
+  const hash = await sha256(String(body.sessionId));
+  await env.DB.prepare(
+    `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,
+       subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,0,0,'New talk request',?,?)`
+  ).bind(requestId, hash, String(body.name || '').slice(0, 120), String(body.phone || '').slice(0, 40),
+         String(body.city || '').slice(0, 120), channel, String(body.notes || '').slice(0, 1000),
+         JSON.stringify(v.items), v.subtotalPhp, Math.round(v.subtotalEur * 100), now, now).run();
+  await env.DB.prepare(`UPDATE carts SET status='converted',converted_order_id=? WHERE session_hash=?`)
+    .bind(requestId, hash).run();
+  await notifyNewRequest(env, { requestId, channel, subtotalPhp: v.subtotalPhp, items: v.items });
+  return json({ ok: true, requestId, subtotalPhp: v.subtotalPhp, subtotalEur: v.subtotalEur });
+}
