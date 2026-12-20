@@ -57,21 +57,16 @@ export async function rateLimit(env, key, limit = 60, windowSec = 3600) {
 }
 
 export async function verifyTurnstile(env, token, ip) {
-  // Secret set in Pages env as TURNSTILE_SECRET_KEY (legacy name also accepted).
-  // Fail closed: no secret or no token means no order request is saved.
   const secret = env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET;
-  if (!secret || !token) return false;
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ secret, response: token, remoteip: ip }),
-  });
+  if (!secret || !token) return { ok: false, codes: [!secret ? 'missing-secret' : 'missing-token'] };
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set('remoteip', ip);
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
   const data = await res.json().catch(() => ({}));
-  if (!data.success) return false;
-  // Widget domains: tastilhaus.pages.dev (covers preview *.tastilhaus.pages.dev).
   const host = String(data.hostname || '');
-  return host === 'tastilhaus.pages.dev' || host.endsWith('.tastilhaus.pages.dev');
+  const hostOk = host === 'tastilhaus.pages.dev' || host.endsWith('.tastilhaus.pages.dev');
+  return { ok: !!data.success && hostOk, codes: data['error-codes'] || (hostOk ? [] : ['hostname:' + host]) };
 }
-
 
 export async function notifyNewRequest(env, req) {
   // Email ta.stilhaus@gmail.com for Gmail app notification. No Telegram.

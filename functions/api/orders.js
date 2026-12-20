@@ -9,8 +9,8 @@ export async function onRequestPost({ request, env }) {
   if (!body || !body.sessionId) return json({ error: 'sessionId required' }, 400);
   if (body.website) return json({ ok: true }); // honeypot
   if (!(await rateLimit(env, 'order:' + body.sessionId, 10))) return json({ error: 'rate limited' }, 429);
-  if (!(await verifyTurnstile(env, body.turnstileToken, request.headers.get('CF-Connecting-IP'))))
-    return json({ error: 'verification failed' }, 400);
+  const verification = await verifyTurnstile(env, body.turnstileToken, request.headers.get('CF-Connecting-IP'));
+  if (!verification.ok) return json({ error: 'verification failed', codes: verification.codes }, 400);
   let v;
   try { v = validateItems(body.items || []); } catch (e) { return json({ error: e.message }, 400); }
   if (!v.items.length) return json({ error: 'cart empty' }, 400);
