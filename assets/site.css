@@ -2,3 +2,10 @@
 @media(max-width:420px){.nav-links>a:not(.button){font-size:12px}.nav-links .how-link{display:none}.logo{max-width:40%}.trustbar{font-size:11px}.trustbar .dot{padding:0 5px}.card-actions .button{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .currency-toggle{display:inline-flex;flex:none;padding:3px;border-radius:980px;background:#e8e8eb}.currency-toggle button{min-width:48px;min-height:40px;border:0;background:transparent;color:#55555A;border-radius:980px;padding:7px 13px;font-size:12px;cursor:pointer}.currency-toggle button[aria-pressed=true]{background:#1D1D1F;color:#fff}
+/* Shared product action and footer alignment */
+.card-actions{align-items:stretch;min-height:42px}.card-actions .button,.card-actions .sh-add-btn,.detail-actions .button,.buy-actions .button{height:42px;min-height:42px;border-radius:12px;font-size:13px;line-height:1;padding-inline:16px}.card-copy,.card-body{display:flex;flex-direction:column}.card-copy .price,.card-body .price{margin-top:auto}.card-actions .ask-us{position:relative;z-index:5}.ask-us-menu{z-index:100!important}.footer{font-size:14px}.footer .wrap{gap:24px}.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;line-height:1.6}.footer-links a{white-space:nowrap}.shop-head{padding:42px 0 24px;text-align:center}.shop-head .eyebrow{margin-bottom:8px}.shop-head h1{margin:0 0 12px}.shop-head>p:last-child{max-width:680px;margin:0 auto;color:#55555A}.chip[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:650px){.footer .wrap{gap:12px}.footer-links{gap:10px 18px;font-size:14px}.card-actions{gap:8px}.card-actions .button,.card-actions .sh-add-btn{padding-inline:12px}.shop-head{padding-top:28px}}
+.cc-slide.studio-bg{background:#e5e5e5;padding:0}.cc-slide.studio-bg img{padding:0!important}
+
+/* 2026-12-21b footer spacing */
+.footer nav,.footer-links{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 22px!important;font-size:14px!important}

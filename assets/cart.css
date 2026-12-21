@@ -2,7 +2,7 @@
 .sh-cart-btn{position:relative;display:inline-flex;align-items:center;gap:7px;background:#6E1423;color:#FFFDF7;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:650;cursor:pointer;margin-left:10px}
 .sh-cart-btn:hover{background:#57101c}
 .sh-cart-count{background:#FFFDF7;color:#6E1423;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:750;padding:0 6px}
-.sh-add-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#6E1423;color:#FFFDF7;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer;margin-top:10px;position:relative;z-index:25}
+.sh-add-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#6E1423;color:#FFFDF7;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer;margin-top:0;margin-bottom:0;position:relative;z-index:25}
 .sh-add-btn:hover{background:#57101c}
 .sh-add-btn[disabled]{opacity:.45;cursor:not-allowed}
 .sh-card-add{width:calc(100% - 24px);margin:0 12px 14px}
@@ -47,7 +47,7 @@
 .sh-dropdown{position:relative;display:inline-block}
 .sh-drop-btn{display:inline-flex;align-items:center;gap:6px;background:#FFFDF7;color:#6E1423;border:1px solid #6E1423;border-radius:999px;padding:9px 16px;font:inherit;font-weight:650;cursor:pointer;position:relative;z-index:25}
 .sh-contact-dd .sh-drop-btn{background:#6E1423;color:#FFFDF7}
-.sh-drop-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:#FFFDF7;border:1px solid #E7D9BE;border-radius:16px;box-shadow:0 18px 45px rgba(36,22,17,.22);padding:8px;z-index:950}
+.sh-drop-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:min(230px,calc(100vw - 24px));max-width:calc(100vw - 24px);background:#FFFDF7;border:1px solid #E7D9BE;border-radius:16px;box-shadow:0 18px 45px rgba(36,22,17,.22);padding:8px;z-index:950}
 .sh-drop-menu a{display:block;padding:11px 14px;border-radius:10px;color:#241611;text-decoration:none;font-weight:600}
 .sh-drop-menu a:hover{background:#FFF3DC}
 .sh-reserve-dd{margin-top:10px;margin-left:10px}
@@ -55,3 +55,22 @@
 .card-actions .sh-card-add{width:auto;margin:0}
 .sh-watch-add{margin:0 10px 10px 0}
 @media(max-width:640px){.sh-drop-menu{left:auto;right:0}.sh-reserve-dd{margin-left:0}}
+
+/* 2026-12-21b consistent product actions and footer links */
+.sh-add-btn,.sh-drop-btn,.sh-dd-btn,.sh-contact-dd .sh-dd-toggle{height:40px;min-height:40px;line-height:1;padding:0 14px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;box-sizing:border-box}
+.card-actions{align-items:center;gap:8px}.card-actions .sh-add-btn,.card-actions .sh-drop,.card-actions .ask-us.reserve-now{margin-top:0;margin-bottom:0}
+.card-actions .sh-card-add,.card-actions .sh-dropdown{flex:none}
+.details-link,.card-actions a[href*="/clothing/"],.card-actions a[href*="/accessories/"],.card-actions a[href*="/watches/"]{white-space:nowrap}
+.detail-actions .sh-add-btn,.detail-actions .sh-drop-btn{height:40px;min-height:40px}
+.footer nav,.footer-links{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 22px!important;font-size:14px!important}
+
+/* Keep product action controls on one baseline. */
+.card-actions{align-items:center!important}
+.card-actions>*{margin-top:0!important;margin-bottom:0!important}
+
+/* Match Add to cart and Reserve Now across all product cards. */
+.card-actions .sh-card-add,.card-actions .sh-reserve-dd .sh-drop-btn{height:42px;min-height:42px;padding:0 14px;font-size:13px;line-height:1;box-sizing:border-box;margin:0}
+.card-actions .sh-reserve-dd{margin:0!important;display:inline-flex;align-items:center}
+.buy-actions .sh-watch-add,.buy-actions .reserve-now .ask-us-toggle{height:42px;min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.buy-actions .sh-watch-add{margin:0}
+.buy-actions .reserve-now{margin:0;display:inline-flex;align-items:center}

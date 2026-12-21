@@ -204,8 +204,10 @@ function makeDropdown(label,msgFn,cls){
   });
   menu.appendChild(a);
  });
- btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.hidden;$$('.sh-drop-menu').forEach(function(m){m.hidden=true});menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))});
- document.addEventListener('click',function(e){if(!wrap.contains(e.target)){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
+ function closeMenu(){menu.hidden=true;btn.setAttribute('aria-expanded','false');menu.style.position='';menu.style.left='';menu.style.top='';menu.style.right='';menu.style.zIndex='';if(menu.parentNode===document.body)wrap.appendChild(menu)}
+ btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.hidden;$$('.sh-drop-menu').forEach(function(m){m.hidden=true;m.style.position='';if(m.parentNode===document.body){var owner=m.__shOwner;if(owner)owner.appendChild(m)}});if(!open){closeMenu();return}menu.hidden=false;btn.setAttribute('aria-expanded','true');menu.__shOwner=wrap;document.body.appendChild(menu);menu.style.position='fixed';menu.style.zIndex='99999';menu.style.left='8px';menu.style.right='auto';menu.style.top='8px';var br=btn.getBoundingClientRect(),mr=menu.getBoundingClientRect(),vw=document.documentElement.clientWidth||window.innerWidth,vh=document.documentElement.clientHeight||window.innerHeight;var x=Math.max(8,Math.min(br.left,vw-8-mr.width)),y=Math.max(8,Math.min(br.bottom+8,vh-8-mr.height));menu.style.left=x+'px';menu.style.top=y+'px'});
+ menu.addEventListener('click',function(e){e.stopPropagation()});
+ document.addEventListener('click',function(e){if(!wrap.contains(e.target)&&!menu.contains(e.target))closeMenu()});
  wrap.appendChild(btn);wrap.appendChild(menu);return wrap;
 }
 function reserveMsg(item){
@@ -245,6 +247,12 @@ function injectCards(){
       addItem(cardItem(card,''));
     });
     var act=$('.card-actions',card);if(act)act.insertBefore(b,act.firstChild);else card.appendChild(b);
+    var isApparelOrAccessory=location.pathname.indexOf('/clothing/')===0||location.pathname.indexOf('/accessories/')===0;
+    if(isApparelOrAccessory&&act&&!$('.sh-reserve-dd',act)){
+      $$('.card-actions button',act).forEach(function(old){if(/reserve\s*now/i.test(old.textContent))old.remove()});
+      var reserve=makeDropdown('Reserve Now',function(){return reserveMsg(cardItem(card,''))},'sh-reserve-dd');
+      var details=$$('.card-actions [data-action="open-detail"]',act).slice(-1)[0];if(details)act.insertBefore(reserve,details);else act.appendChild(reserve);
+    }
   });
 }
 function injectDetail(){
@@ -266,6 +274,7 @@ function injectDetail(){
   }
   /* watch product page: Add to cart + reorder existing Reserve menu */
   if(/^\/watches\/[^/]+\/$/.test(location.pathname)&&!$('.sh-watch-add')){
+    $$('.buy-actions .ask-us:not(.reserve-now)').forEach(function(el){el.remove()});
     var ask=$('.ask-us.reserve-now');
     if(ask){
       var menu=$('.ask-us-menu',ask);
