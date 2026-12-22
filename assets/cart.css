@@ -74,3 +74,8 @@
 .buy-actions .sh-watch-add,.buy-actions .reserve-now .ask-us-toggle{height:42px;min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 .buy-actions .sh-watch-add{margin:0}
 .buy-actions .reserve-now{margin:0;display:inline-flex;align-items:center}
+
+/* Consistent, close-set product actions and centered chevrons. */
+.card-actions{display:flex;justify-content:flex-start!important;gap:10px!important;flex-wrap:wrap;align-items:center!important}
+.card-actions .sh-card-add,.card-actions .sh-reserve-dd .sh-drop-btn,.card-actions .ask-us-toggle,.buy-actions .ask-us-toggle{height:42px;min-height:42px;padding:0 14px;font-size:13px;line-height:1;box-sizing:border-box;margin:0}
+.sh-chev{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:6px;vertical-align:middle}

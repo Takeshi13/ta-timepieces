@@ -193,7 +193,7 @@ function channelHref(ch,msg){
 function makeDropdown(label,msgFn,cls){
  var wrap=document.createElement('div');wrap.className='sh-dropdown '+(cls||'');
  var btn=document.createElement('button');btn.type='button';btn.className='sh-drop-btn';btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
- btn.innerHTML=esc(label)+' <span aria-hidden="true">⌄</span>';
+ btn.innerHTML=esc(label)+' <span class="sh-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
  var menu=document.createElement('div');menu.className='sh-drop-menu';menu.setAttribute('role','menu');menu.hidden=true;
  CHANNELS.forEach(function(c){
   var a=document.createElement('a');a.setAttribute('role','menuitem');a.textContent=c[1];a.target='_blank';a.rel='noopener';a.href=LINKS[c[0]];
