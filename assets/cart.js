@@ -238,8 +238,8 @@ function injectCards(){
   $$('.card').forEach(function(card){
     if($('.sh-card-add',card))return;
     if(!card.dataset.name&&!$('.model',card)&&!$('h3',card))return;
-    $$('.ask-us.reserve-now',card).forEach(function(el){el.style.display='none'});
-    $$('.card-actions a.button',card).forEach(function(el){if(/reserve/i.test(el.textContent))el.style.display='none'});
+    $$('.ask-us.reserve-now',card).forEach(function(el){el.remove()});
+    $$('.card-actions a.button',card).forEach(function(el){if(/reserve/i.test(el.textContent))el.remove()});
     var b=document.createElement('button');b.className='sh-add-btn sh-card-add';b.textContent='Add to cart';
     b.addEventListener('click',function(e){
       e.stopPropagation();e.preventDefault();
@@ -247,8 +247,7 @@ function injectCards(){
       addItem(cardItem(card,''));
     });
     var act=$('.card-actions',card);if(act)act.insertBefore(b,act.firstChild);else card.appendChild(b);
-    var isApparelOrAccessory=location.pathname.indexOf('/clothing/')===0||location.pathname.indexOf('/accessories/')===0;
-    if(isApparelOrAccessory&&act&&!$('.sh-reserve-dd',act)){
+    if(act&&!$('.sh-reserve-dd',act)){
       $$('.card-actions button',act).forEach(function(old){if(/reserve\s*now/i.test(old.textContent))old.remove()});
       var reserve=makeDropdown('Reserve Now',function(){return reserveMsg(cardItem(card,''))},'sh-reserve-dd');
       var details=$$('.card-actions [data-action="open-detail"]',act).slice(-1)[0];if(details)act.insertBefore(reserve,details);else act.appendChild(reserve);
@@ -258,7 +257,6 @@ function injectCards(){
 function injectDetail(){
   var reserve=$('#detailReserve');
   if(reserve&&!$('.sh-detail-add')){
-    ['detailReserve','detailInsta','detailMsg','detailAsk'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none'});
     var b=document.createElement('button');b.className='sh-add-btn sh-detail-add';b.textContent='Add to cart';
     b.addEventListener('click',function(){
       var item=detailItem();
@@ -271,25 +269,24 @@ function injectDetail(){
       return reserveMsg(item);
     },'sh-reserve-dd');
     reserve.parentNode.insertBefore(b,reserve);reserve.parentNode.insertBefore(dd,reserve);
+    ['detailReserve','detailInsta','detailMsg','detailAsk'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
   }
-  /* watch product page: Add to cart + reorder existing Reserve menu */
+  /* watch product page: Add to cart + one Reserve now dropdown (old solid ask-us removed) */
   if(/^\/watches\/[^/]+\/$/.test(location.pathname)&&!$('.sh-watch-add')){
-    $$('.buy-actions .ask-us:not(.reserve-now)').forEach(function(el){el.remove()});
-    var ask=$('.ask-us.reserve-now');
-    if(ask){
-      var menu=$('.ask-us-menu',ask);
-      if(menu){var order=['WhatsApp','Messenger','Viber','Instagram'];var items=$$('a',menu);
-        var rank=function(a){var t=a.textContent.trim();for(var i=0;i<order.length;i++)if(t.indexOf(order[i])===0)return i;return 99};items.sort(function(x,y){return rank(x)-rank(y)});
-        items.forEach(function(a){menu.appendChild(a)});}
-      var wb=document.createElement('button');wb.className='sh-add-btn sh-watch-add';wb.textContent='Add to cart';
-      wb.addEventListener('click',function(){
+    $$('.buy-actions .ask-us').forEach(function(el){el.remove()});
+    var buy=$('.buy-actions');
+    if(buy){
+      var watchItem=function(){
         var slug=location.pathname.split('/')[2];
         var priceEl=$('[data-php]');var pricePhp=priceEl?Number(priceEl.dataset.php||0):0;
         var priceEur=priceEl&&priceEl.dataset.eur?Number(priceEl.dataset.eur):Math.round(pricePhp/69.76*100)/100;
-        var name=(document.title||slug).replace(/\s*[|–-].*$/,'').trim();
-        addItem({slug:slug,type:'watches',name:name,colour:'',size:'',pricePhp:pricePhp,priceEur:priceEur,img:($('main img')||{}).src||'',url:location.href.split('#')[0]});
-      });
-      ask.parentNode.insertBefore(wb,ask);
+        var name=(document.title||slug).replace(/\s*[|\u2013-].*$/,'').trim();
+        return {slug:slug,type:'watches',name:name,colour:'',size:'',pricePhp:pricePhp,priceEur:priceEur,img:($('main img')||{}).src||'',url:location.href.split('#')[0]};
+      };
+      var wb=document.createElement('button');wb.className='sh-add-btn sh-watch-add';wb.textContent='Add to cart';
+      wb.addEventListener('click',function(){addItem(watchItem())});
+      var wdd=makeDropdown('Reserve now',function(){return reserveMsg(watchItem())},'sh-reserve-dd');
+      buy.appendChild(wb);buy.appendChild(wdd);
     }
   }
 }

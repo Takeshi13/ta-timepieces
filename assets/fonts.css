@@ -244,3 +244,19 @@ html body header.nav .nav-links>a.button,html body header.nav .nav-links>.curren
 .card-actions{display:flex;justify-content:flex-start!important;gap:10px!important;flex-wrap:wrap;align-items:center!important}
 .card-actions .sh-card-add,.card-actions .sh-reserve-dd .sh-drop-btn,.card-actions .ask-us-toggle,.buy-actions .ask-us-toggle{height:42px;min-height:42px;padding:0 14px;font-size:13px;line-height:1;box-sizing:border-box;margin:0}
 .sh-chev{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:6px;vertical-align:middle}
+
+
+/* Dec 23 2026: carousel dots fully inside the white photo panel.
+   Product images carry 24px padding, so the dots live in that bottom
+   white strip instead of overlapping the garment or clipping at the
+   panel edge. */
+.cc-dots{bottom:0!important;height:24px;align-items:center;overflow:visible!important}
+.cc-dots button{width:24px!important;height:24px!important;flex:0 1 24px}
+.gallery-dots{bottom:0!important}
+
+/* Dec 23 2026: one Add to cart + one Reserve now dropdown on every
+   product detail, same height and alignment. Old solid Reserve
+   buttons are removed in cart.js, not hidden. */
+.detail-actions,.buy-actions{display:flex!important;flex-wrap:wrap;gap:12px;align-items:center}
+.detail-actions .sh-add-btn,.detail-actions .sh-drop-btn,.buy-actions .sh-add-btn,.buy-actions .sh-drop-btn{height:46px!important;min-height:46px!important;padding:0 22px!important;font-size:14px!important;line-height:1;box-sizing:border-box;margin:0!important}
+.detail-actions .sh-dropdown,.buy-actions .sh-dropdown{display:inline-flex;align-items:center;margin:0!important}
