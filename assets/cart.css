@@ -79,3 +79,14 @@
 .card-actions{display:flex;justify-content:flex-start!important;gap:10px!important;flex-wrap:wrap;align-items:center!important}
 .card-actions .sh-card-add,.card-actions .sh-reserve-dd .sh-drop-btn,.card-actions .ask-us-toggle,.buy-actions .ask-us-toggle{height:42px;min-height:42px;padding:0 14px;font-size:13px;line-height:1;box-sizing:border-box;margin:0}
 .sh-chev{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:6px;vertical-align:middle}
+
+.sh-form-error{color:#8a1f2d;font-weight:600;min-height:1em}
+.sh-contact-list{margin-top:12px;display:grid;gap:6px}
+.sh-contact-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #d8c9ae;border-radius:10px;color:inherit;text-decoration:none;background:#fffaf1;font-size:14px}
+.sh-contact-row span:first-child{font-weight:700}
+
+.sh-added-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);z-index:99998;display:flex;gap:12px;align-items:center;background:#3d0a14;color:#fff8ec;padding:10px 14px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;max-width:92vw}
+.sh-added-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.sh-added-toast button{background:#fff8ec;color:#3d0a14;border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
+@keyframes shBump{30%{transform:scale(1.18)}}
+.sh-cart-btn.sh-bump{animation:shBump .35s ease}
