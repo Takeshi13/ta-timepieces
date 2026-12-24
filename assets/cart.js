@@ -91,7 +91,7 @@ function buildUI(){
   '<label>Your name *<input name="name" autocomplete="name" required></label>'+
   '<label>Phone / Email *<input name="phone" autocomplete="tel" required></label>'+
   '<label>City *<input name="city" required></label>'+
-  '<label>Message *<textarea name="notes" rows="2" required placeholder="Hi, I added these to my cart, can we talk?"></textarea></label>'+
+  '<label>Message *<textarea name="notes" rows="2" required aria-required="true" placeholder="Write your message">Hi, I added these to my cart, can we talk?</textarea></label>'+
   '<p class="sh-cart-note sh-form-error" aria-live="polite"></p>'+
   '<div class="sh-turnstile" aria-label="Verification"></div><p class="sh-cart-note sh-turnstile-status" aria-live="polite"></p>'+
   '<div class="sh-channel-row"><button class="sh-channel-btn sh-send">Send cart request</button><button class="sh-channel-btn secondary sh-close-co">Keep shopping</button></div>'+
@@ -101,6 +101,7 @@ function buildUI(){
   document.body.appendChild(checkoutBox);
   $('.sh-close-co',checkoutBox).addEventListener('click',function(){checkoutBox.classList.remove('open')});
   $('.sh-send',checkoutBox).addEventListener('click',submitRequest);
+  $$('input,textarea',checkoutBox).forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid')})});
   $('.sh-copy',checkoutBox).addEventListener('click',function(){copyText($('.sh-order-text',checkoutBox).value)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();checkoutBox.classList.remove('open')}});
 }
@@ -175,7 +176,8 @@ function submitRequest(){
   var f=function(n){return checkoutBox.querySelector('[name="'+n+'"]').value.trim()};
   var errEl=$('.sh-form-error',checkoutBox);
   var missing=[['name','your name'],['phone','phone / email'],['city','city'],['notes','a message']].filter(function(x){return !f(x[0])});
-  if(missing.length){errEl.textContent='Please fill in: '+missing.map(function(x){return x[1]}).join(', ')+'.';checkoutBox.querySelector('[name="'+missing[0][0]+'"]').focus();return}
+  ['name','phone','city','notes'].forEach(function(n){checkoutBox.querySelector('[name="'+n+'"]').removeAttribute('aria-invalid')});
+  if(missing.length){errEl.textContent='Please fill in: '+missing.map(function(x){return x[1]}).join(', ')+'.';missing.forEach(function(x){checkoutBox.querySelector('[name="'+x[0]+'"]').setAttribute('aria-invalid','true')});var first=checkoutBox.querySelector('[name="'+missing[0][0]+'"]');first.scrollIntoView({block:'center'});first.focus();return}
   var sizeless=cart.filter(function(i){return i.type==='clothing'&&!i.size});
   if(sizeless.length){errEl.textContent='Size needed for '+sizeless.map(function(i){return i.name}).join(', ')+'. Remove it from the cart and add it again with a size selected.';return}
   errEl.textContent='';
