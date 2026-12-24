@@ -254,5 +254,21 @@
     ],
     "name": "Laco Navy Casablanca 39",
     "depositPercent": 30
+  },
+  {
+    "slug": "hamilton-ventura-elvis80-skeleton-dragon-h24535332",
+    "brand": "Hamilton",
+    "model": "Ventura Elvis80 Skeleton Dragon",
+    "reference": "H24535332",
+    "tagline": "Black skeleton dragon dial · 42.5 × 44.6mm · Automatic H-10-S",
+    "eur": 2392.5,
+    "php": 166901,
+    "deposit": 83451,
+    "depositPercent": 50,
+    "images": [
+      "/assets/hamilton-ventura-elvis80-h24535332.svg?v=20261224elvis",
+      "/assets/hamilton-ventura-elvis80-h24535332-2.svg?v=20261224elvis"
+    ],
+    "name": "Hamilton Ventura Elvis80 Skeleton Dragon Automatic"
   }
 ]
