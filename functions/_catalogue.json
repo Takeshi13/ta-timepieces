@@ -3138,6 +3138,76 @@
      "priceEur": 16.5
     }
    ]
+  },
+  "hamilton-american-classic-cushion-mechanical-30mm-h36119520": {
+   "slug": "hamilton-american-classic-cushion-mechanical-30mm-h36119520",
+   "type": "watches",
+   "name": "Hamilton American Classic Cushion Mechanical 30mm",
+   "pricePhp": 84026,
+   "priceEur": 1204.5,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "hamilton-jazzmaster-auto-40mm-h32435750": {
+   "slug": "hamilton-jazzmaster-auto-40mm-h32435750",
+   "type": "watches",
+   "name": "Hamilton Jazzmaster Auto 40mm",
+   "pricePhp": 47960,
+   "priceEur": 687.5,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "longines-conquest-v-h-p-gmt-43mm-l3-728-2-56-6": {
+   "slug": "longines-conquest-v-h-p-gmt-43mm-l3-728-2-56-6",
+   "type": "watches",
+   "name": "Longines Conquest V.H.P. GMT 43mm",
+   "pricePhp": 132753,
+   "priceEur": 1903.0,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "hamilton-boulton-mechanical-h13519711": {
+   "slug": "hamilton-boulton-mechanical-h13519711",
+   "type": "watches",
+   "name": "Hamilton Boulton Mechanical",
+   "pricePhp": 74818,
+   "priceEur": 1072.5,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "longines-hydroconquest-quartz-30mm-green-l3-369-4-09-6": {
+   "slug": "longines-hydroconquest-quartz-30mm-green-l3-369-4-09-6",
+   "type": "watches",
+   "name": "Longines HydroConquest Quartz 30mm Green",
+   "pricePhp": 111267,
+   "priceEur": 1595.0,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
   }
  }
 }
