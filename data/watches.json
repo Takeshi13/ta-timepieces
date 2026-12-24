@@ -360,5 +360,22 @@
       "/assets/hamilton-ventura-elvis80-h24535332-2.svg?v=20261224elvis"
     ],
     "name": "Hamilton Ventura Elvis80 Skeleton Dragon Automatic"
+  },
+  {
+    "slug": "hamilton-khaki-field-automatic-black-42mm-h70575733",
+    "brand": "Hamilton",
+    "model": "Khaki Field Automatic Black 42mm",
+    "reference": "H70575733",
+    "tagline": "Black dial · 42mm · Titanium PVD · Automatic H-10",
+    "eur": 1045,
+    "php": 72899,
+    "deposit": 21870,
+    "depositPercent": 30,
+    "images": [
+      "/assets/hamilton-khaki-field-h70575733.svg?v=20261225khaki",
+      "/assets/hamilton-khaki-field-h70575733-2.svg?v=20261225khaki",
+      "/assets/hamilton-khaki-field-h70575733-3.svg?v=20261225khaki"
+    ],
+    "name": "Hamilton Khaki Field Automatic Black 42mm"
   }
 ]
