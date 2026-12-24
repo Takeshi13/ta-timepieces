@@ -219,6 +219,14 @@
    "priceEur": 2392.5,
    "variants": [{"name": "", "sizes": [], "soldout": []}]
   },
+  "hamilton-khaki-field-automatic-black-42mm-h70575733": {
+   "slug": "hamilton-khaki-field-automatic-black-42mm-h70575733",
+   "type": "watches",
+   "name": "Hamilton Khaki Field Automatic Black 42mm",
+   "pricePhp": 72899,
+   "priceEur": 1045,
+   "variants": [{"name": "", "sizes": [], "soldout": []}]
+  },
   "arte-antwerp-pixel-hoodie": {
    "slug": "arte-antwerp-pixel-hoodie",
    "type": "clothing",
@@ -3217,13 +3225,5 @@
     }
    ]
   }
- },
- "hamilton-khaki-field-automatic-black-42mm-h70575733": {
-  "slug": "hamilton-khaki-field-automatic-black-42mm-h70575733",
-  "type": "watches",
-  "name": "Hamilton Khaki Field Automatic Black 42mm",
-  "pricePhp": 72899,
-  "priceEur": 1045,
-  "variants": [{"name": "", "sizes": [], "soldout": []}]
  }
 }
