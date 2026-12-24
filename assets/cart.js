@@ -1,7 +1,7 @@
 /* StilHaus cart, talk-first communication tool. Live build Dec 20 2026.
-   Cart = product subtotal only. No deposit due, no shipping/import payable,
+   Cart = product subtotal only. No payment due here, no shipping/import payable,
    no payment push. Order is not confirmed until customer talks with
-   StilHaus and agrees deposit/payment/shipping in chat. */
+   StilHaus and agrees payment/shipping in chat. Watches deposit, clothing and accessories full payment upfront. */
 (function(){
 'use strict';
 var LS_CART='sh_cart_v1',LS_SESSION='sh_cart_session_v1';
@@ -79,7 +79,7 @@ function buildUI(){
   drawer.innerHTML='<div class="sh-cart-head"><h2>Your cart</h2><button class="sh-cart-close" aria-label="Close cart">×</button></div>'+
   '<div class="sh-cart-items"></div>'+
   '<div class="sh-cart-foot"><div class="sh-cart-subtotal"><span>Product subtotal</span><span class="sh-sub-val"></span></div>'+
-  '<p class="sh-cart-note">Shipping, import charges and deposit/payment are not confirmed here. Send your cart and talk with us first. Nothing is ordered or paid until we agree everything in chat.</p>'+
+  '<p class="sh-cart-note">Shipping, import charges and payment are not confirmed here. Watches: deposit on confirmed order. Clothing and accessories: full payment upfront. Send your cart and talk with us first. Nothing is ordered or paid until we agree everything in chat.</p>'+
   '<p class="sh-cart-note">Your cart is saved on this device and an anonymous copy of the items is stored for up to 14 days so we can see what you added and help when you message us. We cannot contact you from a cart alone.</p>'+
   '<button class="sh-cart-talk">Send cart / Talk to us</button></div>';
   document.body.appendChild(overlay);document.body.appendChild(drawer);
@@ -87,7 +87,7 @@ function buildUI(){
   $('.sh-cart-talk',drawer).addEventListener('click',openCheckout);
   checkoutBox=document.createElement('div');checkoutBox.className='sh-checkout';
   checkoutBox.innerHTML='<div class="sh-checkout-box" role="dialog" aria-label="Send your cart">'+
-  '<h2>Send cart / Talk to us</h2><p class="sh-cart-note">This sends us your cart so we can talk. It is not a confirmed order and no payment is taken here. We agree deposit, payment, shipping and import charges together in chat.</p>'+
+  '<h2>Send cart / Talk to us</h2><p class="sh-cart-note">This sends us your cart so we can talk. It is not a confirmed order and no payment is taken here. We agree payment, shipping and import charges together in chat. Watches: deposit. Clothing and accessories: full payment upfront.</p>'+
   '<label>Your name *<input name="name" autocomplete="name" required></label>'+
   '<label>Phone / Email *<input name="phone" autocomplete="tel" required></label>'+
   '<label>City *<input name="city" required></label>'+
@@ -142,7 +142,7 @@ function orderText(req){
   cart.forEach(function(i){lines.push('- '+i.name+([i.colour,i.size].filter(Boolean).length?' ('+[i.colour,i.size].filter(Boolean).join(', ')+')':'')+' x'+i.qty+' — '+php(i.pricePhp*i.qty));lines.push('  '+i.url)});
   lines.push('');
   lines.push('Product subtotal: '+php(sub.php)+' / '+eur(sub.eur));
-  lines.push('Shipping, import charges and deposit/payment to agree in chat. Nothing confirmed yet.');
+  lines.push('Shipping, import charges and payment to agree in chat. Watches: deposit. Clothing and accessories: full payment upfront. Nothing confirmed yet.');
   if(req&&req.notes)lines.push('Message: '+req.notes);
   return lines.join('\n');
 }
@@ -228,7 +228,8 @@ function makeDropdown(label,msgFn,cls,channels){
  wrap.appendChild(btn);wrap.appendChild(menu);return wrap;
 }
 function reserveMsg(item){
- return 'Hi StilHaus, I want to reserve the '+item.name+([item.colour,item.size].filter(Boolean).length?' ('+[item.colour,item.size].filter(Boolean).join(', ')+')':'')+'. Price '+php(item.pricePhp)+'. '+item.url+' Please confirm availability.';
+ var pay=item.type==='watches'?((item.pricePhp>100000?'50':'30')+'% deposit '+php(Math.round(item.pricePhp*(item.pricePhp>100000?0.5:0.3)))):'full payment upfront';
+ return 'Hi StilHaus, I want to reserve the '+item.name+([item.colour,item.size].filter(Boolean).length?' ('+[item.colour,item.size].filter(Boolean).join(', ')+')':'')+'. Price '+php(item.pricePhp)+', '+pay+'. '+item.url+' Please confirm availability.';
 }
 function detailItem(){
  var sizeBtn=$('#detailSizes .sizebtn.sel');
