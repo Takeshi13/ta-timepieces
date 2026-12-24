@@ -1,5 +1,95 @@
 [
   {
+    "slug": "hamilton-american-classic-cushion-mechanical-30mm-h36119520",
+    "brand": "Hamilton",
+    "model": "American Classic Cushion Mechanical 30mm",
+    "reference": "H36119520",
+    "tagline": "Beige dial · 30 × 30mm · Hand-wound H-42 · Brown leather",
+    "eur": 1204.5,
+    "php": 84026,
+    "featured": true,
+    "images": [
+      "/assets/hamilton-cushion-h36119520-1.svg?v=20261224watch",
+      "/assets/hamilton-cushion-h36119520-2.svg?v=20261224watch",
+      "/assets/hamilton-cushion-h36119520-3.svg?v=20261224watch"
+    ],
+    "name": "Hamilton American Classic Cushion Mechanical 30mm",
+    "deposit": 25208,
+    "depositPercent": 30
+  },
+  {
+    "slug": "hamilton-jazzmaster-auto-40mm-h32435750",
+    "brand": "Hamilton",
+    "model": "Jazzmaster Auto 40mm",
+    "reference": "H32435750",
+    "tagline": "Silver dial · 40mm · Automatic H-10 · Black calfskin · Date",
+    "eur": 687.5,
+    "php": 47960,
+    "featured": true,
+    "images": [
+      "/assets/hamilton-jazzmaster-h32435750-1.svg?v=20261224watch",
+      "/assets/hamilton-jazzmaster-h32435750-2.svg?v=20261224watch",
+      "/assets/hamilton-jazzmaster-h32435750-3.svg?v=20261224watch"
+    ],
+    "name": "Hamilton Jazzmaster Auto 40mm",
+    "deposit": 14388,
+    "depositPercent": 30
+  },
+  {
+    "slug": "longines-conquest-v-h-p-gmt-43mm-l3-728-2-56-6",
+    "brand": "Longines",
+    "model": "Conquest V.H.P. GMT 43mm",
+    "reference": "L3.728.2.56.6",
+    "tagline": "Black PVD steel · 43mm · Quartz V.H.P. GMT",
+    "eur": 1903.0,
+    "php": 132753,
+    "featured": true,
+    "images": [
+      "/assets/longines-conquest-vhp-l37282566-1.svg?v=20261224watch",
+      "/assets/longines-conquest-vhp-l37282566-2.svg?v=20261224watch",
+      "/assets/longines-conquest-vhp-l37282566-3.svg?v=20261224watch"
+    ],
+    "name": "Longines Conquest V.H.P. GMT 43mm",
+    "deposit": 66377,
+    "depositPercent": 50
+  },
+  {
+    "slug": "hamilton-boulton-mechanical-h13519711",
+    "brand": "Hamilton",
+    "model": "Boulton Mechanical",
+    "reference": "H13519711",
+    "tagline": "White Roman dial · 34 × 38mm · Hand-wound H-50 · Blue hands",
+    "eur": 1072.5,
+    "php": 74818,
+    "featured": true,
+    "images": [
+      "/assets/hamilton-boulton-h13519711-1.svg?v=20261224watch",
+      "/assets/hamilton-boulton-h13519711-2.svg?v=20261224watch",
+      "/assets/hamilton-boulton-h13519711-3.svg?v=20261224watch"
+    ],
+    "name": "Hamilton Boulton Mechanical",
+    "deposit": 22445,
+    "depositPercent": 30
+  },
+  {
+    "slug": "longines-hydroconquest-quartz-30mm-green-l3-369-4-09-6",
+    "brand": "Longines",
+    "model": "HydroConquest Quartz 30mm Green",
+    "reference": "L3.369.4.09.6",
+    "tagline": "Green sunray dial · 30mm · Quartz · Steel bracelet · 300m",
+    "eur": 1595.0,
+    "php": 111267,
+    "featured": true,
+    "images": [
+      "/assets/longines-hydroconquest-l33694096-1.svg?v=20261224watch",
+      "/assets/longines-hydroconquest-l33694096-2.svg?v=20261224watch",
+      "/assets/longines-hydroconquest-l33694096-3.svg?v=20261224watch"
+    ],
+    "name": "Longines HydroConquest Quartz 30mm Green",
+    "deposit": 55634,
+    "depositPercent": 50
+  },
+  {
     "slug": "tissot-prx-t137-410",
     "brand": "Tissot",
     "model": "PRX 40mm Quartz",
