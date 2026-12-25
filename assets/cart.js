@@ -7,10 +7,8 @@
 var LS_CART='sh_cart_v1',LS_SESSION='sh_cart_session_v1';
 var WA='639524111556';
 var TURNSTILE_SITEKEY='0x4AAAAAAG4KPStA4B3JbamV';
-var turnstileToken='',turnstileWidget=null,turnstileLoading=false;
+var turnstileToken='',turnstileWidget=null,turnstileLoading=false,nextCartNumber='';
 var LINKS={whatsapp:'https://wa.me/'+WA,messenger:'https://m.me/1516892301508518',viber:'viber://chat?number=%2B'+WA,instagram:'https://ig.me/m/tastilhaus',email:'mailto:ta.stilhaus@gmail.com'};
-var CONTACTS=[['WhatsApp','+63 952 411 1556','whatsapp'],['Messenger','Stilhaus on Facebook','messenger'],['Viber','+63 952 411 1556','viber'],['Instagram','@tastilhaus','instagram'],['Email','ta.stilhaus@gmail.com','email']];
-function contactListHtml(msg){return '<div class="sh-contact-list"><p class="sh-cart-note"><b>Contact StilHaus</b></p>'+CONTACTS.map(function(c){var href=c[2]==='whatsapp'?LINKS.whatsapp+'?text='+encodeURIComponent(msg):c[2]==='viber'?LINKS.viber+'&text='+encodeURIComponent(msg):c[2]==='email'?LINKS.email+'?subject='+encodeURIComponent('StilHaus cart request')+'&body='+encodeURIComponent(msg):LINKS[c[2]];return '<a class="sh-contact-row" target="_blank" rel="noopener" href="'+href+'"><span>'+c[0]+'</span><span>'+c[1]+'</span></a>'}).join('')+'</div>'}
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -79,30 +77,29 @@ function buildUI(){
   drawer.innerHTML='<div class="sh-cart-head"><h2>Your cart</h2><button class="sh-cart-close" aria-label="Close cart">×</button></div>'+
   '<div class="sh-cart-items"></div>'+
   '<div class="sh-cart-foot"><div class="sh-cart-subtotal"><span>Product subtotal</span><span class="sh-sub-val"></span></div>'+
-  '<p class="sh-cart-note">Shipping, import charges and payment are not confirmed here. Watches: deposit on confirmed order. Clothing and accessories: full payment upfront. Send your cart and talk with us first. Nothing is ordered or paid until we agree everything in chat.</p>'+
+  '<p class="sh-cart-note">Shipping, import charges and payment are agreed in chat. Watches: exact deposit only (30% up to PHP 100,000; 50% over PHP 100,000). Clothing and accessories: 100% full payment upfront. Nothing is ordered or paid on this website.</p>'+
   '<p class="sh-cart-note">Your cart is saved on this device and an anonymous copy of the items is stored for up to 14 days so we can see what you added and help when you message us. We cannot contact you from a cart alone.</p>'+
-  '<button class="sh-cart-talk">Send cart / Talk to us</button></div>';
+  '<button class="sh-cart-talk">Send cart</button></div>';
   document.body.appendChild(overlay);document.body.appendChild(drawer);
   $('.sh-cart-close',drawer).addEventListener('click',closeDrawer);
   $('.sh-cart-talk',drawer).addEventListener('click',openCheckout);
   checkoutBox=document.createElement('div');checkoutBox.className='sh-checkout';
-  checkoutBox.innerHTML='<div class="sh-checkout-box" role="dialog" aria-label="Send your cart">'+
-  '<h2>Send cart / Talk to us</h2><p class="sh-cart-note">This sends us your cart so we can talk. It is not a confirmed order and no payment is taken here. We agree payment, shipping and import charges together in chat. Watches: deposit. Clothing and accessories: full payment upfront.</p>'+
-  '<label>Your name *<input name="name" autocomplete="name" required></label>'+
-  '<label>Phone / Email *<input name="phone" autocomplete="tel" required></label>'+
-  '<label>City *<input name="city" required></label>'+
-  '<label>Message *<textarea name="notes" rows="2" required aria-required="true" placeholder="Write your message">Hi, I added these to my cart, can we talk?</textarea></label>'+
+  checkoutBox.innerHTML='<div class="sh-checkout-box" role="dialog" aria-modal="true" aria-label="Send cart">'+
+  '<h2>Send cart</h2><p class="sh-cart-note">Choose where you would like to talk with us. Nothing is ordered or paid on this website.</p>'+
+  '<div class="sh-contact-options" role="group" aria-label="Choose a contact app">'+[['whatsapp','WhatsApp'],['messenger','Messenger'],['instagram','Instagram'],['viber','Viber'],['email','Email']].map(function(c){return '<button type="button" class="sh-channel-choice" data-channel="'+c[0]+'" aria-pressed="false">'+c[1]+'</button>'}).join('')+'</div>'+
+  '<label for="sh-name">Your name</label><input id="sh-name" name="name" autocomplete="name" maxlength="120" required>'+
+  '<label class="sh-contact-label" for="sh-contact">Phone number</label><input id="sh-contact" name="contact" type="tel" autocomplete="tel" maxlength="120" required>'+
+  '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sh-honeypot">'+
+  '<p class="sh-cart-note">This is a talk-first request. No payment is taken here.</p>'+
   '<p class="sh-cart-note sh-form-error" aria-live="polite"></p>'+
   '<div class="sh-turnstile" aria-label="Verification"></div><p class="sh-cart-note sh-turnstile-status" aria-live="polite"></p>'+
-  '<div class="sh-channel-row"><button class="sh-channel-btn sh-send">Send cart request</button><button class="sh-channel-btn secondary sh-close-co">Keep shopping</button></div>'+
-  '<div class="sh-result" hidden><p class="sh-cart-note sh-result-note"></p><textarea class="sh-order-text" readonly></textarea>'+
-  '<div class="sh-channel-row"><button class="sh-channel-btn sh-copy">Copy cart message</button></div><div class="sh-contacts"></div>'+
-  '<p class="sh-copied" aria-live="polite"></p></div></div>';
+  '<div class="sh-channel-row"><button type="button" class="sh-channel-btn sh-send">Send Cart</button><button type="button" class="sh-channel-btn secondary sh-close-co">Keep shopping</button></div>'+
+  '<div class="sh-result" hidden><p class="sh-cart-note sh-result-note" aria-live="polite"></p><p class="sh-cart-note sh-email-status"></p><p class="sh-cart-note sh-auto-reply"></p><div class="sh-result-actions"></div><p class="sh-copied" aria-live="polite"></p></div></div>';
   document.body.appendChild(checkoutBox);
   $('.sh-close-co',checkoutBox).addEventListener('click',function(){checkoutBox.classList.remove('open')});
   $('.sh-send',checkoutBox).addEventListener('click',submitRequest);
-  $$('input,textarea',checkoutBox).forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid')})});
-  $('.sh-copy',checkoutBox).addEventListener('click',function(){copyText($('.sh-order-text',checkoutBox).value)});
+  $$('.sh-channel-choice',checkoutBox).forEach(function(b){b.addEventListener('click',function(){selectChannel(b.dataset.channel)})});
+  $$('input',checkoutBox).forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid')})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();checkoutBox.classList.remove('open')}});
 }
 function showAdded(item){
@@ -131,28 +128,10 @@ function renderDrawer(){
 }
 function openDrawer(){renderDrawer();drawer.classList.add('open');overlay.classList.add('open')}
 function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open')}
-function openCheckout(){closeDrawer();checkoutBox.classList.add('open');$('.sh-result',checkoutBox).hidden=true;renderTurnstile()}
-function orderText(req){
-  var sub=subtotal(),lines=[];
-  lines.push('Hi StilHaus, I added these to my cart. Can we talk?');
-  if(req&&req.requestId)lines.push('Cart request: '+req.requestId);
-  if(req&&req.name)lines.push('Name: '+req.name);
-  if(req&&req.phone)lines.push('Phone / Email: '+req.phone);
-  if(req&&req.city)lines.push('City: '+req.city);
-  lines.push('');
-  cart.forEach(function(i){lines.push('- '+i.name+([i.colour,i.size].filter(Boolean).length?' ('+[i.colour,i.size].filter(Boolean).join(', ')+')':'')+' x'+i.qty+' — '+php(i.pricePhp*i.qty));lines.push('  '+i.url)});
-  lines.push('');
-  lines.push('Product subtotal: '+php(sub.php)+' / '+eur(sub.eur));
-  lines.push('Shipping, import charges and payment to agree in chat. Watches: deposit. Clothing and accessories: full payment upfront. Nothing confirmed yet.');
-  if(req&&req.notes)lines.push('Message: '+req.notes);
-  return lines.join('\n');
-}
-function copyText(t){
-  var done=function(){$('.sh-copied',checkoutBox).textContent='Copied. Paste it into the chat and send.'};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();
-  function fallback(){var ta=$('.sh-order-text',checkoutBox);ta.focus();ta.select();try{document.execCommand('copy')}catch(e){}done()}
-}
-
+function openCheckout(){closeDrawer();checkoutBox.classList.add('open');$('.sh-result',checkoutBox).hidden=true;loadNextNumber();renderTurnstile()}
+function selectChannel(ch){checkoutBox.dataset.channel=ch;$$('.sh-channel-choice',checkoutBox).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.channel===ch))});var label=$('.sh-contact-label',checkoutBox),input=$('[name="contact"]',checkoutBox),cfg={whatsapp:['Phone number','tel','tel'],viber:['Phone number','tel','tel'],messenger:['Username','text','username'],instagram:['Username','text','username'],email:['Email','email','email']}[ch];label.textContent=cfg[0];input.type=cfg[1];input.autocomplete=cfg[2];updateSendLabel()}
+function loadNextNumber(){fetch('/api/orders?next=1',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.nextCartNumber)nextCartNumber=d.nextCartNumber;updateSendLabel()}).catch(function(){})}
+function updateSendLabel(){var b=$('.sh-send',checkoutBox);if(b&&!b.disabled)b.textContent='Send '+(nextCartNumber||'Cart')}
 function turnstileStatus(msg){var el=$('.sh-turnstile-status',checkoutBox);if(el)el.textContent=msg||''}
 function resetTurnstile(){turnstileToken='';if(window.turnstile&&turnstileWidget!==null){try{window.turnstile.reset(turnstileWidget)}catch(e){}}}
 function renderTurnstile(){
@@ -161,7 +140,7 @@ function renderTurnstile(){
     if(turnstileLoading)return;turnstileLoading=true;turnstileStatus('Loading verification…');
     var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.defer=true;
     s.onload=function(){turnstileLoading=false;renderTurnstile()};
-    s.onerror=function(){turnstileLoading=false;turnstileStatus('Verification could not load. Check connection, close and reopen Send cart, or copy your cart message below after tapping Send.')};
+    s.onerror=function(){turnstileLoading=false;turnstileStatus('Verification could not load. Check your connection, then close and reopen Send cart.')};
     document.head.appendChild(s);return;
   }
   try{
@@ -173,33 +152,39 @@ function renderTurnstile(){
   }catch(e){turnstileStatus('Verification could not start. Close and reopen Send cart.')}
 }
 function submitRequest(){
+  var sendBtn=$('.sh-send',checkoutBox),popup=null,ch=checkoutBox.dataset.channel;
+  if(ch&&ch!=='email'&&ch!=='viber')popup=window.open('about:blank','_blank');
   var f=function(n){return checkoutBox.querySelector('[name="'+n+'"]').value.trim()};
-  var errEl=$('.sh-form-error',checkoutBox);
-  var missing=[['name','your name'],['phone','phone / email'],['city','city'],['notes','a message']].filter(function(x){return !f(x[0])});
-  ['name','phone','city','notes'].forEach(function(n){checkoutBox.querySelector('[name="'+n+'"]').removeAttribute('aria-invalid')});
-  if(missing.length){errEl.textContent='Please fill in: '+missing.map(function(x){return x[1]}).join(', ')+'.';missing.forEach(function(x){checkoutBox.querySelector('[name="'+x[0]+'"]').setAttribute('aria-invalid','true')});var first=checkoutBox.querySelector('[name="'+missing[0][0]+'"]');first.scrollIntoView({block:'center'});first.focus();return}
+  var errEl=$('.sh-form-error',checkoutBox),missing=[];
+  if(!ch)missing.push('a contact app');if(!f('name'))missing.push('your name');if(!f('contact'))missing.push($('.sh-contact-label',checkoutBox).textContent.toLowerCase());
+  ['name','contact'].forEach(function(n){$('[name="'+n+'"]',checkoutBox).removeAttribute('aria-invalid')});
+  if(missing.length){if(popup)popup.close();var fieldsMissing=missing.filter(function(x){return x!=='a contact app'});errEl.textContent=!ch?(fieldsMissing.length?'Please choose a contact app and enter '+fieldsMissing.join(' and ')+'.':'Please choose a contact app.'):'Please enter '+fieldsMissing.join(' and ')+'.';if(!ch){$$('.sh-channel-choice',checkoutBox)[0].focus();return}if(!f('name'))$('[name="name"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('contact'))$('[name="contact"]',checkoutBox).setAttribute('aria-invalid','true');return}
+  if(ch==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f('contact'))){errEl.textContent='Enter a valid email address.';$('[name="contact"]',checkoutBox).setAttribute('aria-invalid','true');return}
   var sizeless=cart.filter(function(i){return i.type==='clothing'&&!i.size});
-  if(sizeless.length){errEl.textContent='Size needed for '+sizeless.map(function(i){return i.name}).join(', ')+'. Remove it from the cart and add it again with a size selected.';return}
+  if(sizeless.length){if(popup)popup.close();errEl.textContent='Size needed for '+sizeless.map(function(i){return i.name}).join(', ')+'. Remove it from the cart and add it again with a size selected.';return}
   errEl.textContent='';
-  if(!turnstileToken){renderTurnstile();turnstileStatus('Please complete verification first, then tap Send cart request again.');return}
-  var req={sessionId:sessionId(),turnstileToken:turnstileToken,name:f('name'),phone:f('phone'),city:f('city'),channel:'copy',notes:f('notes'),
-    items:cart.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}})};
-  var finish=function(requestId){
-    req.requestId=requestId||'';
-    var text=orderText(req),res=$('.sh-result',checkoutBox);res.hidden=false;
-    $('.sh-order-text',checkoutBox).value=text;
-    $('.sh-contacts',checkoutBox).innerHTML=contactListHtml(text);
-    $('.sh-result-note',checkoutBox).textContent='Cart saved'+(requestId?' as '+requestId:'')+'. Copy the cart message and send it to us on any contact below. We will talk before anything is confirmed or paid.';
-  };
-  var sendBtn=$('.sh-send',checkoutBox);sendBtn.disabled=true;
+  if(!turnstileToken){renderTurnstile();turnstileStatus('Please complete verification first, then tap Send Cart again.');if(popup)popup.close();return}
+  var req={sessionId:sessionId(),turnstileToken:turnstileToken,name:f('name'),contact:f('contact'),channel:ch,website:f('website'),items:cart.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}})};
+  sendBtn.disabled=true;
   fetch('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(req)})
     .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
-    .then(function(x){sendBtn.disabled=false;resetTurnstile();
-      if(x.ok&&x.d.requestId)finish(x.d.requestId);
-      else{finish('');$('.sh-result-note',checkoutBox).textContent='Your cart was not saved by the website ('+((x.d&&x.d.error)||'verification or connection failed')+'). Please verify again and resend, or copy the cart message and paste it into any contact below so we still see it.';turnstileStatus('Verification reset. Please verify again before resending.')}})
-    .catch(function(){sendBtn.disabled=false;resetTurnstile();finish('');$('.sh-result-note',checkoutBox).textContent='Your cart was not saved by the website (connection failed). Please verify again and resend, or copy the cart message and paste it into any contact below so we still see it.'});
+    .then(function(x){sendBtn.disabled=false;resetTurnstile();updateSendLabel();if(x.ok&&x.d.cartNumber)finishSuccess(x.d,ch,f('name'),f('contact'),popup);else{if(popup)popup.close();errEl.textContent='Your cart was not sent ('+((x.d&&x.d.error)||'verification or server error')+'). Please check the details and try again.';turnstileStatus('Verification reset. Please verify again before resending.')}})
+    .catch(function(){sendBtn.disabled=false;resetTurnstile();updateSendLabel();if(popup)popup.close();errEl.textContent='Your cart was not sent because the connection failed. Please verify again and resend.';turnstileStatus('Verification reset. Please verify again before resending.')});
 }
-
+function copyCartText(text){
+  var status=$('.sh-copied',checkoutBox),fallback=function(){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);return ok};
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){status.textContent=''}).catch(function(){if(!fallback())status.textContent='Copy this text: '+text});
+  if(!fallback())status.textContent='Copy this text: '+text;return Promise.resolve();
+}
+function finishSuccess(x,ch,name,contact,popup){
+  var n=x.cartNumber,res=$('.sh-result',checkoutBox),actions=$('.sh-result-actions',checkoutBox),note=$('.sh-result-note',checkoutBox),reply='Hi '+name+', thanks for sending '+n+'. We received your items. Al will confirm availability, sizes, shipping, import and payment here shortly.';
+  res.hidden=false;$('.sh-form-error',checkoutBox).textContent='';note.textContent=n+' sent. We will message you shortly.';$('.sh-email-status',checkoutBox).textContent='';$('.sh-auto-reply',checkoutBox).textContent=ch==='email'?reply:'';actions.innerHTML='';$('.sh-copied',checkoutBox).textContent='';
+  function link(label,url){var a=document.createElement('a');a.className='sh-channel-btn';a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener';actions.appendChild(a)}
+  function copyButton(){var b=document.createElement('button');b.type='button';b.className='sh-channel-btn secondary';b.textContent='Copy '+n;b.addEventListener('click',function(){copyCartText(n).then(function(){if(!$('.sh-copied',checkoutBox).textContent)$('.sh-copied',checkoutBox).textContent=n+' copied. Paste it into the chat and send.'})});actions.appendChild(b)}
+  if(ch==='whatsapp'){var wa=LINKS.whatsapp+'?text='+encodeURIComponent('Hi, my cart is '+n+'. Can we talk?');if(popup)popup.location=wa;else window.open(wa,'_blank','noopener');link('Open WhatsApp',wa)}
+  else if(ch==='messenger'||ch==='instagram'||ch==='viber'){var url=ch==='messenger'?LINKS.messenger:ch==='instagram'?LINKS.instagram:LINKS.viber;copyCartText(n).then(function(){if(!$('.sh-copied',checkoutBox).textContent)$('.sh-copied',checkoutBox).textContent=n+' copied. Paste it into the chat and send.'});if(ch==='viber'){var viberLink=document.createElement('a');viberLink.href=url;viberLink.hidden=true;document.body.appendChild(viberLink);viberLink.click();document.body.removeChild(viberLink)}else if(popup)popup.location=url;else window.open(url,'_blank','noopener');link('Open '+(ch==='messenger'?'Messenger':ch==='instagram'?'Instagram':'Viber'),url);copyButton()}
+  else {$('.sh-email-status',checkoutBox).textContent=x.customerEmailSent?'We sent a confirmation to '+contact+'.':'We received your cart. Al will reply to you by email shortly.'}
+}
 /* ---------- declutter: Contact us / Reserve dropdowns ---------- */
 var CHANNELS=[['whatsapp','WhatsApp'],['messenger','Messenger'],['viber','Viber'],['instagram','Instagram']];
 var CONTACT_CHANNELS=[['whatsapp','WhatsApp · +63 952 411 1556'],['messenger','Messenger · Stilhaus'],['viber','Viber · +63 952 411 1556'],['instagram','Instagram · @tastilhaus'],['email','Email · ta.stilhaus@gmail.com']];

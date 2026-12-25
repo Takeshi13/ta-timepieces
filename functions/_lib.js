@@ -87,6 +87,16 @@ export async function notifyNewRequest(env, req) {
         subject: 'StilHaus cart request ' + req.requestId,
         secret,
         request: req,
+        ...(req.cartNumber ? {
+          cartNumber: req.cartNumber,
+          customerName: req.customerName,
+          contactApp: req.contactApp,
+          contact: req.contact,
+          customerEmail: req.customerEmail,
+          customerConfirmationSubject: req.customerConfirmationSubject,
+          customerConfirmationBody: req.customerConfirmationBody,
+          sendCustomerConfirmation: req.sendCustomerConfirmation === true,
+        } : {}),
       }),
     });
   } catch (_) { /* order already saved, notification is best-effort */ }
