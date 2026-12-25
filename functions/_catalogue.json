@@ -71,8 +71,8 @@
     }
    ]
   },
-  "moonswatch-snoopy-s033w701l": {
-   "slug": "moonswatch-snoopy-s033w701l",
+  "moonswatch-snoopy-so33w701l": {
+   "slug": "moonswatch-snoopy-so33w701l",
    "type": "watches",
    "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
    "pricePhp": 68986,
@@ -2435,19 +2435,6 @@
     },
     {
      "name": "White",
-     "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-     ],
-     "soldout": [],
-     "pricePhp": 16115,
-     "priceEur": 231.0
-    },
-    {
-     "name": "Beige/Brown",
      "sizes": [
       "XS",
       "S",
@@ -6157,6 +6144,26 @@
      "soldout": [],
      "pricePhp": 1151,
      "priceEur": 16.5
+    }
+   ]
+  },
+  "axel-arigato-wick-check-shirt": {
+   "slug": "axel-arigato-wick-check-shirt",
+   "type": "clothing",
+   "name": "Axel Arigato Wick Check Shirt",
+   "pricePhp": 16115,
+   "priceEur": 231.0,
+   "variants": [
+    {
+     "name": "Beige/Brown",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "soldout": []
     }
    ]
   }

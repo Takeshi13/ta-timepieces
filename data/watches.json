@@ -9,7 +9,7 @@
     "php": 84026,
     "featured": true,
     "images": [
-      "/assets/hamilton-cushion-h36119520-1.svg?v=20261225cushion",
+      "/assets/hamilton-cushion-h36119520-1.svg?v=20261224watch",
       "/assets/hamilton-cushion-h36119520-2.svg?v=20261224watch",
       "/assets/hamilton-cushion-h36119520-3.svg?v=20261224watch"
     ],
@@ -63,8 +63,8 @@
     "php": 74818,
     "featured": true,
     "images": [
-      "/assets/hamilton-boulton-h13519711-1.svg?v=20261225wc27",
-      "/assets/hamilton-boulton-h13519711-2.svg?v=20261225wc27",
+      "/assets/hamilton-boulton-h13519711-1.svg?v=20261224watch",
+      "/assets/hamilton-boulton-h13519711-2.svg?v=20261224watch",
       "/assets/hamilton-boulton-h13519711-3.svg?v=20261224watch"
     ],
     "name": "Hamilton Boulton Mechanical",
@@ -179,10 +179,10 @@
     "depositPercent": 30
   },
   {
-    "slug": "moonswatch-snoopy-s033w701l",
+    "slug": "moonswatch-snoopy-so33w701l",
     "brand": "Swatch x Omega",
     "model": "MoonSwatch Mission to Earthphase Cold Moon Snoopy",
-    "reference": "S033W701L",
+    "reference": "SO33W701L",
     "tagline": "White dial · 42mm · Quartz chronograph",
     "eur": 988.9,
     "php": 68986,
@@ -360,22 +360,5 @@
       "/assets/hamilton-ventura-elvis80-h24535332-2.svg?v=20261224elvis"
     ],
     "name": "Hamilton Ventura Elvis80 Skeleton Dragon Automatic"
-  },
-  {
-    "slug": "hamilton-khaki-field-automatic-black-42mm-h70575733",
-    "brand": "Hamilton",
-    "model": "Khaki Field Automatic Black 42mm",
-    "reference": "H70575733",
-    "tagline": "Black dial · 42mm · Titanium PVD · Automatic H-10",
-    "eur": 1045,
-    "php": 72899,
-    "deposit": 21870,
-    "depositPercent": 30,
-    "images": [
-      "/assets/hamilton-khaki-field-h70575733.svg?v=20261225khaki",
-      "/assets/hamilton-khaki-field-h70575733-2.svg?v=20261225khaki",
-      "/assets/hamilton-khaki-field-h70575733-3.svg?v=20261225khaki"
-    ],
-    "name": "Hamilton Khaki Field Automatic Black 42mm"
   }
 ]
