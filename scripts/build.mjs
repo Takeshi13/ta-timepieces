@@ -6,7 +6,7 @@ const args=process.argv.slice(2),vi=args.indexOf('--version'),version=vi>=0?args
 if(!version||!/^[-\w.]+$/.test(version))throw new Error('Use --version with a simple cache tag');
 const readJson=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data={watches:readJson('data/watches.json'),clothing:readJson('data/clothing.json'),accessories:readJson('data/accessories.json'),site:readJson('data/site.json')};
-for(const [k,n] of Object.entries({watches:22,clothing:124,accessories:57}))if(data[k].length!==n)throw Error(`${k} expected ${n} products; got ${data[k].length}`);
+for(const [k,n] of Object.entries({watches:31,clothing:124,accessories:57}))if(data[k].length!==n)throw Error(`${k} expected ${n} products; got ${data[k].length}`);
 const changes=new Map(),add=(file,transform)=>{const before=fs.readFileSync(file,'utf8'),after=transform(before);if(after!==before)changes.set(file,{before,after})};
 // Card product attributes are sourced from the catalogue JSON records. Keep the image, layout and interaction markup in the reviewed page templates.
 for(const category of ['clothing','accessories']){const file=`${category}/index.html`,records=new Map(data[category].map(r=>[r['data-slug'],r]));add(file,s=>s.replace(/<article\b[^>]*\bdata-slug="([^"]+)"[^>]*>/g,(tag,slug)=>{const r=records.get(slug);if(!r)return tag;let out=tag;for(const [key,value] of Object.entries(r)){const val=String(value).replaceAll('&','&amp;').replaceAll('"','&quot;');const re=new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}="[^"]*"`);out=out.replace(re,`${key}="${val}"`)}return out}))}
