@@ -32,12 +32,18 @@ export function validateItems(raw) {
     const product = catalogue.items[String(r.slug || '')];
     if (!product) throw new Error('unknown product: ' + r.slug);
     const colour = String(r.colour || '');
-    const variant = product.variants.find(v => v.name === colour) || (colour === '' ? product.variants[0] : null);
+    const cleanColour = colour.trim().toLowerCase();
+    const variant = product.variants.find(v => v.name === colour) ||
+      product.variants.find(v => String(v.name || '').trim().toLowerCase() === cleanColour) ||
+      (colour.trim() === '' ? product.variants[0] : null);
     if (!variant) throw new Error('unknown colour for ' + r.slug);
-    const size = String(r.size || '');
+    let size = String(r.size || '');
     if (variant.sizes.length) {
-      if (!variant.sizes.includes(size)) throw new Error('size required/invalid for ' + r.slug);
-      if (variant.soldout.includes(size)) throw new Error('size sold out for ' + r.slug);
+      const cleanSize = size.trim().toLowerCase();
+      const canonicalSize = variant.sizes.find(s => String(s).trim().toLowerCase() === cleanSize);
+      if (!canonicalSize) throw new Error('size required/invalid for ' + r.slug);
+      if (variant.soldout.some(s => String(s).trim().toLowerCase() === String(canonicalSize).trim().toLowerCase())) throw new Error('size sold out for ' + r.slug);
+      size = canonicalSize;
     }
     const qty = Math.max(1, Math.min(10, parseInt(r.qty, 10) || 1));
     const pricePhp = variant.pricePhp ?? product.pricePhp;
