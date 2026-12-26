@@ -52,3 +52,82 @@ header.nav{border-bottom:1px solid rgba(169,130,79,.22)}
 @media(prefers-reduced-motion:reduce){.lx-menu,.lx-menu-shade{transition:none!important}}
 .lx-contact-list a{display:flex;align-items:center;min-height:42px;color:#241611;text-decoration:none;border-bottom:1px solid rgba(169,130,79,.16)}
 @media(max-width:768px){header.nav{height:63px}.lx-search-btn{display:flex!important;align-items:center;justify-content:center}}
+
+/* Inline mobile search also works on detail pages without search.css/search.js. */
+@media(max-width:768px){
+ .lx-search-panel .site-search{position:relative;display:block!important;width:100%;max-width:100%;margin:0!important;min-width:0}
+ .lx-search-panel .site-search input{display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid rgba(110,20,35,.28);border-radius:999px;background:#FAF5EC;color:#241611;font:inherit;font-size:15px;outline:none}
+ .lx-search-panel .site-search input:focus{border-color:#6E1423;box-shadow:0 0 0 2px rgba(110,20,35,.1)}
+ .lx-search-panel .search-results{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:2;max-height:min(60vh,420px);overflow:auto;background:#fff;border:1px solid rgba(169,130,79,.28);border-radius:12px;box-shadow:0 12px 28px rgba(36,22,17,.14)}
+ .lx-search-panel .search-results[hidden]{display:none}
+ .lx-search-panel .search-results a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;color:#241611;text-decoration:none;border-bottom:1px solid rgba(169,130,79,.14);font-size:14px}
+ .lx-search-panel .search-results a:last-child{border-bottom:0}
+ .lx-search-panel .search-results small{flex:none;color:#78695f;font-size:12px}
+ .lx-search-panel .search-results p{margin:0;padding:14px;color:#78695f;font-size:14px}
+}
+
+@media(max-width:768px){
+ /* Compact home hero so its full product card fits short phone viewports. */
+ .home-hero{padding:14px 0 22px!important;gap:12px!important}
+ .home-hero .hero-copy{margin:0!important}
+ .home-hero .eyebrow{margin:0 0 3px!important;font-size:10px;line-height:1.25}
+ .home-hero .hero-copy h1{font-size:clamp(28px,8vw,38px)!important;line-height:1.02!important;margin:0 0 6px!important}
+ .home-hero .hero-copy .lede{font-size:14px!important;line-height:1.35!important;margin:0 auto 8px!important;max-width:38ch}
+ .home-hero .cta-row{gap:8px!important;margin-top:9px!important}
+ .home-hero .cta-row .button{min-height:38px;padding:0 15px;font-size:12px}
+ .home-hero .hero-card{box-sizing:border-box;min-height:0!important;height:auto;padding:10px 12px 7px!important;gap:5px!important;border-radius:14px!important}
+ .home-hero .hero-slide2{inset:0!important;gap:3px!important;align-content:center!important;padding:2px 4px}
+ .home-hero .hero-slide2 img{height:auto!important;max-height:clamp(108px,31vh,220px)!important;max-width:88%!important;width:auto!important}
+ .home-hero .hero-slide2 span{line-height:1.22}
+ .home-hero .hero-slide2 strong{font-size:15px!important;line-height:1.2}
+ .home-hero .hero-price{font-size:13px;margin:3px 0!important;line-height:1.2}
+ .home-hero .hero-slide2 .deposit,.home-hero .hero-slide2 .deposit-line{font-size:10px!important;margin:1px 0!important;line-height:1.2}
+ .home-hero .hero-card>.hero-dots2{margin-top:2px!important;gap:3px!important}
+ .home-hero .hero-card .hero-dots2 button{width:16px!important;min-width:16px!important;height:18px!important;min-height:18px!important}
+ .home-hero .hero-card .hero-dots2 button::before{width:13px;height:1px}
+ .home-hero .hero-card .hero-dots2 button.active::before{width:16px}
+ .sticky-bar.lx-home-sticky-hidden{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+ .sticky-bar.lx-home-sticky-visible{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important}
+}
+@media(prefers-reduced-motion:reduce){.sticky-bar.lx-home-sticky-hidden{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}}
+
+/* Catalog mobile toolbar and notice. All existing filter controls stay in the DOM. */
+@media(max-width:768px){
+ body{overflow-x:hidden}
+ .shop-head{padding:20px 0 2px!important}
+ .shop-head .eyebrow{margin:0 0 2px!important;font-size:10px;line-height:1.2}
+ .shop-head h1{font-size:clamp(27px,7.5vw,36px)!important;line-height:1.04!important;margin:0 0 6px!important;letter-spacing:-.045em!important}
+ .shop-head>p:not(.eyebrow){font-size:12px!important;line-height:1.35!important;margin:0!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .catalog.wrap{padding-top:10px!important;min-width:0;max-width:100%;box-sizing:border-box}
+ .lx-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;margin:0 0 5px}
+ .lx-filter-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border:1px solid rgba(110,20,35,.28);border-radius:999px;background:#fff;color:#6E1423;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+ .lx-filter-toggle[aria-expanded="true"]{background:#6E1423;color:#fff}
+ .lx-result-badge{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:rgba(110,20,35,.07);color:#6E1423;font-size:11px;white-space:nowrap}
+ .lx-filter-panel{display:none;min-width:0;max-width:100%;box-sizing:border-box}
+ .lx-filter-panel.is-open{display:block}
+ .lx-filter-panel>.filter-row,.lx-filter-panel>.sort-row{min-height:0;overflow:hidden}
+ .lx-filter-panel.is-open>.filter-row,.lx-filter-panel.is-open>.sort-row{overflow:visible}
+ .filter-row{display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px!important;margin:0!important;padding:0 0 8px!important;min-width:0;max-width:100%;box-sizing:border-box}
+ .filter-row>div:first-child{min-width:0;max-width:100%;box-sizing:border-box}
+ .filter-row .filter-label{display:none!important}
+ .filter-row .chips,.lx-filter-panel>.chips{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;min-width:0;max-width:100%;box-sizing:border-box;padding:2px 1px 5px!important;margin:0!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .filter-row .chips::-webkit-scrollbar,.lx-filter-panel>.chips::-webkit-scrollbar{display:none}
+ .filter-row .chip,.lx-filter-panel>.chips .chip{flex:0 0 auto;min-height:34px;padding:6px 12px;font-size:12px}
+ .lx-filter-panel>.filter-label{display:none!important}
+ .lx-filter-panel>.sort-row{display:flex;align-items:center;gap:8px;margin:2px 0 7px!important}
+ .lx-filter-panel>.sort-row>label{font-size:12px}
+ .lx-filter-panel>.sort-row select{min-height:36px;max-width:100%;font-size:12px}
+ .filter-row>.catalog-tools,.sort-row>.catalog-tools{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important;width:100%!important;max-width:100%;margin:0!important;flex:none!important}
+ .catalog-tools .catalog-search-label{grid-column:1/-1;min-width:0}
+ .catalog-tools input,.catalog-tools select{width:100%;max-width:100%;min-height:38px;padding:8px 11px;font-size:12px}
+ .catalog-tools .tool-count{grid-column:1/-1;font-size:11px}
+ .filter-wrap{width:100%}
+ .filter-btn{min-height:36px}
+ .lx-mobile-result-detail{display:none!important}
+ .import-note{box-sizing:border-box;position:relative;min-height:38px;max-height:40px;overflow:hidden;margin:7px 0 9px!important;padding:9px 34px 8px 11px!important;border:1px solid rgba(169,130,79,.3)!important;border-left:3px solid #6E1423!important;border-radius:7px!important;font-size:11px!important;line-height:18px!important;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+ .import-note::after{content:"i  More";position:absolute;right:8px;top:8px;color:#6E1423;font-size:10px;font-weight:700;background:#FAF5EC;padding-left:4px}
+ .import-note.is-expanded{max-height:200px;white-space:normal;padding-right:11px!important}
+ .import-note.is-expanded::after{content:"";display:none}
+ .grid{margin-top:8px!important;gap:14px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){.lx-filter-panel{transition:none!important}}
