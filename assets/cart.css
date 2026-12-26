@@ -101,3 +101,9 @@
 .sh-checkout-box [aria-invalid="true"]{border-color:#8a1f2d!important;outline:2px solid rgba(138,31,45,.25)}
 @keyframes shBump{30%{transform:scale(1.18)}}
 .sh-cart-btn.sh-bump{animation:shBump .35s ease}
+
+.sh-payment-breakdown{border:1px solid #E7D9BE;border-radius:14px;padding:10px 12px;margin:12px 0;color:#241611;font-size:13px;line-height:1.4}
+.sh-payment-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.sh-payment-breakdown strong{text-align:right;white-space:nowrap}
+.sh-payment-breakdown .sh-breakdown-total{border-top:1px solid #E7D9BE;margin-top:4px;padding-top:9px;font-weight:750}
+.sh-payment-breakdown p{margin:7px 0 0;color:#5C4A3F}

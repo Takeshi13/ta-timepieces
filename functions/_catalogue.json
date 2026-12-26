@@ -3030,7 +3030,7 @@
    "priceEur": 0,
    "variants": [
     {
-     "name": "White",
+     "name": "Light Blue/White",
      "sizes": [
       "XS",
       "S",
@@ -4931,6 +4931,22 @@
      "soldout": [],
      "pricePhp": 4527,
      "priceEur": 64.9
+    }
+   ]
+  },
+  "cold-culture-court-tote-bag": {
+   "slug": "cold-culture-court-tote-bag",
+   "type": "accessories",
+   "name": "Cold Culture Court Tote Bag",
+   "pricePhp": 4527,
+   "priceEur": 64.9,
+   "variants": [
+    {
+     "name": "Navy",
+     "sizes": [
+      "ONE SIZE"
+     ],
+     "soldout": []
     }
    ]
   },

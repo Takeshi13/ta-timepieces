@@ -2,14 +2,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const args=process.argv.slice(2),vi=args.indexOf('--version'),version=vi>=0?args[vi+1]:'20261226cart2',check=args.includes('--check');
+const args=process.argv.slice(2),vi=args.indexOf('--version'),version=vi>=0?args[vi+1]:'20261226cart3',check=args.includes('--check');
 if(!version||!/^[-\w.]+$/.test(version))throw new Error('Use --version with a simple cache tag');
 const readJson=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data={watches:readJson('data/watches.json'),clothing:readJson('data/clothing.json'),accessories:readJson('data/accessories.json'),site:readJson('data/site.json')};
 for(const [k,n] of Object.entries({watches:31,clothing:124,accessories:57}))if(data[k].length!==n)throw Error(`${k} expected ${n} products; got ${data[k].length}`);
 const changes=new Map(),add=(file,transform)=>{const before=fs.readFileSync(file,'utf8'),after=transform(before);if(after!==before)changes.set(file,{before,after})};
+const attr=value=>String(value).replace(/&(?!amp;|lt;|gt;|quot;|#39;)/g,'&amp;').replaceAll('\"','&quot;');
 // Card product attributes are sourced from the catalogue JSON records. Keep the image, layout and interaction markup in the reviewed page templates.
-for(const category of ['clothing','accessories']){const file=`${category}/index.html`,records=new Map(data[category].map(r=>[r['data-slug'],r]));add(file,s=>s.replace(/<article\b[^>]*\bdata-slug="([^"]+)"[^>]*>/g,(tag,slug)=>{const r=records.get(slug);if(!r)return tag;let out=tag;for(const [key,value] of Object.entries(r)){const val=String(value).replaceAll('&','&amp;').replaceAll('"','&quot;');const re=new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}="[^"]*"`);out=out.replace(re,`${key}="${val}"`)}return out}))}
+for(const category of ['clothing','accessories']){const file=`${category}/index.html`,records=new Map(data[category].map(r=>[r['data-slug'],r]));add(file,s=>s.replace(/<article\b[^>]*\bdata-slug="([^"]+)"[^>]*>/g,(tag,slug)=>{const r=records.get(slug);if(!r)return tag;let out=tag;for(const [key,value] of Object.entries(r)){const val=attr(value);const re=new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}="[^"]*"`);out=out.replace(re,`${key}="${val}"`)}return out}))}
 // Keep visible catalogue result labels synced to the rendered record totals.
 for(const category of ['clothing','accessories'])add(`${category}/index.html`,s=>s.replace(/(<p class="results" id="resultsLabel">Showing )\d+( styles<\/p>)/,`$1${data[category].length}$2`));
 // Reviewed SEO copy is stored in data and synced verbatim. Builds never invent metadata text.
@@ -22,7 +23,7 @@ for(const w of data.watches){const file=`watches/${w.slug}/index.html`;if(!fs.ex
 const sitemapUrls=data.site.sitemapUrls;
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemapUrls.map(u=>`<url><loc>https://tastilhaus.pages.dev${u}</loc></url>`).join('\n')+'\n</urlset>\n';
 add('sitemap.xml',()=>sitemap);
-// Apply current cache tag to all CSS/JS and WebP URLs in source files; preserve SVGs and unrelated resources.
+// Cart assets get a dedicated cache tag; other reviewed image and script URLs retain their own tags.
 const candidates=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(['.git','node_modules','.tmp-work'].includes(e.name))continue;const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else if(/\.(?:html|js|json)$/.test(f)&&!f.startsWith('scripts/'))candidates.push(f)}}walk('.');
-for(const file of candidates)add(file,s=>s.replace(/((?:src|href)="[^"]*\.(?:css|js|webp))(?:\?v=[^"\s]*)?"/g,`$1?v=${version}"`));
+for(const file of candidates)add(file,s=>s.replace(/((?:src|href)="[^"]*\/cart\.(?:css|js))(?:\?v=[^"\s]*)?"/g,`$1?v=${version}"`));
 if(check){if(changes.size){console.error(`DRIFT: ${changes.size} generated file(s)`);for(const [f,v] of changes)console.error(` - ${f} (${crypto.createHash('sha256').update(v.before).digest('hex').slice(0,8)} → ${crypto.createHash('sha256').update(v.after).digest('hex').slice(0,8)})`);process.exitCode=1}else console.log(`PASS: no drift; watches ${data.watches.length}, clothing ${data.clothing.length}, accessories ${data.accessories.length}; version ${version}.`)}else{for(const [file,x] of changes)fs.writeFileSync(file,x.after);console.log(`Synced ${changes.size} generated files; watches ${data.watches.length}, clothing ${data.clothing.length}, accessories ${data.accessories.length}; version ${version}.`)}

@@ -27,7 +27,7 @@ export async function sha256(text) {
 export function validateItems(raw) {
   if (!Array.isArray(raw) || raw.length > 30) throw new Error('invalid items');
   const items = [];
-  let subtotalPhp = 0, subtotalEur = 0, count = 0;
+  let subtotalPhp = 0, subtotalEur = 0, watchDepositPhp = 0, watchDepositEur = 0, fullPaymentPhp = 0, fullPaymentEur = 0, count = 0;
   for (const r of raw) {
     const product = catalogue.items[String(r.slug || '')];
     if (!product) throw new Error('unknown product: ' + r.slug);
@@ -42,10 +42,20 @@ export function validateItems(raw) {
     const qty = Math.max(1, Math.min(10, parseInt(r.qty, 10) || 1));
     const pricePhp = variant.pricePhp ?? product.pricePhp;
     const priceEur = variant.priceEur ?? product.priceEur;
-    items.push({ slug: product.slug, type: product.type, name: product.name, colour, size, qty, pricePhp, priceEur });
-    subtotalPhp += pricePhp * qty; subtotalEur += priceEur * qty; count += qty;
+    const linePhp = pricePhp * qty, lineEur = priceEur * qty;
+    const depositRate = product.type === 'watches' ? (pricePhp >= 100000 ? 0.5 : 0.3) : 1;
+    const depositPhp = product.type === 'watches' ? Math.round(linePhp * depositRate) : linePhp;
+    const depositEur = Math.round(lineEur * depositRate * 100) / 100;
+    items.push({ slug: product.slug, type: product.type, name: String(product.name || '').replace(/\s*[·|–-]\s*Stilhaus\s*$/i, '').trim(), colour, size, qty, pricePhp, priceEur, depositRate, depositPhp, depositEur });
+    subtotalPhp += linePhp; subtotalEur += lineEur; count += qty;
+    if (product.type === 'watches') { watchDepositPhp += depositPhp; watchDepositEur += depositEur; }
+    else { fullPaymentPhp += linePhp; fullPaymentEur += lineEur; }
   }
-  return { items, subtotalPhp, subtotalEur: Math.round(subtotalEur * 100) / 100, count };
+  subtotalEur = Math.round(subtotalEur * 100) / 100;
+  watchDepositEur = Math.round(watchDepositEur * 100) / 100;
+  fullPaymentEur = Math.round(fullPaymentEur * 100) / 100;
+  const depositDuePhp = watchDepositPhp + fullPaymentPhp, depositDueEur = Math.round((watchDepositEur + fullPaymentEur) * 100) / 100;
+  return { items, subtotalPhp, subtotalEur, count, watchDepositPhp, watchDepositEur, fullPaymentPhp, fullPaymentEur, depositDuePhp, depositDueEur, remainderPhp: subtotalPhp - depositDuePhp, remainderEur: Math.round((subtotalEur - depositDueEur) * 100) / 100 };
 }
 
 export async function rateLimit(env, key, limit = 60, windowSec = 3600) {

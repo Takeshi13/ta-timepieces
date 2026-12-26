@@ -6,10 +6,10 @@ function confirmation(name, cartNumber) {
   return `Hi ${name}, thanks for sending ${cartNumber}. We received your items. Al will confirm availability, sizes, shipping, import and payment here shortly.`;
 }
 async function insertOrder(env, values, emailChannel) {
-  const withContactApp = `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at,contact_app) VALUES (?,?,?,?,?,?,?,?,?,?,0,0,'New cart request',?,?,?)`;
-  const base = `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,0,0,'New cart request',?,?)`;
+  const withContactApp = `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at,contact_app) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'New cart request',?,?,?)`;
+  const base = `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'New cart request',?,?)`;
   const bind = (sql, ch, notes, app) => {
-    const params = [values.id, values.hash, values.name, values.contact, '', ch, notes, values.items, values.php, values.eur, values.now, values.now];
+    const params = [values.id, values.hash, values.name, values.contact, '', ch, notes, values.items, values.php, values.eur, values.depositDuePhp, values.remainderPhp, values.now, values.now];
     if (app !== undefined) params.push(app);
     return env.DB.prepare(sql).bind(...params).run();
   };
@@ -75,10 +75,10 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare(`INSERT INTO order_counter (year,next_number) VALUES (?,1) ON CONFLICT(year) DO UPDATE SET next_number=next_number+1`).bind(year).run();
     const row = await env.DB.prepare('SELECT next_number FROM order_counter WHERE year=?').bind(year).first();
     const requestId = 'SH-' + year + '-' + String(row.next_number).padStart(3, '0');
-    await env.DB.prepare(`INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,0,0,'New talk request',?,?)`).bind(requestId, hash, name.slice(0,120), phone.slice(0,120), city.slice(0,120), channel, notes.slice(0,1000), JSON.stringify(v.items), v.subtotalPhp, Math.round(v.subtotalEur*100), now, now).run();
+    await env.DB.prepare(`INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'New talk request',?,?)`).bind(requestId, hash, name.slice(0,120), phone.slice(0,120), city.slice(0,120), channel, notes.slice(0,1000), JSON.stringify(v.items), v.subtotalPhp, Math.round(v.subtotalEur*100), v.depositDuePhp, v.remainderPhp, now, now).run();
     await env.DB.prepare("UPDATE carts SET status='converted',converted_order_id=? WHERE session_hash=?").bind(requestId, hash).run();
     await notifyNewRequest(env, { requestId, channel, subtotalPhp: v.subtotalPhp, items: v.items });
-    return json({ ok: true, requestId, subtotalPhp: v.subtotalPhp, subtotalEur: v.subtotalEur });
+    return json({ ok: true, requestId, subtotalPhp: v.subtotalPhp, subtotalEur: v.subtotalEur, depositDuePhp: v.depositDuePhp, depositDueEur: v.depositDueEur, remainderPhp: v.remainderPhp, remainderEur: v.remainderEur, watchDepositPhp: v.watchDepositPhp, watchDepositEur: v.watchDepositEur, fullPaymentPhp: v.fullPaymentPhp, fullPaymentEur: v.fullPaymentEur });
   }
 
   const channel = String(body.channel || '').trim(), contact = String(body.contact || '').trim();
@@ -95,12 +95,12 @@ export async function onRequestPost({ request, env }) {
     number = Number(row?.assigned);
   } catch (_) { return json({ error: 'cart numbering unavailable' }, 503); }
   const cartNumber = cartLabel(number), autoReply = confirmation(name.slice(0,120), cartNumber);
-  const values = { id: cartNumber, hash, name: name.slice(0,120), contact: contact.slice(0,120), channel, items: JSON.stringify(v.items), php: v.subtotalPhp, eur: Math.round(v.subtotalEur*100), now };
+  const values = { id: cartNumber, hash, name: name.slice(0,120), contact: contact.slice(0,120), channel, items: JSON.stringify(v.items), php: v.subtotalPhp, eur: Math.round(v.subtotalEur*100), depositDuePhp: v.depositDuePhp, remainderPhp: v.remainderPhp, now };
   try { await insertOrder(env, values, channel === 'email'); }
   catch (_) { return json({ error: 'cart could not be saved' }, 500); }
   try { await env.DB.prepare("UPDATE carts SET status='converted',converted_order_id=? WHERE session_hash=?").bind(cartNumber, hash).run(); } catch (_) {}
   const subject = cartNumber + ' received';
   await notifyNewRequest(env, { requestId: cartNumber, cartNumber, channel, contactApp: channel, contact, customerName: name.slice(0,120), ...(channel === 'email' ? { customerEmail: contact } : {}), customerConfirmationSubject: subject, customerConfirmationBody: autoReply, sendCustomerConfirmation: channel === 'email', subtotalPhp: v.subtotalPhp, items: v.items });
   const provider = channel === 'email' ? await sendCustomerEmail(env, contact, subject, autoReply, cartNumber, name.slice(0,120)) : null;
-  return json({ ok: true, cartNumber, requestId: cartNumber, channel, customerEmailSent: !!provider, customerEmailProvider: provider });
+  return json({ ok: true, cartNumber, requestId: cartNumber, channel, customerEmailSent: !!provider, customerEmailProvider: provider, subtotalPhp: v.subtotalPhp, subtotalEur: v.subtotalEur, depositDuePhp: v.depositDuePhp, depositDueEur: v.depositDueEur, remainderPhp: v.remainderPhp, remainderEur: v.remainderEur, watchDepositPhp: v.watchDepositPhp, watchDepositEur: v.watchDepositEur, fullPaymentPhp: v.fullPaymentPhp, fullPaymentEur: v.fullPaymentEur });
 }
