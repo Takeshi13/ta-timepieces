@@ -234,12 +234,21 @@ function detailItem(){
  var sizeBtn=$('#detailSizes .sizebtn.sel');
  var allSizes=$$('#detailSizes .sizebtn'),sizes=allSizes.filter(function(x){return !x.disabled});
  if(allSizes.length&&!sizeBtn)return null;if(sizeBtn&&(sizeBtn.disabled||sizeBtn.getAttribute('aria-disabled')==='true'))return null;
+ var detail=$('#detailView'),slug=detail&&detail.dataset.slug||'';
  var card=window.__shCurrentCard;
+ if(!card||!card.dataset||!card.dataset.slug||card.dataset.slug!==slug){
+  card=$$('.card').filter(function(c){return slug&&c.dataset.slug===slug})[0]||null;
+ }
+ if(!card){
+  var pathMatch=location.pathname.match(/^\/(clothing|accessories|watches)\/([^/]+)\/?$/);
+  if(pathMatch)card=$$('.card').filter(function(c){return c.dataset.slug===pathMatch[2]||c.dataset.url===location.pathname})[0]||null;
+ }
  if(card)return cardItem(card,sizeBtn?sizeBtn.textContent.trim():'');
  var brand=($('#detailBrand')||{}).textContent||'',model=($('#detailModel')||{}).textContent||'';
+ var path=location.pathname.match(/^\/(clothing|accessories|watches)\/([^/]+)\/?$/);
  var colourEl=$('#detailColourLabel .colour-name')||$('#detailColourLabel');
  var pricePhp=Number((($('#detailPrice')||{}).textContent||'').replace(/[^0-9]/g,''))||0;
- return {slug:(brand+' '+model).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),type:location.pathname.indexOf('/accessories')===0?'accessories':'clothing',name:(brand+' '+model).trim(),colour:colourEl?colourEl.textContent.replace(/^Colour:\s*/,'').trim():'',size:sizeBtn?sizeBtn.textContent.trim():'',pricePhp:pricePhp,priceEur:Math.round(pricePhp/69.76*100)/100,img:($('#detailTrack img')||{}).src||'',url:location.href.split('#')[0],requiresSize:allSizes.length>0,soldout:[]};
+ return {slug:slug||(path&&path[2])||(brand+' '+model).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),type:path?path[1]:(location.pathname.indexOf('/accessories')===0?'accessories':'clothing'),name:(brand+' '+model).trim(),colour:colourEl?colourEl.textContent.replace(/^Colour:\s*/,'').trim():'',size:sizeBtn?sizeBtn.textContent.trim():'',pricePhp:pricePhp,priceEur:Math.round(pricePhp/69.76*100)/100,img:($('#detailTrack img')||{}).src||'',url:location.href.split('#')[0],requiresSize:allSizes.length>0,soldout:[]};
 }
 /* ---------- injection ---------- */
 function injectHeader(){
