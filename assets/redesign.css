@@ -33,7 +33,6 @@ html.js-reveal .reveal.is-in{opacity:1;transform:none}
 
 /* Rich cozy background */
 body{background:radial-gradient(1200px 600px at 15% -5%,rgba(110,20,35,.14),transparent 60%),radial-gradient(1000px 500px at 90% 10%,rgba(190,140,70,.18),transparent 55%),linear-gradient(180deg,#FBF3E4 0%,#F6EBD8 45%,#EFE0C8 100%);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(110,20,35,.06) 1px,transparent 1px);background-size:22px 22px;z-index:-1}
 .card{background:linear-gradient(180deg,#FFFDF8,#F8EEDC);box-shadow:0 18px 40px rgba(80,35,20,.14),0 2px 8px rgba(80,35,20,.08);border-color:rgba(110,20,35,.18)}
 .mission{background:linear-gradient(160deg,#5A0F1D,#7A1A2B);color:#FAF5EC;border-radius:24px;box-shadow:0 24px 50px rgba(90,15,29,.28)}
 .mission p,.mission li{color:#F3E7D3}
@@ -66,7 +65,6 @@ body{background:
  radial-gradient(760px 460px at 96% 4%,rgba(169,130,79,.26),transparent 58%),
  radial-gradient(700px 700px at 50% 115%,rgba(110,20,35,.12),transparent 65%),
  linear-gradient(180deg,#F7EBD7 0%,#F3E3C8 38%,#EEDDBE 72%,#F6EBD8 100%)}
-body::before{opacity:.5;background-image:radial-gradient(rgba(90,50,25,.10) .7px,transparent .8px),radial-gradient(rgba(255,255,255,.35) .6px,transparent .7px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
 .nav{background:rgba(247,235,215,.88);border-bottom:1px solid rgba(110,20,35,.22);box-shadow:0 1px 0 rgba(255,255,255,.6)}
 .logo{font-size:27px;font-weight:700}
 .logo::after{content:"";display:block;height:2px;background:var(--red);width:34px;margin-top:1px}
