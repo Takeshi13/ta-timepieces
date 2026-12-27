@@ -39,12 +39,19 @@ export function validateItems(raw) {
     if (!variant) throw new Error('unknown colour for ' + r.slug);
     let size = String(r.size || '');
     if (variant.sizes.length) {
+      if (variant.sizes.length === 1 && !size.trim()) size = variant.sizes[0];
       const cleanSize = size.trim().toLowerCase();
-      const canonicalSize = variant.sizes.find(s => String(s).trim().toLowerCase() === cleanSize);
+      let canonicalSize = variant.sizes.find(s => String(s).trim().toLowerCase() === cleanSize);
+      if (!canonicalSize && variant.sizes.length === 1 && size.trim()) {
+        const genericSize = cleanSize.replace(/[\s/-]/g, '');
+        if (['onesize', 'one', 'os', 'freesize', 'unisize', 'onesizefitsall'].includes(genericSize)) {
+          canonicalSize = variant.sizes[0];
+        }
+      }
       if (!canonicalSize) throw new Error('size required/invalid for ' + r.slug);
       if (variant.soldout.some(s => String(s).trim().toLowerCase() === String(canonicalSize).trim().toLowerCase())) throw new Error('size sold out for ' + r.slug);
       size = canonicalSize;
-    }
+    } else if (product.type !== 'watches' && !size.trim()) size = 'One Size';
     const qty = Math.max(1, Math.min(10, parseInt(r.qty, 10) || 1));
     const pricePhp = variant.pricePhp ?? product.pricePhp;
     const priceEur = variant.priceEur ?? product.priceEur;

@@ -5,6 +5,15 @@
 (function(){
 'use strict';
 var LS_CART='sh_cart_v1',LS_SESSION='sh_cart_session_v1',LS_CURRENCY='ta-currency';
+var ONE_SIZE={
+  'cold-culture-trace-belt':'ONE SIZE','cold-culture-original-belt':'ONE SIZE','cold-culture-stars-belt':'ONE SIZE','cold-culture-55-dollar-belt':'ONE SIZE','cold-culture-court-tote-bag':'ONE SIZE','cold-culture-fever-wallet':'ONE SIZE','cold-culture-fever-bag':'ONE SIZE',
+  'scuffers-monogram-duffle-bag':'ONE SIZE','scuffers-monogram-suede-duffle-bag':'ONE SIZE','scuffers-nacar-totebag':'ONE SIZE','scuffers-tobacco-duffle-bag':'ONE SIZE','scuffers-sex-cap':'ONE SIZE','scuffers-yitu-cap':'ONE SIZE','scuffers-peach-cap':'ONE SIZE','scuffers-york-cap':'ONE SIZE',
+  'axel-arigato-bud-cap':'ONE SIZE','axel-arigato-mini-cap':'ONE SIZE','axel-arigato-aa-logo-cap':'ONE SIZE','axel-arigato-task-cross-body-bag':'ONE SIZE','axel-arigato-jaunt-weekend-bag':'ONE SIZE','axel-arigato-thrive-socks':'One Size',
+  'nude-project-212-cap':'One Size','nude-project-7line-earflap-cap':'One Size','nude-project-all-day-socks-black-3xpack':'One Size','nude-project-another-bottle-cap':'One Size','nude-project-apres-socks-2xpack':'One Size','nude-project-bear-cap':'One Size','nude-project-laurel-denim-cap-beige':'One Size','nude-project-scrolling-cap':'One Size','nude-project-therapy-cap':'One Size','nude-project-classique-cap-dark-green':'One Size','nude-project-mon-amour-cap-green':'One Size','nude-project-script-cap-baby-blue':'One Size',
+  '6pm-puffed-backpack':'ONE','pegador-faro-logo-cap-beige':'ONE SIZE','pegador-bilbao-signature-logo-cap-vintage-black':'ONE SIZE','pegador-ovar-cap-olive-green':'ONE SIZE','pegador-almelo-canvas-tote-bag-deep-brown':'ONE SIZE','pegador-modica-corduroy-cap-dark-red':'ONE SIZE','pegador-catania-cap-cream':'ONE SIZE','pegador-sycamore-logo-nylon-shoulder-bag-black':'ONE SIZE','pegador-amatu-logo-nylon-cross-body-bag-grey':'ONE SIZE','pegador-zenith-cap-unbleached-cozy-brown':'ONE SIZE',
+  'patta-x-eastpak-crossbody-bag':'One Size','daily-paper-stack-arch-cap':'One Size','daily-paper-stay-informed-cap':'One Size','daily-paper-muturu-cap':'One Size',
+  'arte-antwerp-nylon-gym-bag':'One Size','arte-antwerp-nylon-essentials-bag':'One Size','arte-antwerp-arte-for-adidas-bag':'One Size','arte-antwerp-ripstop-big-a-cap':'One Size','arte-antwerp-sunfade-cap':'One Size','arte-antwerp-heart-logo-socks':'One Size','arte-antwerp-swirl-uniform-socks':'One Size','arte-antwerp-circle-logo-socks':'One Size'
+};
 var WA='639524111556';
 var TURNSTILE_SITEKEY='0x4AAAAAAG4KPStA4B3JbamV';
 var turnstileToken='',turnstileWidget=null,turnstileLoading=false,nextCartNumber='';
@@ -15,14 +24,16 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function php(n){return '₱'+Number(n||0).toLocaleString('en-PH')}
 function eur(n){return '€'+Number(n||0).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function sessionId(){var s=localStorage.getItem(LS_SESSION);if(!s){s='c_'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(LS_SESSION,s)}return s}
-function loadCart(){try{return JSON.parse(localStorage.getItem(LS_CART)||'[]')}catch(e){return[]}}
+function healCart(c){var changed=false;(Array.isArray(c)?c:[]).forEach(function(i){if(i&&(i.type==='clothing'||i.type==='accessories')&&!String(i.size||'').trim()){var d=ONE_SIZE[i.slug]||(i.requiresSize===false?'One Size':'');if(d){i.size=d;changed=true}}});if(changed)localStorage.setItem(LS_CART,JSON.stringify(c));return Array.isArray(c)?c:[]}
+function loadCart(){try{return healCart(JSON.parse(localStorage.getItem(LS_CART)||'[]'))}catch(e){return[]}}
 function saveCart(c){localStorage.setItem(LS_CART,JSON.stringify(c));renderCount();syncCart(c)}
 var cart=loadCart();
 function currency(){try{var saved=localStorage.getItem(LS_CURRENCY);if(saved==='EUR'||saved==='PHP')return saved}catch(e){}var b=$('[data-currency-btn][aria-pressed="true"],[data-currency][aria-pressed="true"]');return b?(b.dataset.currencyBtn||b.dataset.currency||'PHP'):'PHP'}
 function subtotal(){return cart.reduce(function(a,i){return{php:a.php+i.pricePhp*i.qty,eur:a.eur+i.priceEur*i.qty}}, {php:0,eur:0})}
 function itemKey(i){return [i.slug,i.colour||'',i.size||''].join('|')}
 function addItem(item){
-  if(item&&item.soldout&&item.soldout.indexOf(item.size)>=0){cartError('That size is sold out. Please choose another available size.');return}
+  if(item&&(item.type==='clothing'||item.type==='accessories')&&!String(item.size||'').trim()&&ONE_SIZE[item.slug])item.size=ONE_SIZE[item.slug];
+  if(item&&item.soldout&&item.soldout.some(function(s){return String(s).trim().toLowerCase()===String(item.size||'').trim().toLowerCase()})){cartError('That size is sold out. Please choose another available size.');return}
   if(item&&item.requiresSize&&!item.size){cartError('Please choose an available size before adding this item.');return}
   var k=itemKey(item),found=null;
   cart.forEach(function(i){if(itemKey(i)===k)found=i});
@@ -114,6 +125,7 @@ function showAdded(item){
 }
 function renderCount(){$$('.sh-cart-count').forEach(function(el){el.textContent=cart.reduce(function(a,i){return a+i.qty},0)})}
 function renderDrawer(){
+  healCart(cart);
   var wrap=$('.sh-cart-items',drawer),cur=currency(),sub=subtotal();
   if(!cart.length){wrap.innerHTML='<div class="sh-cart-empty"><p>Your cart is empty.</p><p>Add pieces you like, then send us the cart and we talk.</p></div>'}
   else wrap.innerHTML=cart.map(function(i,idx){
@@ -161,6 +173,7 @@ function renderTurnstile(){
   }catch(e){turnstileStatus('Verification could not start. Close and reopen Send cart.')}
 }
 function submitRequest(){
+  healCart(cart);
   var sendBtn=$('.sh-send',checkoutBox),popup=null,ch=checkoutBox.dataset.channel;
   var f=function(n){return checkoutBox.querySelector('[name="'+n+'"]').value.trim()};
   var errEl=$('.sh-form-error',checkoutBox),missing=[];
