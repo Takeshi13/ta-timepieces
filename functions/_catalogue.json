@@ -5289,8 +5289,8 @@
    "variants": [
     {
      "name": "Black",
-     "sizes": [],
-     "soldout": [],
+     "sizes": ["EU 36-40 / US 4.5-7.5", "EU 41-45 / US 8-11.5"],
+     "soldout": ["EU 36-40 / US 4.5-7.5", "EU 41-45 / US 8-11.5"],
      "pricePhp": 1918,
      "priceEur": 27.5
     }
@@ -5593,8 +5593,8 @@
     {
      "name": "White",
      "sizes": [
-      "39-42",
-      "43-46"
+      "EU 39-42 / US 6.5-9",
+      "EU 43-46 / US 9.5-12"
      ],
      "soldout": [],
      "pricePhp": 1151,
@@ -5603,8 +5603,8 @@
     {
      "name": "Black",
      "sizes": [
-      "39-42",
-      "43-46"
+      "EU 39-42 / US 6.5-9",
+      "EU 43-46 / US 9.5-12"
      ],
      "soldout": [],
      "pricePhp": 1151,
@@ -5622,11 +5622,11 @@
     {
      "name": "White",
      "sizes": [
-      "39-42",
-      "43-46"
+      "EU 39-42 / US 6.5-9",
+      "EU 43-46 / US 9.5-12"
      ],
      "soldout": [
-      "43-46"
+      "EU 43-46 / US 9.5-12"
      ],
      "pricePhp": 1151,
      "priceEur": 16.5
@@ -5634,14 +5634,30 @@
     {
      "name": "Black",
      "sizes": [
-      "39-42",
-      "43-46"
+      "EU 39-42 / US 6.5-9",
+      "EU 43-46 / US 9.5-12"
      ],
      "soldout": [
-      "43-46"
+      "EU 43-46 / US 9.5-12"
      ],
      "pricePhp": 1151,
      "priceEur": 16.5
+    }
+   ]
+  },
+  "han-kjobenhavn-hk-x-mizuno-socks": {
+   "slug": "han-kjobenhavn-hk-x-mizuno-socks",
+   "type": "accessories",
+   "name": "Han Kjøbenhavn HK x Mizuno Socks",
+   "pricePhp": 1535,
+   "priceEur": 22.0,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": ["S · EU 35-37 / US 4-5.5", "M · EU 38-40 / US 6-7.5", "L · EU 41-43 / US 8-10"],
+     "soldout": [],
+     "pricePhp": 1535,
+     "priceEur": 22.0
     }
    ]
   },
