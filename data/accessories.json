@@ -1160,7 +1160,7 @@
   "data-name": "Han Kjøbenhavn HK x Mizuno Socks",
   "data-featured": "64",
   "data-selected-variant": "0",
-  "data-variants": "[{\"name\": \"Black\", \"hex\": \"#1b1b1b\", \"sizes\": [\"M / EU 38-40\"], \"soldout\": [], \"spec\": \"Socks · Black · Brand-new from Europe\", \"modelFull\": \"HK x Mizuno Socks, Black\", \"pricePhp\": \"1,535\", \"priceEur\": \"22.00\", \"sizeMode\": \"one\"}]",
+  "data-variants": "[{\"name\": \"Black\", \"hex\": \"#1b1b1b\", \"sizes\": [\"S / EU 35-37\", \"M / EU 38-40\", \"L / EU 41-43\"], \"soldout\": [], \"spec\": \"Socks · Black · Brand-new from Europe\", \"modelFull\": \"HK x Mizuno Socks, Black\", \"pricePhp\": \"1,535\", \"priceEur\": \"22.00\", \"sizeMode\": \"select\"}]",
   "data-slug": "han-kjobenhavn-hk-x-mizuno-socks",
   "data-url": "/accessories/han-kjobenhavn-hk-x-mizuno-socks/",
   "data-desc": "{\"description\": \"Socks from the Han Kjøbenhavn x Mizuno collaboration.\", \"materials\": \"Not stated by brand\", \"features\": [\"Socks from the Han Kjøbenhavn x Mizuno collaboration\"], \"care\": \"Not stated by brand\"}",
