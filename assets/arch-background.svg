@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 3400"
+          preserveAspectRatio="xMidYMin slice"
+        >
+          <defs>
+            <radialGradient id="warmGlowTop" cx="85%" cy="8%" r="45%">
+              <stop offset="0%" stop-color="#EFE0CA" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#FAF5EE" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="warmGlowMid" cx="15%" cy="42%" r="42%">
+              <stop offset="0%" stop-color="#F0E2CE" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#FAF5EE" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="warmGlowLow" cx="82%" cy="76%" r="45%">
+              <stop offset="0%" stop-color="#EFE0CA" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#FAF5EE" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="facetRight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E9D9C3" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#DFCBB0" stop-opacity="0.34" />
+            </linearGradient>
+            <linearGradient id="facetLeft" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E9D9C3" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#DFCBB0" stop-opacity="0.28" />
+            </linearGradient>
+            <linearGradient id="fadeLineH" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#BFA265" stop-opacity="0" />
+              <stop offset="30%" stop-color="#BFA265" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#6B1426" stop-opacity="0.8" />
+            </linearGradient>
+            <linearGradient id="fadeLineRev" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#BFA265" stop-opacity="0" />
+              <stop offset="30%" stop-color="#BFA265" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#6B1426" stop-opacity="0.8" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="1200" height="3400" fill="url(#warmGlowTop)" />
+          <rect x="0" y="0" width="1200" height="3400" fill="url(#warmGlowMid)" />
+          <rect x="0" y="0" width="1200" height="3400" fill="url(#warmGlowLow)" />
+          <polygon
+            points="720,860 1200,590 1200,980 620,980"
+            fill="url(#facetRight)"
+            opacity="0.9"
+          />
+          <polygon
+            points="0,1520 520,1860 0,2060"
+            fill="url(#facetLeft)"
+            opacity="0.85"
+          />
+          <polygon
+            points="690,2820 1200,2540 1200,3080 560,3080"
+            fill="url(#facetRight)"
+            opacity="0.85"
+          />
+          <g fill="none" stroke-linecap="round" opacity="0.9">
+            <path
+              d="M 1220 220 C 1150 140, 1020 135, 920 190 C 835 236, 790 320, 790 430 L 790 1120 C 790 1270, 690 1380, 540 1380 L 340 1380 C 190 1380, 96 1485, 96 1640 L 96 2260 C 96 2410, 200 2515, 350 2515 L 820 2515 C 970 2515, 1070 2620, 1070 2770 L 1070 3080 C 1070 3240, 1140 3330, 1230 3330"
+              stroke="#BFA265"
+              stroke-width="1.65"
+            />
+            <path
+              d="M 1220 256 C 1155 182, 1030 176, 940 228 C 864 271, 824 345, 824 446 L 824 1110 C 824 1245, 735 1344, 595 1344 L 355 1344 C 218 1344, 130 1440, 130 1585 L 130 2248 C 130 2382, 224 2480, 362 2480 L 808 2480 C 942 2480, 1036 2576, 1036 2718 L 1036 3080 C 1036 3260, 1120 3366, 1230 3366"
+              stroke="#6B1426"
+              stroke-width="1.6"
+            />
+            <path
+              d="M 1220 385 C 1140 315, 1020 325, 965 390 C 932 428, 922 478, 922 540 L 922 1080"
+              stroke="#BFA265"
+              stroke-width="0.95"
+              opacity="0.45"
+            />
+            <line
+              x1="1148"
+              y1="0"
+              x2="1148"
+              y2="3400"
+              stroke="#BFA265"
+              stroke-width="0.9"
+              opacity="0.48"
+            />
+            <path
+              d="M 0 560 C 175 560, 295 690, 295 870 L 295 1180"
+              stroke="#BFA265"
+              stroke-width="1.1"
+              opacity="0.52"
+            />
+            <path
+              d="M 0 572 C 165 572, 282 698, 282 872 L 282 1150"
+              stroke="#6B1426"
+              stroke-width="0.95"
+              opacity="0.34"
+            />
+            <line
+              x1="420"
+              y1="742"
+              x2="1200"
+              y2="742"
+              stroke="url(#fadeLineH)"
+              stroke-width="1.35"
+            />
+            <line
+              x1="992"
+              y1="736"
+              x2="1200"
+              y2="736"
+              stroke="#BFA265"
+              stroke-width="1.15"
+              opacity="0.85"
+            />
+            <circle cx="992" cy="739" r="3.6" fill="#BFA265" />
+            <line
+              x1="0"
+              y1="1680"
+              x2="780"
+              y2="1680"
+              stroke="url(#fadeLineRev)"
+              stroke-width="1.3"
+            />
+            <line
+              x1="0"
+              y1="1674"
+              x2="210"
+              y2="1674"
+              stroke="#BFA265"
+              stroke-width="1.1"
+              opacity="0.8"
+            />
+            <circle cx="210" cy="1677" r="3.5" fill="#BFA265" />
+            <path
+              d="M 210 2260 L 210 1760 C 210 1645, 298 1560, 412 1560 C 526 1560, 614 1645, 614 1760 L 614 2180"
+              stroke="#BFA265"
+              stroke-width="0.95"
+              opacity="0.36"
+            />
+            <line
+              x1="360"
+              y1="2740"
+              x2="1200"
+              y2="2740"
+              stroke="url(#fadeLineH)"
+              stroke-width="1.3"
+            />
+            <circle cx="890" cy="2740" r="3.5" fill="#BFA265" />
+            <circle cx="1036" cy="2740" r="2.8" fill="#6B1426" />
+            <path
+              d="M 0 2960 C 190 2960, 320 3095, 320 3285 L 320 3330"
+              stroke="#BFA265"
+              stroke-width="1.05"
+              opacity="0.45"
+            />
+            <path
+              d="M 0 2978 C 176 2978, 302 3108, 302 3290 L 302 3330"
+              stroke="#6B1426"
+              stroke-width="0.9"
+              opacity="0.3"
+            />
+          </g>
+</svg>
