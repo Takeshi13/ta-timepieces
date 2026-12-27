@@ -28,6 +28,8 @@ function healCart(c){var changed=false;(Array.isArray(c)?c:[]).forEach(function(
 function loadCart(){try{return healCart(JSON.parse(localStorage.getItem(LS_CART)||'[]'))}catch(e){return[]}}
 function saveCart(c){localStorage.setItem(LS_CART,JSON.stringify(c));renderCount();syncCart(c)}
 var cart=loadCart();
+function liveCart(){return window.__shCartBoot||window.StilHausCart}
+function callLive(method,args){var live=liveCart();if(live&&live[method])return live[method].apply(null,args||[])}
 var renderedCartSnapshot='';
 function currency(){try{var saved=localStorage.getItem(LS_CURRENCY);if(saved==='EUR'||saved==='PHP')return saved}catch(e){}var b=$('[data-currency-btn][aria-pressed="true"],[data-currency][aria-pressed="true"]');return b?(b.dataset.currencyBtn||b.dataset.currency||'PHP'):'PHP'}
 function subtotal(){return cart.reduce(function(a,i){return{php:a.php+i.pricePhp*i.qty,eur:a.eur+i.priceEur*i.qty}}, {php:0,eur:0})}
@@ -121,7 +123,7 @@ function buildUI(){
 function showAdded(item){
   var t=$('.sh-added-toast');if(!t){t=document.createElement('div');t.className='sh-added-toast';t.setAttribute('aria-live','polite');document.body.appendChild(t)}
   t.innerHTML='<span>Added to cart: '+esc(item.name)+'</span><button type="button">View cart</button>';
-  t.querySelector('button').addEventListener('click',function(){t.classList.remove('show');openDrawer()});
+  t.querySelector('button').addEventListener('click',function(){t.classList.remove('show');callLive('openDrawer')});
   t.classList.add('show');clearTimeout(t.__h);t.__h=setTimeout(function(){t.classList.remove('show')},2600);
   $$('.sh-cart-btn').forEach(function(b){b.classList.remove('sh-bump');void b.offsetWidth;b.classList.add('sh-bump')});
 }
@@ -275,7 +277,7 @@ function injectHeader(){
   if(wa){var dd=makeDropdown('Contact us',function(){return 'Hello, I would like to ask about StilHaus.'},'sh-contact-dd',CONTACT_CHANNELS);wa.parentNode.replaceChild(dd,wa)}
   var b=document.createElement('button');b.className='sh-cart-btn';b.setAttribute('aria-label','Open cart');
   b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="sh-cart-count">0</span>';
-  b.addEventListener('click',openDrawer);
+  b.addEventListener('click',function(){callLive('openDrawer')});
   var links=$('.nav-links',nav);(links||nav).appendChild(b);renderCount();
 }
 function injectCards(){
@@ -289,7 +291,7 @@ function injectCards(){
       e.stopPropagation();e.preventDefault();
       if(needsSize(card)){card.click();setTimeout(injectDetail,60);return}
       if((cardType(card)==='clothing'||cardType(card)==='accessories')&&!parseVariants(card).length){location.href='/'+cardType(card)+'/'+cardSlug(card)+'/';return}
-      addItem(cardItem(card,''));
+      callLive('addItem',[cardItem(card,'')]);
     });
     var act=$('.card-actions',card);if(act)act.insertBefore(b,act.firstChild);else card.appendChild(b);
     if(act&&!$('.sh-reserve-dd',act)){
@@ -306,7 +308,7 @@ function injectDetail(){
     b.addEventListener('click',function(){
       var item=detailItem();
       if(!item){b.textContent='Select a size to add';setTimeout(function(){b.textContent='Add to cart'},1800);var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Add to cart.';return}
-      addItem(item);
+      callLive('addItem',[item]);
     });
     var dd=makeDropdown('Reserve now',function(){
       var item=detailItem();
@@ -349,5 +351,6 @@ function init(){buildUI();injectHeader();injectCards();injectDetail();renderCoun
   new MutationObserver(function(){injectHeader();injectCards();injectDetail()}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.StilHausCart={addItem:addItem,openDrawer:openDrawer,getCart:function(){return loadCart()}};
+window.__shCartBoot={addItem:addItem,openDrawer:openDrawer,getCart:function(){return loadCart()}};
+window.StilHausCart=window.__shCartBoot;
 })();

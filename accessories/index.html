@@ -246,7 +246,21 @@ dc.style.display='flex';
 dc.innerHTML=variants.map((x,i)=>
 '<button type="button" class="colour-circle'+(i===selectedVariant?' sel':'')+'" title="'+x.name+'" aria-label="Colour '+x.name+'" aria-pressed="'+(i===selectedVariant)+'" style="background:'+x.hex+';width:34px;height:34px;border-radius:50%;border:2px solid #c9b896;display:inline-block;flex:none;cursor:pointer;padding:0;position:relative;z-index:21;pointer-events:auto;touch-action:manipulation" data-action="pick-detail-colour" data-variant="'+i+'"></button>').join('');
 const mode=v.sizeMode||'select';const sizes=v.sizes||[];const soldout=v.soldout||[];
-document.getElementById('detailSizingNote').style.display=currentCard.dataset.cat==='Socks'&&mode!=='one'&&mode!=='none'&&sizes.length?'':'none';
+const sizingNote=document.getElementById('detailSizingNote');
+if(currentCard.dataset.cat==='Socks'&&mode==='one'){
+const slug=currentCard.dataset.slug;
+const oneSizeNotes={
+'nude-project-all-day-socks-black-3xpack':'One size fits most (brand states EU 37–45 / US Men\'s 5–11.5; for US Women\'s, add 1.5).',
+'nude-project-apres-socks-2xpack':'One size fits most (brand states EU 37–45 / US Men\'s 5–11.5; for US Women\'s, add 1.5).',
+'arte-antwerp-heart-logo-socks':'One size fits all — stretchy ribbed cotton blend (no fixed EU/US range stated by brand).',
+'arte-antwerp-swirl-uniform-socks':'One size fits all — stretchy ribbed cotton blend (no fixed EU/US range stated by brand).',
+'arte-antwerp-circle-logo-socks':'One size fits all — stretchy ribbed cotton blend (no fixed EU/US range stated by brand).'
+};
+if(oneSizeNotes[slug]){sizingNote.textContent=oneSizeNotes[slug];sizingNote.style.display=''}else sizingNote.style.display='none';
+}else{
+sizingNote.textContent="US Men's shoe size shown alongside EU tag size. For US Women's, add 1.5.";
+sizingNote.style.display=currentCard.dataset.cat==='Socks'&&mode!=='none'&&sizes.length?'':'none';
+}
 const head=document.getElementById('detailSizeHeading');
 if(mode==='one'){const so=(v.soldout||[]).length>0;selectedSize=so?'':'One size';if(head){head.style.display='';head.innerHTML='<b>Size</b>'}document.getElementById('detailSizes').style.display='';
 document.getElementById('detailSizes').innerHTML=so?'<button class="sizebtn" type="button" disabled aria-disabled="true" title="Sold out">One size (sold out)</button>':'<button class="sizebtn sel" type="button" aria-pressed="true">'+selectedSize+'</button>';
@@ -359,6 +373,6 @@ function autoOpen(){
       applyFilters();if(st.scrollY)setTimeout(()=>window.scrollTo(0,st.scrollY),50);
       sessionStorage.removeItem('stilhaus-list-state')}}catch(e){}}
 document.addEventListener('DOMContentLoaded',autoOpen);
-autoOpen();</script><script src="/assets/cart.js?v=20261227bfcache" defer></script><script src="/assets/search.js?v=20261227fix2" defer></script><script defer src="/assets/pwa.js?v=20261226cart2"></script><link rel="stylesheet" href="/assets/catalog-tools.css?v=20261226cart2"><link rel="stylesheet" href="/assets/luxury-redesign.css?v=20261227lux2">
+autoOpen();</script><script src="/assets/cart.js?v=20261227cartfix" defer></script><script src="/assets/search.js?v=20261227fix2" defer></script><script defer src="/assets/pwa.js?v=20261226cart2"></script><link rel="stylesheet" href="/assets/catalog-tools.css?v=20261226cart2"><link rel="stylesheet" href="/assets/luxury-redesign.css?v=20261227lux2">
 <link rel="stylesheet" href="/assets/arch-background.css?v=20261227arch6">
 <script defer src="/assets/arch-background.js?v=20261227arch6"></script><script defer src="/assets/catalog-tools.js?v=20261226cart2"></script><script defer src="/assets/luxury-redesign.js?v=20261227lux2"></script></body></html>
