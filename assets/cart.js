@@ -134,7 +134,7 @@ function renderDrawer(){
   if(!cart.length){wrap.innerHTML='<div class="sh-cart-empty"><p>Your cart is empty.</p><p>Add pieces you like, then send us the cart and we talk.</p></div>'}
   else wrap.innerHTML=cart.map(function(i,idx){
     var itemName=String(i.name||'').replace(/\s*(?:·|–|-|\|)\s*Stilhaus\s*$/i,'').trim();
-    var cartImg=i.img||'';if(/\.svg(?:\?|$)/i.test(cartImg))cartImg=cartImg.replace(/\.svg(?=\?|$)/i,'-1000.webp');return '<div class="sh-cart-item">'+(cartImg?'<img src="'+esc(cartImg)+'" alt="'+esc(itemName)+'">':'')+
+    var cartImg=i.img||'';return '<div class="sh-cart-item">'+(cartImg?'<img src="'+esc(cartImg)+'" alt="'+esc(itemName)+'">':'')+
     '<div class="sh-cart-item-main"><p class="sh-cart-item-name">'+esc(itemName)+'</p>'+
     '<p class="sh-cart-item-meta">'+esc([i.colour,i.size].filter(Boolean).join(' · '))+'</p>'+
     '<p class="sh-cart-item-price">'+(cur==='EUR'?eur(i.priceEur*i.qty):php(i.pricePhp*i.qty))+'</p>'+
