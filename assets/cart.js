@@ -28,10 +28,12 @@ function healCart(c){var changed=false;(Array.isArray(c)?c:[]).forEach(function(
 function loadCart(){try{return healCart(JSON.parse(localStorage.getItem(LS_CART)||'[]'))}catch(e){return[]}}
 function saveCart(c){localStorage.setItem(LS_CART,JSON.stringify(c));renderCount();syncCart(c)}
 var cart=loadCart();
+var renderedCartSnapshot='';
 function currency(){try{var saved=localStorage.getItem(LS_CURRENCY);if(saved==='EUR'||saved==='PHP')return saved}catch(e){}var b=$('[data-currency-btn][aria-pressed="true"],[data-currency][aria-pressed="true"]');return b?(b.dataset.currencyBtn||b.dataset.currency||'PHP'):'PHP'}
 function subtotal(){return cart.reduce(function(a,i){return{php:a.php+i.pricePhp*i.qty,eur:a.eur+i.priceEur*i.qty}}, {php:0,eur:0})}
 function itemKey(i){return [i.slug,i.colour||'',i.size||''].join('|')}
 function addItem(item){
+  cart=loadCart();
   if(item&&(item.type==='clothing'||item.type==='accessories')&&!String(item.size||'').trim()&&ONE_SIZE[item.slug])item.size=ONE_SIZE[item.slug];
   if(item&&item.soldout&&item.soldout.some(function(s){return String(s).trim().toLowerCase()===String(item.size||'').trim().toLowerCase()})){cartError('That size is sold out. Please choose another available size.');return}
   if(item&&item.requiresSize&&!item.size){cartError('Please choose an available size before adding this item.');return}
@@ -125,7 +127,9 @@ function showAdded(item){
 }
 function renderCount(){$$('.sh-cart-count').forEach(function(el){el.textContent=cart.reduce(function(a,i){return a+i.qty},0)})}
 function renderDrawer(){
-  healCart(cart);
+  if(!drawer)return;
+  cart=loadCart();
+  renderedCartSnapshot=JSON.stringify(cart);
   var wrap=$('.sh-cart-items',drawer),cur=currency(),sub=subtotal();
   if(!cart.length){wrap.innerHTML='<div class="sh-cart-empty"><p>Your cart is empty.</p><p>Add pieces you like, then send us the cart and we talk.</p></div>'}
   else wrap.innerHTML=cart.map(function(i,idx){
@@ -143,9 +147,10 @@ function renderDrawer(){
   var due={php:watches.php+full.php,eur:Math.round((watches.eur+full.eur)*100)/100},rem={php:sub.php-due.php,eur:Math.round((sub.eur-due.eur)*100)/100};
   var bd=$('.sh-payment-breakdown',drawer);if(bd){bd.hidden=!cart.length;bd.innerHTML=(watches.php||watches.eur?'<div><span>Watch deposit (30% under ₱100k / 50% at ₱100k+)</span><strong>'+(cur==='EUR'?eur(watches.eur):php(watches.php))+'</strong></div>':'')+(full.php||full.eur?'<div><span>Clothing &amp; accessories (full payment upfront)</span><strong>'+(cur==='EUR'?eur(full.eur):php(full.php))+'</strong></div>':'')+'<div class="sh-breakdown-total"><span>Due upfront after confirmation</span><strong>'+(cur==='EUR'?eur(due.eur):php(due.php))+'</strong></div>'+(rem.php||rem.eur?'<div><span>Remaining watch balance upon delivery</span><strong>'+(cur==='EUR'?eur(rem.eur):php(rem.php))+'</strong></div>':'')+'</div>'}
   $('.sh-cart-talk',drawer).disabled=!cart.length;
-  $$('[data-q]',wrap).forEach(function(b){b.addEventListener('click',function(){var i=Number(b.dataset.i);cart[i].qty+=Number(b.dataset.q);if(cart[i].qty<1)cart.splice(i,1);if(cart[i]&&cart[i].qty>10)cart[i].qty=10;saveCart(cart);renderDrawer()})});
-  $$('[data-r]',wrap).forEach(function(b){b.addEventListener('click',function(){cart.splice(Number(b.dataset.r),1);saveCart(cart);renderDrawer()})});
+  $$('[data-q]',wrap).forEach(function(b){b.addEventListener('click',function(){var fresh=loadCart();if(JSON.stringify(fresh)!==renderedCartSnapshot){cart=fresh;renderDrawer();return}cart=fresh;var i=Number(b.dataset.i);if(!cart[i]){renderDrawer();return}cart[i].qty+=Number(b.dataset.q);if(cart[i].qty<1)cart.splice(i,1);if(cart[i]&&cart[i].qty>10)cart[i].qty=10;saveCart(cart);renderDrawer()})});
+  $$('[data-r]',wrap).forEach(function(b){b.addEventListener('click',function(){var fresh=loadCart();if(JSON.stringify(fresh)!==renderedCartSnapshot){cart=fresh;renderDrawer();return}cart=fresh;var i=Number(b.dataset.r);if(!cart[i]){renderDrawer();return}cart.splice(i,1);saveCart(cart);renderDrawer()})});
 }
+function rehydrateCart(){cart=loadCart();renderCount();if(drawer)renderDrawer()}
 function updateScrollLock(){document.body.style.overflow=(drawer&&drawer.classList.contains('open'))||(checkoutBox&&checkoutBox.classList.contains('open'))?'hidden':''}
 function openDrawer(){renderDrawer();drawer.classList.add('open');overlay.classList.add('open');updateScrollLock()}
 function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');updateScrollLock()}
@@ -200,7 +205,7 @@ function copyCartText(text){
 }
 function finishSuccess(x,ch,name,contact,popup){
   var n=x.cartNumber,res=$('.sh-result',checkoutBox),actions=$('.sh-result-actions',checkoutBox),note=$('.sh-result-note',checkoutBox),reply='Hi '+name+', thanks for sending '+n+'. We received your items. Al will confirm availability, sizes, shipping, import and payment here shortly.';
-  cart=[];localStorage.removeItem(LS_CART);renderCount();renderDrawer();closeDrawer();res.hidden=false;$('.sh-form-error',checkoutBox).textContent='';note.textContent=n+' sent. We will message you shortly.';$('.sh-email-status',checkoutBox).textContent='';$('.sh-auto-reply',checkoutBox).textContent=ch==='email'?reply:'';actions.innerHTML='';$('.sh-copied',checkoutBox).textContent='';
+  cart=loadCart();localStorage.removeItem(LS_CART);cart=[];renderCount();renderDrawer();closeDrawer();res.hidden=false;$('.sh-form-error',checkoutBox).textContent='';note.textContent=n+' sent. We will message you shortly.';$('.sh-email-status',checkoutBox).textContent='';$('.sh-auto-reply',checkoutBox).textContent=ch==='email'?reply:'';actions.innerHTML='';$('.sh-copied',checkoutBox).textContent='';
   function link(label,url){var a=document.createElement('a');a.className='sh-channel-btn';a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener';actions.appendChild(a)}
   function copyButton(){var b=document.createElement('button');b.type='button';b.className='sh-channel-btn secondary';b.textContent='Copy '+n;b.addEventListener('click',function(){copyCartText(n).then(function(){if(!$('.sh-copied',checkoutBox).textContent)$('.sh-copied',checkoutBox).textContent=n+' copied. Paste it into the chat and send.'})});actions.appendChild(b)}
   if(ch==='whatsapp'){var wa=LINKS.whatsapp+'?text='+encodeURIComponent('Hi, my cart is '+n+'. Can we talk?');if(popup)popup.location=wa;else window.open(wa,'_blank','noopener');link('Open WhatsApp',wa)}
@@ -338,9 +343,11 @@ document.addEventListener('click',function(e){
 },true);
 function init(){buildUI();injectHeader();injectCards();injectDetail();renderCount();
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-currency],[data-currency-btn]');if(!b)return;var c=b.dataset.currency||b.dataset.currencyBtn;if(c!=='EUR'&&c!=='PHP')return;try{localStorage.setItem(LS_CURRENCY,c)}catch(err){}$$('[data-currency],[data-currency-btn]').forEach(function(x){x.setAttribute('aria-pressed',String((x.dataset.currency||x.dataset.currencyBtn)===c))});if(drawer&&drawer.classList.contains('open'))renderDrawer()});
-  window.addEventListener('pageshow',function(){if(drawer&&drawer.classList.contains('open'))renderDrawer()});
+  window.addEventListener('pageshow',rehydrateCart);
+  window.addEventListener('storage',function(e){if(e.key===LS_CART||e.key===LS_CURRENCY||e.key===null)rehydrateCart()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')rehydrateCart()});
   new MutationObserver(function(){injectHeader();injectCards();injectDetail()}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.StilHausCart={addItem:addItem,openDrawer:openDrawer,getCart:function(){return cart}};
+window.StilHausCart={addItem:addItem,openDrawer:openDrawer,getCart:function(){return loadCart()}};
 })();
