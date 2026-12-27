@@ -55,7 +55,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: 'database not configured' }, 503);
   const body = await request.json().catch(() => null);
   if (!body || !body.sessionId) return json({ error: 'sessionId required' }, 400);
-  if (body.website) return json({ ok: true });
+  // Honeypot ignored: browser autofill fills name=website for real customers (Dec 27 2026 bug). Turnstile below is the gate.
   if (!(await rateLimit(env, 'order:' + body.sessionId, 10))) return json({ error: 'rate limited' }, 429);
   const verification = await verifyTurnstile(env, body.turnstileToken, request.headers.get('CF-Connecting-IP'));
   if (!verification.ok) return json({ error: 'verification failed', codes: verification.codes }, 400);

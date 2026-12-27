@@ -92,7 +92,7 @@ function buildUI(){
   '<div class="sh-contact-options" role="group" aria-label="Choose a contact app">'+[['whatsapp','WhatsApp'],['messenger','Messenger'],['instagram','Instagram'],['viber','Viber'],['email','Email']].map(function(c){return '<button type="button" class="sh-channel-choice" data-channel="'+c[0]+'" aria-pressed="false">'+c[1]+'</button>'}).join('')+'</div>'+
   '<label for="sh-name">Your name</label><input id="sh-name" name="name" autocomplete="name" maxlength="120" required>'+
   '<label class="sh-contact-label" for="sh-contact">Phone number</label><input id="sh-contact" name="contact" type="tel" autocomplete="tel" maxlength="120" required>'+
-  '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="sh-honeypot">'+
+  '<input type="text" name="hp_field_9x" tabindex="-1" autocomplete="off" aria-hidden="true" class="sh-honeypot">'+
   '<p class="sh-cart-note">This is a talk-first request. No payment is taken here.</p>'+
   '<p class="sh-cart-note sh-form-error" aria-live="polite"></p>'+
   '<div class="sh-turnstile" aria-label="Verification"></div><p class="sh-cart-note sh-turnstile-status" aria-live="polite"></p>'+
@@ -172,12 +172,12 @@ function submitRequest(){
   if(sizeless.length){if(popup)popup.close();errEl.textContent='Size needed for '+sizeless.map(function(i){return i.name}).join(', ')+'. Remove it from the cart and add it again with a size selected.';return}
   errEl.textContent='';
   if(!turnstileToken){renderTurnstile();turnstileStatus('Please complete verification first, then tap Send Cart again.');if(popup)popup.close();return}
-  var req={sessionId:sessionId(),turnstileToken:turnstileToken,name:f('name'),contact:f('contact'),channel:ch,website:f('website'),items:cart.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}})};
+  var req={sessionId:sessionId(),turnstileToken:turnstileToken,name:f('name'),contact:f('contact'),channel:ch,website:'',items:cart.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}})};
   if(ch&&ch!=='email'&&ch!=='viber')popup=window.open('about:blank','_blank');
   sendBtn.disabled=true;
   fetch('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(req)})
     .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
-    .then(function(x){sendBtn.disabled=false;resetTurnstile();updateSendLabel();if(x.ok&&x.d.cartNumber)finishSuccess(x.d,ch,f('name'),f('contact'),popup);else{if(popup)popup.close();errEl.textContent='Your cart was not sent ('+((x.d&&x.d.error)||'verification or server error')+'). Please check the details and try again.';turnstileStatus('Verification reset. Please verify again before resending.')}})
+    .then(function(x){sendBtn.disabled=false;resetTurnstile();updateSendLabel();if(x.ok&&x.d.cartNumber)finishSuccess(x.d,ch,f('name'),f('contact'),popup);else{if(popup)popup.close();errEl.textContent='Your cart was not sent ('+((x.d&&x.d.error)||'verification or server error')+((x.d&&x.d.codes&&x.d.codes.length)?' ['+x.d.codes.join(', ')+']':'')+'). Please check the details and try again.';turnstileStatus('Verification reset. Please verify again before resending.')}})
     .catch(function(){sendBtn.disabled=false;resetTurnstile();updateSendLabel();if(popup)popup.close();errEl.textContent='Your cart was not sent because the connection failed. Please verify again and resend.';turnstileStatus('Verification reset. Please verify again before resending.')});
 }
 function copyCartText(text){
