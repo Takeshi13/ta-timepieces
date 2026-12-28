@@ -20,6 +20,22 @@ for(const category of ['clothing','accessories'])add(`${category}/index.html`,s=
 // Reviewed SEO copy is stored in data and synced verbatim. Builds never invent metadata text.
 const syncSeo=(s,r)=>s.replace(/<title>[^<]*<\/title>/,`<title>${r.seoTitle}</title>`).replace(/(<meta name="description" content=")[^"]*(">)/,`$1${r.seoDescription}$2`).replace(/(<meta property="og:title" content=")[^"]*(">)/,`$1${r.seoOgTitle}$2`).replace(/(<meta property="og:description" content=")[^"]*(">)/,`$1${r.seoOgDescription}$2`);
 for(const category of ['clothing','accessories'])for(const r of data[category]){const slug=r['data-slug'],file=`${category}/${slug}/index.html`;if(!fs.existsSync(file))throw Error(`Missing ${category} detail ${file}`);const url=`https://tastilhaus.pages.dev/${category}/${slug}/`;add(file,s=>syncSeo(s,r).replace(/(<meta property="og:url" content=")[^"]*(">)/,`$1${url}$2`).replace(/(<link rel="canonical" href=")[^"]*(">)/,`$1${url}$2`))}
+// Keep legal/navigation links available in the raw detail response without
+// changing the loading paragraph or showing a second footer after the loader runs.
+const fallbackFooter='<footer class="footer"><div class="wrap"><img class="footer-logo" src="/assets/logo-clean.svg?v=20261217a" alt="TA Stilhaus, European Accessories" decoding="async"><span>TA Stilhaus, brand-new watches, clothing and accessories from Europe, reserve free for priority.</span><span class="footer-links"><a href="/faq/">FAQ</a><a href="/reserve/">Reserve</a><a href="/terms/">Terms and Conditions</a><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy Policy</a></span></div></footer>';
+const fallbackMarker='<!-- stilhaus-generated-detail-fallback -->';
+const fallbackStyles='<style>.footer{box-sizing:border-box;width:100vw;margin-left:calc(50% - 50vw);padding:22px 18px 32px;background:#4A0E18;color:#FAF5EC;font:13px/1.5 Arial,sans-serif}.footer .wrap{width:100%;max-width:none;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-logo{display:block;width:140px;height:auto}.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>';
+const fallbackBlock=`<noscript data-stilhaus-detail-fallback>${fallbackMarker}${fallbackStyles}${fallbackFooter}</noscript>`;
+const legacyFallbackStyle=/<style>(?=[\s\S]*?<\/style>)[\s\S]*?<\/style>/gi;
+for(const category of ['clothing','accessories'])for(const r of data[category]){const file=`${category}/${r['data-slug']}/index.html`;add(file,s=>{
+  s=s.replace(/<noscript\b[^>]*data-stilhaus-detail-fallback[^>]*>[\s\S]*?<\/noscript>/gi,'');
+  s=s.replace(legacyFallbackStyle,style=>/\.footer\s*\{/i.test(style)&&/\.footer-links/i.test(style)&&/background:#FAF5EC/i.test(style)?'':style);
+  s=s.replace(/<script>document\.documentElement\.classList\.add\("js"\)<\/script>/gi,'');
+  s=s.replaceAll(fallbackFooter,'');
+  const paragraph=/<p\b(?=[^>]*\bstyle="[^"]*font-family:Arial,sans-serif[^"]*")[^>]*>Loading product… <a href="\/(?:clothing|accessories)\/">Back to (?:clothing|accessories)<\/a><\/p>/;
+  if(!paragraph.test(s))throw Error(`Loading paragraph not found in ${file}`);
+  return s.replace(paragraph,match=>`${match}${fallbackBlock}`);
+})}
 // Watch page data and detail OG metadata share the watch records as their canonical source.
 add('assets/watches-data.js',()=>`window.STILHAUS_WATCHES=${JSON.stringify(data.watches.map(({seoTitle,seoDescription,seoOgTitle,seoOgDescription,...watch})=>watch))};\n`);
 for(const w of data.watches){const file=`watches/${w.slug}/index.html`;if(!fs.existsSync(file))throw Error(`Missing watch detail ${file}`);add(file,s=>syncSeo(s,w))}
