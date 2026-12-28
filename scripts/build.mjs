@@ -2,13 +2,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20261227bfcache',cssVersion='20261226cart3',check=args.includes('--check');
+const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20261227cartfix',cssVersion='20261226cart3',check=args.includes('--check');
 if(!jsVersion||!/^[-\w.]+$/.test(jsVersion))throw new Error('Use --version with a simple cache tag');
 const readJson=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data={watches:readJson('data/watches.json'),clothing:readJson('data/clothing.json'),accessories:readJson('data/accessories.json'),site:readJson('data/site.json')};
 for(const [k,n] of Object.entries({watches:42,clothing:161,accessories:66}))if(data[k].length!==n)throw Error(`${k} expected ${n} products; got ${data[k].length}`);
+const serverCatalogue=readJson('functions/_catalogue.json');
+const liveSlugs=[...data.watches.map(r=>r.slug),...data.clothing.map(r=>r['data-slug']),...data.accessories.map(r=>r['data-slug'])];
+const missingServerProducts=liveSlugs.filter(slug=>!serverCatalogue.items?.[slug]);
+if(missingServerProducts.length)throw Error(`functions/_catalogue.json is missing ${missingServerProducts.length} live product(s): ${missingServerProducts.join(', ')}`);
 const changes=new Map(),add=(file,transform)=>{const before=fs.readFileSync(file,'utf8'),after=transform(before);if(after!==before)changes.set(file,{before,after})};
-const attr=value=>String(value).replace(/&(?!amp;|lt;|gt;|quot;|#39;)/g,'&amp;').replaceAll('\"','&quot;');
+const attr=value=>String(value).replace(/&(?!amp;|lt;|gt;|quot;|#39;|#\d+;|#x[\da-f]+;)/gi,'&amp;').replaceAll('\"','&quot;');
 // Card product attributes are sourced from the catalogue JSON records. Keep the image, layout and interaction markup in the reviewed page templates.
 for(const category of ['clothing','accessories']){const file=`${category}/index.html`,records=new Map(data[category].map(r=>[r['data-slug'],r]));add(file,s=>s.replace(/<article\b[^>]*\bdata-slug="([^"]+)"[^>]*>/g,(tag,slug)=>{const r=records.get(slug);if(!r)return tag;let out=tag;for(const [key,value] of Object.entries(r)){const val=attr(value);const re=new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}="[^"]*"`);out=out.replace(re,`${key}="${val}"`)}return out}))}
 // Keep visible catalogue result labels synced to the rendered record totals.

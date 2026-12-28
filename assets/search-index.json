@@ -1260,158 +1260,180 @@
     "price": "₱1,535"
   },
   {
-    "name": "Hamilton American Classic Cushion Mechanical 30mm H36119520, straight front view",
+    "name": "Hamilton American Classic Cushion Mechanical 30mm",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-american-classic-cushion-mechanical-30mm-h36119520/",
-    "price": "₱84,026"
+    "price": "₱84,026",
+    "reference": "H36119520"
   },
   {
-    "name": "Hamilton Jazzmaster Auto 40mm H32435750, front",
+    "name": "Hamilton Jazzmaster Auto 40mm",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-jazzmaster-auto-40mm-h32435750/",
-    "price": "₱47,960"
+    "price": "₱47,960",
+    "reference": "H32435750"
   },
   {
-    "name": "Longines Conquest V.H.P. GMT 43mm L3.728.2.56.6, front close view",
+    "name": "Longines Conquest V.H.P. GMT 43mm",
     "brand": "Longines",
     "cat": "watches",
     "url": "/watches/longines-conquest-v-h-p-gmt-43mm-l3-728-2-56-6/",
-    "price": "₱132,753"
+    "price": "₱132,753",
+    "reference": "L3.728.2.56.6"
   },
   {
-    "name": "Hamilton Boulton Mechanical H13519711, front",
+    "name": "Hamilton Boulton Mechanical",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-boulton-mechanical-h13519711/",
-    "price": "₱74,818"
+    "price": "₱74,818",
+    "reference": "H13519711"
   },
   {
-    "name": "Longines HydroConquest Quartz 30mm Green L3.369.4.09.6, front",
+    "name": "Longines HydroConquest Quartz 30mm Green",
     "brand": "Longines",
     "cat": "watches",
     "url": "/watches/longines-hydroconquest-quartz-30mm-green-l3-369-4-09-6/",
-    "price": "₱111,267"
+    "price": "₱111,267",
+    "reference": "L3.369.4.09.6"
   },
   {
-    "name": "Tissot PRX 40mm Quartz T137.410.11.041.00, front",
+    "name": "Tissot PRX 40mm Quartz",
     "brand": "Tissot",
     "cat": "watches",
     "url": "/watches/tissot-prx-t137-410/",
-    "price": "₱30,311"
+    "price": "₱30,311",
+    "reference": "T137.410.11.041.00"
   },
   {
-    "name": "Junghans Milano Solar 14/4061.44, front",
+    "name": "Junghans Milano Solar",
     "brand": "Junghans",
     "cat": "watches",
     "url": "/watches/junghans-milano-solar-14-4061-44/",
-    "price": "₱37,601"
+    "price": "₱37,601",
+    "reference": "14/4061.44"
   },
   {
-    "name": "Hamilton Khaki Field Auto 42mm H70605540, front",
+    "name": "Hamilton Khaki Field Auto 42mm",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-khaki-field-h70605540/",
-    "price": "₱57,168"
+    "price": "₱57,168",
+    "reference": "H70605540"
   },
   {
     "name": "Certina DS Action Diver 38mm Powermatic 80",
     "brand": "Certina",
     "cat": "watches",
     "url": "/watches/certina-ds-action-diver-38-c0488071109100/",
-    "price": "₱68,295"
+    "price": "₱68,295",
+    "reference": "C048.807.11.091.00"
   },
   {
     "name": "Hamilton Ventura Quartz",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-ventura-quartz-h24411732/",
-    "price": "₱76,352"
+    "price": "₱76,352",
+    "reference": "H24411732"
   },
   {
     "name": "Swatch x Omega MoonSwatch Mission to Earthphase Cold Moon Snoopy",
     "brand": "Swatch x Omega",
     "cat": "watches",
     "url": "/watches/moonswatch-snoopy-so33w701l/",
-    "price": "₱68,986"
+    "price": "₱68,986",
+    "reference": "SO33W701L"
   },
   {
     "name": "Junghans Milano Solar Leather",
     "brand": "Junghans",
     "cat": "watches",
     "url": "/watches/junghans-milano-solar-014-4062-00/",
-    "price": "₱33,764"
+    "price": "₱33,764",
+    "reference": "014/4062.00"
   },
   {
     "name": "Baltic HMS 002",
     "brand": "Baltic",
     "cat": "watches",
     "url": "/watches/baltic-hms-002/",
-    "price": "₱29,543"
+    "price": "₱29,543",
+    "reference": "HMS 002"
   },
   {
     "name": "Sternglas Naos Automatik 38",
     "brand": "Sternglas",
     "cat": "watches",
     "url": "/watches/sternglas-naos-automatik-38/",
-    "price": "₱32,920"
+    "price": "₱32,920",
+    "reference": "S02-NA44-PR04"
   },
   {
     "name": "Junghans FORM Ladies 34",
     "brand": "Junghans",
     "cat": "watches",
     "url": "/watches/junghans-form-ladies-34/",
-    "price": "₱37,601"
+    "price": "₱37,601",
+    "reference": "047/4055.00"
   },
   {
     "name": "Zeppelin Atlantic Automatic",
     "brand": "Zeppelin",
     "cat": "watches",
     "url": "/watches/zeppelin-atlantic-8466-3/",
-    "price": "₱26,781"
+    "price": "₱26,781",
+    "reference": "8466-3"
   },
   {
     "name": "Laco Stuttgart Pro WatchTime Edition",
     "brand": "Laco",
     "cat": "watches",
     "url": "/watches/laco-stuttgart-pro-watchtime-852141-1/",
-    "price": "₱113,569"
+    "price": "₱113,569",
+    "reference": "852141_1"
   },
   {
     "name": "Laco Köln MB",
     "brand": "Laco",
     "cat": "watches",
     "url": "/watches/laco-koeln-mb-862191-mb/",
-    "price": "₱95,153"
+    "price": "₱95,153",
+    "reference": "862191.MB"
   },
   {
-    "name": "Laco Navy Valencia 42 861651.2",
+    "name": "Laco Navy Valencia 42",
     "brand": "Laco",
     "cat": "watches",
     "url": "/watches/laco-navy-valencia-42-861651-2/",
-    "price": "₱32,229"
+    "price": "₱32,229",
+    "reference": "861651.2"
   },
   {
-    "name": "Laco Navy Casablanca 39 862115",
+    "name": "Laco Navy Casablanca 39",
     "brand": "Laco",
     "cat": "watches",
     "url": "/watches/laco-navy-casablanca-39-862115/",
-    "price": "₱36,066"
+    "price": "₱36,066",
+    "reference": "862115"
   },
   {
     "name": "Hamilton Ventura Elvis80 Skeleton Dragon Automatic",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-ventura-elvis80-skeleton-dragon-h24535332/",
-    "price": "₱166,901"
+    "price": "₱166,901",
+    "reference": "H24535332"
   },
   {
     "name": "Hamilton Khaki Field Automatic Black 42mm",
     "brand": "Hamilton",
     "cat": "watches",
     "url": "/watches/hamilton-khaki-field-automatic-black-42mm-h70575733/",
-    "price": "₱72,899"
+    "price": "₱72,899",
+    "reference": "H70575733"
   },
   {
     "name": "Cold Culture Court Tote Bag",
@@ -1425,28 +1447,32 @@
     "brand": "Hanhart",
     "cat": "watches",
     "url": "/watches/hanhart-417-c-panna-flyback-39mm/",
-    "price": "₱210,257"
+    "price": "₱210,257",
+    "reference": "417 C Panna"
   },
   {
     "name": "Hanhart Frosted Meteorite Aquasphere 42mm",
     "brand": "Hanhart",
     "cat": "watches",
     "url": "/watches/hanhart-frosted-meteorite-aquasphere-42mm/",
-    "price": "₱168,052"
+    "price": "₱168,052",
+    "reference": "UR Frosted Meteorite Aquasphere"
   },
   {
     "name": "Hanhart 417 ES Tornado Maiden Flight 39mm",
     "brand": "Hanhart",
     "cat": "watches",
     "url": "/watches/hanhart-417-es-tornado-maiden-flight-39mm/",
-    "price": "₱210,257"
+    "price": "₱210,257",
+    "reference": "417 ES Tornado Maiden Flight"
   },
   {
     "name": "Hanhart 415 ES Panda 39mm",
     "brand": "Hanhart",
     "cat": "watches",
     "url": "/watches/hanhart-415-es-panda-39mm/",
-    "price": "₱194,909"
+    "price": "₱194,909",
+    "reference": "415 ES Panda"
   },
   {
     "name": "Wood Wood Ryan Flares LS T-shirt",
@@ -1579,49 +1605,56 @@
     "brand": "Sinn",
     "cat": "watches",
     "url": "/watches/sinn-556-i-faz-ii-g/",
-    "price": "₱129,684"
+    "price": "₱129,684",
+    "reference": "556 I FAZ II G"
   },
   {
     "name": "Sinn 556 I FAZ II O",
     "brand": "Sinn",
     "cat": "watches",
     "url": "/watches/sinn-556-i-faz-ii-o/",
-    "price": "₱129,684"
+    "price": "₱129,684",
+    "reference": "556 I FAZ II O"
   },
   {
     "name": "Sinn EZM 19",
     "brand": "Sinn",
     "cat": "watches",
     "url": "/watches/sinn-ezm-19/",
-    "price": "₱149,635"
+    "price": "₱149,635",
+    "reference": "EZM 19"
   },
   {
     "name": "Sinn 308 Hunting Watch",
     "brand": "Sinn",
     "cat": "watches",
     "url": "/watches/sinn-308-hunting-watch/",
-    "price": "₱197,192"
+    "price": "₱197,192",
+    "reference": "308"
   },
   {
     "name": "Sinn 544",
     "brand": "Sinn",
     "cat": "watches",
     "url": "/watches/sinn-544/",
-    "price": "₱106,663"
+    "price": "₱106,663",
+    "reference": "544"
   },
   {
     "name": "Sinn 903 St II G",
     "brand": "Sinn",
     "cat": "watches",
     "url": "/watches/sinn-903-st-ii-g/",
-    "price": "₱257,066"
+    "price": "₱257,066",
+    "reference": "903 St II G"
   },
   {
     "name": "Union Glashütte Noramis Date D0164071603701",
     "brand": "Union Glashütte",
     "cat": "watches",
     "url": "/watches/union-glashuette-noramis-date-d0164071603701/",
-    "price": "₱184,166"
+    "price": "₱184,166",
+    "reference": "D0164071603701"
   },
   {
     "name": "Another Cotton White Wine Society Oversized Sweatshirt",
@@ -1820,66 +1853,75 @@
     "price": "₱3,837"
   },
   {
-    "name": "LZ129 Hindenburg Skeleton Automatic 38mm",
+    "name": "Zeppelin LZ129 Hindenburg Skeleton Automatic 38mm",
     "brand": "Zeppelin",
     "cat": "watches",
     "url": "/watches/zeppelin-hindenburg-skeleton-automatic-38mm-8068-2/",
-    "price": "₱26,781"
+    "price": "₱26,781",
+    "reference": "8068-2"
   },
   {
-    "name": "Eliros Men’s Chronograph",
+    "name": "Maurice Lacroix Eliros Men’s Chronograph",
     "brand": "Maurice Lacroix",
     "cat": "watches",
     "url": "/watches/maurice-lacroix-eliros-chronograph-el1098-ss001-310-1/",
-    "price": "₱84,410"
+    "price": "₱84,410",
+    "reference": "EL1098-SS001-310-1"
   },
   {
-    "name": "Grandioso Men’s Chronograph",
+    "name": "Bruno Söhnle Grandioso Men’s Chronograph",
     "brand": "Bruno Söhnle",
     "cat": "watches",
     "url": "/watches/bruno-sohnle-grandioso-chronograph-17-13117-245/",
-    "price": "₱72,899"
+    "price": "₱72,899",
+    "reference": "17-13117-245"
   },
   {
-    "name": "Officer Pro Gunmetal Black/Lime",
+    "name": "Traser Officer Pro Gunmetal Black/Lime",
     "brand": "Traser",
     "cat": "watches",
     "url": "/watches/traser-officer-pro-gunmetal-black-lime-107426/",
-    "price": "₱33,687"
+    "price": "₱33,687",
+    "reference": "107426"
   },
   {
-    "name": "Multifort TV Big Date",
+    "name": "Mido Multifort TV Big Date",
     "brand": "Mido",
     "cat": "watches",
     "url": "/watches/mido-multifort-tv-big-date-m049-526-17-081-00/",
-    "price": "₱89,781"
+    "price": "₱89,781",
+    "reference": "M049.526.17.081.00"
   },
   {
-    "name": "Pesaro II Men’s Watch",
+    "name": "Bruno Söhnle Pesaro II Men’s Watch",
     "brand": "Bruno Söhnle",
     "cat": "watches",
     "url": "/watches/bruno-sohnle-pesaro-ii-17-13073-283/",
-    "price": "₱72,899"
+    "price": "₱72,899",
+    "reference": "17-13073-283"
   },
   {
-    "name": "1893 Johannes Dürrstein Edition Kleine Sekunde",
+    "name": "Union Glashütte 1893 Johannes Dürrstein Edition Kleine Sekunde",
     "brand": "Union Glashütte",
     "cat": "watches",
     "url": "/watches/union-glashuette-1893-johannes-durrstein-kleine-sekunde-d007-228-16-401-00/",
-    "price": "₱136,590"
+    "price": "₱136,590",
+    "reference": "D007.228.16.401.00"
   },
   {
-    "name": "Formula 1 Red Bull Racing Chronograph Blue",
+    "name": "TAG Heuer Formula 1 Red Bull Racing Chronograph Blue",
     "brand": "TAG Heuer",
     "cat": "watches",
     "url": "/watches/tag-heuer-formula-1-red-bull-racing-chronograph-blue-caz101al-ba0842/",
-    "price": "₱211,024"
+    "price": "₱211,024",
+    "reference": "CAZ101AL.BA0842"
   },
   {
-    "name": "Mediterranee Power Reserve Metallband Limited Edition",
+    "name": "Zeppelin Mediterranee Power Reserve Metallband Limited Edition",
     "brand": "Zeppelin",
     "cat": "watches",
     "url": "/watches/zeppelin-mediterranee-power-reserve-9690mb-4/",
-    "price": "₱40,593"
+    "price": "₱40,593",
+    "reference": "9690MB-4"
   }
 ]

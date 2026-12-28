@@ -1,5 +1,5 @@
 {
- "generatedFrom": "6a9e74d3cf997a467d006c64b6cdb3c4348036d2 + cold pants/accessories 20261225",
+ "generatedFrom": "data/watches.json, data/clothing.json and data/accessories.json sync 2026-12-28 (56 missing products added; existing entries preserved)",
  "items": {
   "tissot-prx-t137-410": {
    "slug": "tissot-prx-t137-410",
@@ -20,7 +20,7 @@
    "type": "watches",
    "name": "Junghans Milano Solar",
    "pricePhp": 37601,
-   "priceEur": 539.0,
+   "priceEur": 539,
    "variants": [
     {
      "name": "",
@@ -48,7 +48,7 @@
    "type": "watches",
    "name": "Certina DS Action Diver 38mm Powermatic 80",
    "pricePhp": 68295,
-   "priceEur": 979.0,
+   "priceEur": 979,
    "variants": [
     {
      "name": "",
@@ -90,7 +90,7 @@
    "type": "watches",
    "name": "Junghans Milano Solar Leather",
    "pricePhp": 33764,
-   "priceEur": 484.0,
+   "priceEur": 484,
    "variants": [
     {
      "name": "",
@@ -132,7 +132,7 @@
    "type": "watches",
    "name": "Junghans FORM Ladies 34",
    "pricePhp": 37601,
-   "priceEur": 539.0,
+   "priceEur": 539,
    "variants": [
     {
      "name": "",
@@ -160,7 +160,7 @@
    "type": "watches",
    "name": "Laco Stuttgart Pro WatchTime Edition",
    "pricePhp": 113569,
-   "priceEur": 1628.0,
+   "priceEur": 1628,
    "variants": [
     {
      "name": "",
@@ -174,7 +174,7 @@
    "type": "watches",
    "name": "Laco Köln MB",
    "pricePhp": 95153,
-   "priceEur": 1364.0,
+   "priceEur": 1364,
    "variants": [
     {
      "name": "",
@@ -272,7 +272,7 @@
    "type": "watches",
    "name": "Longines Conquest V.H.P. GMT 43mm",
    "pricePhp": 132753,
-   "priceEur": 1903.0,
+   "priceEur": 1903,
    "variants": [
     {
      "name": "",
@@ -300,7 +300,7 @@
    "type": "watches",
    "name": "Longines HydroConquest Quartz 30mm Green",
    "pricePhp": 111267,
-   "priceEur": 1595.0,
+   "priceEur": 1595,
    "variants": [
     {
      "name": "",
@@ -2226,7 +2226,7 @@
    "type": "clothing",
    "name": "Axel Arigato Paris Sky T-Shirt",
    "pricePhp": 6906,
-   "priceEur": 99.0,
+   "priceEur": 99,
    "variants": [
     {
      "name": "White",
@@ -2239,7 +2239,7 @@
      ],
      "soldout": [],
      "pricePhp": 6906,
-     "priceEur": 99.0
+     "priceEur": 99
     }
    ]
   },
@@ -2348,7 +2348,7 @@
    "type": "clothing",
    "name": "Axel Arigato Bound Hoodie Jacket",
    "pricePhp": 20719,
-   "priceEur": 297.0,
+   "priceEur": 297,
    "variants": [
     {
      "name": "Black",
@@ -2361,7 +2361,7 @@
      ],
      "soldout": [],
      "pricePhp": 20719,
-     "priceEur": 297.0
+     "priceEur": 297
     },
     {
      "name": "Grey Melange",
@@ -2374,7 +2374,7 @@
      ],
      "soldout": [],
      "pricePhp": 20719,
-     "priceEur": 297.0
+     "priceEur": 297
     }
    ]
   },
@@ -2383,7 +2383,7 @@
    "type": "clothing",
    "name": "Axel Arigato Rhys Zip Thru Hoodie",
    "pricePhp": 15347,
-   "priceEur": 220.0,
+   "priceEur": 220,
    "variants": [
     {
      "name": "Cream",
@@ -2396,7 +2396,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     },
     {
      "name": "Grey Melange",
@@ -2409,7 +2409,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     }
    ]
   },
@@ -2418,7 +2418,7 @@
    "type": "clothing",
    "name": "Axel Arigato Wick Shirt",
    "pricePhp": 16115,
-   "priceEur": 231.0,
+   "priceEur": 231,
    "variants": [
     {
      "name": "Black",
@@ -2431,7 +2431,7 @@
      ],
      "soldout": [],
      "pricePhp": 16115,
-     "priceEur": 231.0
+     "priceEur": 231
     },
     {
      "name": "White",
@@ -2444,7 +2444,7 @@
      ],
      "soldout": [],
      "pricePhp": 16115,
-     "priceEur": 231.0
+     "priceEur": 231
     }
    ]
   },
@@ -2453,7 +2453,7 @@
    "type": "clothing",
    "name": "Axel Arigato Zine Relaxed-Fit Jeans",
    "pricePhp": 15347,
-   "priceEur": 220.0,
+   "priceEur": 220,
    "variants": [
     {
      "name": "Black",
@@ -2470,7 +2470,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     },
     {
      "name": "Light Blue",
@@ -2487,7 +2487,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     }
    ]
   },
@@ -2496,7 +2496,7 @@
    "type": "clothing",
    "name": "Axel Arigato Archive Straight Jeans",
    "pricePhp": 15347,
-   "priceEur": 220.0,
+   "priceEur": 220,
    "variants": [
     {
      "name": "Black",
@@ -2513,7 +2513,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     },
     {
      "name": "Light Blue",
@@ -2530,7 +2530,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     },
     {
      "name": "Dark Blue",
@@ -2547,7 +2547,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     }
    ]
   },
@@ -2556,7 +2556,7 @@
    "type": "clothing",
    "name": "Axel Arigato Curb Track Pants",
    "pricePhp": 16882,
-   "priceEur": 242.0,
+   "priceEur": 242,
    "variants": [
     {
      "name": "Black",
@@ -2569,7 +2569,7 @@
      ],
      "soldout": [],
      "pricePhp": 16882,
-     "priceEur": 242.0
+     "priceEur": 242
     }
    ]
   },
@@ -2578,7 +2578,7 @@
    "type": "clothing",
    "name": "Axel Arigato Bee Bird Sweatpants",
    "pricePhp": 12278,
-   "priceEur": 176.0,
+   "priceEur": 176,
    "variants": [
     {
      "name": "Black",
@@ -2591,7 +2591,7 @@
      ],
      "soldout": [],
      "pricePhp": 12278,
-     "priceEur": 176.0
+     "priceEur": 176
     },
     {
      "name": "Dark Brown",
@@ -2604,7 +2604,7 @@
      ],
      "soldout": [],
      "pricePhp": 12278,
-     "priceEur": 176.0
+     "priceEur": 176
     }
    ]
   },
@@ -2654,7 +2654,7 @@
    "type": "clothing",
    "name": "Arte Antwerp Arte for adidas Z.N.E. Track Pants",
    "pricePhp": 10743,
-   "priceEur": 154.0,
+   "priceEur": 154,
    "variants": [
     {
      "name": "Green/Cream",
@@ -2676,7 +2676,7 @@
       "XXL"
      ],
      "pricePhp": 10743,
-     "priceEur": 154.0
+     "priceEur": 154
     },
     {
      "name": "Navy/Brown",
@@ -2696,7 +2696,7 @@
       "XL"
      ],
      "pricePhp": 10743,
-     "priceEur": 154.0
+     "priceEur": 154
     }
    ]
   },
@@ -2705,7 +2705,7 @@
    "type": "clothing",
    "name": "Arte Antwerp Wool Pleated Gallery Pants",
    "pricePhp": 13045,
-   "priceEur": 187.0,
+   "priceEur": 187,
    "variants": [
     {
      "name": "Black",
@@ -2727,7 +2727,7 @@
       "40"
      ],
      "pricePhp": 13045,
-     "priceEur": 187.0
+     "priceEur": 187
     }
    ]
   },
@@ -2736,7 +2736,7 @@
    "type": "clothing",
    "name": "Arte Antwerp Atelier Uniform Denim Pants",
    "pricePhp": 11510,
-   "priceEur": 165.0,
+   "priceEur": 165,
    "variants": [
     {
      "name": "Navy",
@@ -2754,7 +2754,7 @@
       "38"
      ],
      "pricePhp": 11510,
-     "priceEur": 165.0
+     "priceEur": 165
     }
    ]
   },
@@ -2763,7 +2763,7 @@
    "type": "clothing",
    "name": "Arte Antwerp Cor Sweatpants",
    "pricePhp": 10743,
-   "priceEur": 154.0,
+   "priceEur": 154,
    "variants": [
     {
      "name": "Black",
@@ -2781,7 +2781,7 @@
       "3XL"
      ],
      "pricePhp": 10743,
-     "priceEur": 154.0
+     "priceEur": 154
     },
     {
      "name": "Green",
@@ -2797,7 +2797,7 @@
      ],
      "soldout": [],
      "pricePhp": 10743,
-     "priceEur": 154.0
+     "priceEur": 154
     }
    ]
   },
@@ -5159,7 +5159,7 @@
    "type": "accessories",
    "name": "Axel Arigato Bud Cap",
    "pricePhp": 4604,
-   "priceEur": 66.0,
+   "priceEur": 66,
    "variants": [
     {
      "name": "Red",
@@ -5168,7 +5168,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     },
     {
      "name": "Brown",
@@ -5177,7 +5177,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     }
    ]
   },
@@ -5186,7 +5186,7 @@
    "type": "accessories",
    "name": "Axel Arigato Mini Cap",
    "pricePhp": 4604,
-   "priceEur": 66.0,
+   "priceEur": 66,
    "variants": [
     {
      "name": "Beige",
@@ -5195,7 +5195,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     },
     {
      "name": "Dark Green",
@@ -5204,7 +5204,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     }
    ]
   },
@@ -5213,7 +5213,7 @@
    "type": "accessories",
    "name": "Axel Arigato AA Logo Cap",
    "pricePhp": 4604,
-   "priceEur": 66.0,
+   "priceEur": 66,
    "variants": [
     {
      "name": "Blue",
@@ -5222,7 +5222,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     },
     {
      "name": "Light Pink",
@@ -5231,7 +5231,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     },
     {
      "name": "Black",
@@ -5240,7 +5240,7 @@
      ],
      "soldout": [],
      "pricePhp": 4604,
-     "priceEur": 66.0
+     "priceEur": 66
     }
    ]
   },
@@ -5249,7 +5249,7 @@
    "type": "accessories",
    "name": "Axel Arigato Task Cross Body Bag",
    "pricePhp": 8441,
-   "priceEur": 121.0,
+   "priceEur": 121,
    "variants": [
     {
      "name": "Brown",
@@ -5258,7 +5258,7 @@
      ],
      "soldout": [],
      "pricePhp": 8441,
-     "priceEur": 121.0
+     "priceEur": 121
     }
    ]
   },
@@ -5267,7 +5267,7 @@
    "type": "accessories",
    "name": "Axel Arigato Jaunt Weekend Bag",
    "pricePhp": 11510,
-   "priceEur": 165.0,
+   "priceEur": 165,
    "variants": [
     {
      "name": "Olive",
@@ -5276,7 +5276,7 @@
      ],
      "soldout": [],
      "pricePhp": 11510,
-     "priceEur": 165.0
+     "priceEur": 165
     }
    ]
   },
@@ -5289,8 +5289,14 @@
    "variants": [
     {
      "name": "Black",
-     "sizes": ["EU 36-40 / US 4.5-7.5", "EU 41-45 / US 8-11.5"],
-     "soldout": ["EU 36-40 / US 4.5-7.5", "EU 41-45 / US 8-11.5"],
+     "sizes": [
+      "EU 36-40 / US 4.5-7.5",
+      "EU 41-45 / US 8-11.5"
+     ],
+     "soldout": [
+      "EU 36-40 / US 4.5-7.5",
+      "EU 41-45 / US 8-11.5"
+     ],
      "pricePhp": 1918,
      "priceEur": 27.5
     }
@@ -5650,14 +5656,18 @@
    "type": "accessories",
    "name": "Han Kjøbenhavn HK x Mizuno Socks",
    "pricePhp": 1535,
-   "priceEur": 22.0,
+   "priceEur": 22,
    "variants": [
     {
      "name": "Black",
-     "sizes": ["S · EU 35-37 / US 4-5.5", "M · EU 38-40 / US 6-7.5", "L · EU 41-43 / US 8-10"],
+     "sizes": [
+      "S · EU 35-37 / US 4-5.5",
+      "M · EU 38-40 / US 6-7.5",
+      "L · EU 41-43 / US 8-10"
+     ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     }
    ]
   },
@@ -5896,7 +5906,7 @@
    "type": "accessories",
    "name": "Daily Paper Stay Informed Cap",
    "pricePhp": 3837,
-   "priceEur": 55.0,
+   "priceEur": 55,
    "variants": [
     {
      "name": "Multi-Color",
@@ -5905,7 +5915,7 @@
      ],
      "soldout": [],
      "pricePhp": 3837,
-     "priceEur": 55.0
+     "priceEur": 55
     },
     {
      "name": "Black",
@@ -5914,7 +5924,7 @@
      ],
      "soldout": [],
      "pricePhp": 3837,
-     "priceEur": 55.0
+     "priceEur": 55
     }
    ]
   },
@@ -5941,7 +5951,7 @@
    "type": "accessories",
    "name": "Arte Antwerp Nylon Gym Bag",
    "pricePhp": 3837,
-   "priceEur": 55.0,
+   "priceEur": 55,
    "variants": [
     {
      "name": "Bordeaux",
@@ -5950,7 +5960,7 @@
      ],
      "soldout": [],
      "pricePhp": 3837,
-     "priceEur": 55.0
+     "priceEur": 55
     },
     {
      "name": "Black",
@@ -5959,7 +5969,7 @@
      ],
      "soldout": [],
      "pricePhp": 3837,
-     "priceEur": 55.0
+     "priceEur": 55
     }
    ]
   },
@@ -5986,7 +5996,7 @@
    "type": "accessories",
    "name": "Arte Antwerp Arte for adidas Bag",
    "pricePhp": 15347,
-   "priceEur": 220.0,
+   "priceEur": 220,
    "variants": [
     {
      "name": "Black",
@@ -5995,7 +6005,7 @@
      ],
      "soldout": [],
      "pricePhp": 15347,
-     "priceEur": 220.0
+     "priceEur": 220
     }
    ]
   },
@@ -6067,7 +6077,7 @@
    "type": "accessories",
    "name": "Arte Antwerp Heart Logo Socks",
    "pricePhp": 1535,
-   "priceEur": 22.0,
+   "priceEur": 22,
    "variants": [
     {
      "name": "White",
@@ -6076,7 +6086,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     },
     {
      "name": "Black",
@@ -6085,7 +6095,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     },
     {
      "name": "Navy",
@@ -6094,7 +6104,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     },
     {
      "name": "Bordeaux",
@@ -6103,7 +6113,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     }
    ]
   },
@@ -6112,7 +6122,7 @@
    "type": "accessories",
    "name": "Arte Antwerp Swirl Uniform Socks",
    "pricePhp": 1535,
-   "priceEur": 22.0,
+   "priceEur": 22,
    "variants": [
     {
      "name": "White",
@@ -6121,7 +6131,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     },
     {
      "name": "Black",
@@ -6130,7 +6140,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     },
     {
      "name": "Brown",
@@ -6139,7 +6149,7 @@
      ],
      "soldout": [],
      "pricePhp": 1535,
-     "priceEur": 22.0
+     "priceEur": 22
     }
    ]
   },
@@ -6184,7 +6194,7 @@
    "type": "clothing",
    "name": "Axel Arigato Wick Check Shirt",
    "pricePhp": 16115,
-   "priceEur": 231.0,
+   "priceEur": 231,
    "variants": [
     {
      "name": "Beige/Brown",
@@ -6322,6 +6332,1505 @@
      "name": "",
      "sizes": [],
      "soldout": []
+    }
+   ]
+  },
+  "hanhart-417-c-panna-flyback-39mm": {
+   "slug": "hanhart-417-c-panna-flyback-39mm",
+   "type": "watches",
+   "name": "Hanhart 417 C Panna Flyback 39mm",
+   "pricePhp": 210257,
+   "priceEur": 3014,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "hanhart-frosted-meteorite-aquasphere-42mm": {
+   "slug": "hanhart-frosted-meteorite-aquasphere-42mm",
+   "type": "watches",
+   "name": "Hanhart Frosted Meteorite Aquasphere 42mm",
+   "pricePhp": 168052,
+   "priceEur": 2409,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "hanhart-417-es-tornado-maiden-flight-39mm": {
+   "slug": "hanhart-417-es-tornado-maiden-flight-39mm",
+   "type": "watches",
+   "name": "Hanhart 417 ES Tornado Maiden Flight 39mm",
+   "pricePhp": 210257,
+   "priceEur": 3014,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "hanhart-415-es-panda-39mm": {
+   "slug": "hanhart-415-es-panda-39mm",
+   "type": "watches",
+   "name": "Hanhart 415 ES Panda 39mm",
+   "pricePhp": 194909,
+   "priceEur": 2794,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "sinn-556-i-faz-ii-g": {
+   "slug": "sinn-556-i-faz-ii-g",
+   "type": "watches",
+   "name": "Sinn 556 I FAZ II G",
+   "pricePhp": 129684,
+   "priceEur": 1859,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "sinn-556-i-faz-ii-o": {
+   "slug": "sinn-556-i-faz-ii-o",
+   "type": "watches",
+   "name": "Sinn 556 I FAZ II O",
+   "pricePhp": 129684,
+   "priceEur": 1859,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "sinn-ezm-19": {
+   "slug": "sinn-ezm-19",
+   "type": "watches",
+   "name": "Sinn EZM 19",
+   "pricePhp": 149635,
+   "priceEur": 2145,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "sinn-308-hunting-watch": {
+   "slug": "sinn-308-hunting-watch",
+   "type": "watches",
+   "name": "Sinn 308 Hunting Watch",
+   "pricePhp": 197192,
+   "priceEur": 2827,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "sinn-544": {
+   "slug": "sinn-544",
+   "type": "watches",
+   "name": "Sinn 544",
+   "pricePhp": 106663,
+   "priceEur": 1529,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "sinn-903-st-ii-g": {
+   "slug": "sinn-903-st-ii-g",
+   "type": "watches",
+   "name": "Sinn 903 St II G",
+   "pricePhp": 257066,
+   "priceEur": 3685,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "union-glashuette-noramis-date-d0164071603701": {
+   "slug": "union-glashuette-noramis-date-d0164071603701",
+   "type": "watches",
+   "name": "Union Glashütte Noramis Date D0164071603701",
+   "pricePhp": 184166,
+   "priceEur": 2640,
+   "variants": [
+    {
+     "name": "",
+     "sizes": [],
+     "soldout": []
+    }
+   ]
+  },
+  "wood-wood-ryan-flares-ls-t-shirt": {
+   "slug": "wood-wood-ryan-flares-ls-t-shirt",
+   "type": "clothing",
+   "name": "Wood Wood Ryan Flares LS T-shirt",
+   "pricePhp": 7674,
+   "priceEur": 110,
+   "variants": [
+    {
+     "name": "Meteorite / Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS"
+     ],
+     "pricePhp": 7674,
+     "priceEur": 110
+    }
+   ]
+  },
+  "wood-wood-gary-flares-t-shirt": {
+   "slug": "wood-wood-gary-flares-t-shirt",
+   "type": "clothing",
+   "name": "Wood Wood Gary Flares T-shirt",
+   "pricePhp": 6139,
+   "priceEur": 88,
+   "variants": [
+    {
+     "name": "Bright White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "XXL"
+     ],
+     "pricePhp": 6139,
+     "priceEur": 88
+    },
+    {
+     "name": "Meteorite / Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 6139,
+     "priceEur": 88
+    }
+   ]
+  },
+  "wood-wood-liam-routing-t-shirt": {
+   "slug": "wood-wood-liam-routing-t-shirt",
+   "type": "clothing",
+   "name": "Wood Wood Liam Routing T-shirt",
+   "pricePhp": 5372,
+   "priceEur": 77,
+   "variants": [
+    {
+     "name": "Fudge / Red",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "pricePhp": 5372,
+     "priceEur": 77
+    },
+    {
+     "name": "Bright White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XL",
+      "XXL"
+     ],
+     "pricePhp": 5372,
+     "priceEur": 77
+    }
+   ]
+  },
+  "wood-wood-liam-compass-t-shirt": {
+   "slug": "wood-wood-liam-compass-t-shirt",
+   "type": "clothing",
+   "name": "Wood Wood Liam Compass T-shirt",
+   "pricePhp": 5372,
+   "priceEur": 77,
+   "variants": [
+    {
+     "name": "Bright White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "pricePhp": 5372,
+     "priceEur": 77
+    }
+   ]
+  },
+  "wood-wood-ace-outsider-t-shirt": {
+   "slug": "wood-wood-ace-outsider-t-shirt",
+   "type": "clothing",
+   "name": "Wood Wood Ace Outsider T-shirt",
+   "pricePhp": 4604,
+   "priceEur": 66,
+   "variants": [
+    {
+     "name": "Bright White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XL"
+     ],
+     "pricePhp": 4604,
+     "priceEur": 66
+    }
+   ]
+  },
+  "wood-wood-ian-sweatshirt": {
+   "slug": "wood-wood-ian-sweatshirt",
+   "type": "clothing",
+   "name": "Wood Wood Ian Sweatshirt",
+   "pricePhp": 12278,
+   "priceEur": 176,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 12278,
+     "priceEur": 176
+    }
+   ]
+  },
+  "wood-wood-hester-sweatshirt": {
+   "slug": "wood-wood-hester-sweatshirt",
+   "type": "clothing",
+   "name": "Wood Wood Hester Sweatshirt",
+   "pricePhp": 10359,
+   "priceEur": 148.5,
+   "variants": [
+    {
+     "name": "Salute / Blue",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XL",
+      "XXL"
+     ],
+     "pricePhp": 10359,
+     "priceEur": 148.5
+    }
+   ]
+  },
+  "wood-wood-fred-sweatshirt": {
+   "slug": "wood-wood-fred-sweatshirt",
+   "type": "clothing",
+   "name": "Wood Wood Fred Sweatshirt",
+   "pricePhp": 12278,
+   "priceEur": 176,
+   "variants": [
+    {
+     "name": "Light Melange Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 12278,
+     "priceEur": 176
+    }
+   ]
+  },
+  "wood-wood-sven-hoodie": {
+   "slug": "wood-wood-sven-hoodie",
+   "type": "clothing",
+   "name": "Wood Wood Sven Hoodie",
+   "pricePhp": 11510,
+   "priceEur": 165,
+   "variants": [
+    {
+     "name": "Moonstruck / Grey",
+     "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XXS",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "pricePhp": 11510,
+     "priceEur": 165
+    }
+   ]
+  },
+  "wood-wood-jack-sweatshirt": {
+   "slug": "wood-wood-jack-sweatshirt",
+   "type": "clothing",
+   "name": "Wood Wood Jack Sweatshirt",
+   "pricePhp": 12278,
+   "priceEur": 176,
+   "variants": [
+    {
+     "name": "Moonstruck / Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "L",
+      "XL"
+     ],
+     "pricePhp": 12278,
+     "priceEur": 176
+    }
+   ]
+  },
+  "wood-wood-bram-cardigan": {
+   "slug": "wood-wood-bram-cardigan",
+   "type": "clothing",
+   "name": "Wood Wood Bram Cardigan",
+   "pricePhp": 16882,
+   "priceEur": 242,
+   "variants": [
+    {
+     "name": "Deep Depths Melange / Green",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XXL"
+     ],
+     "pricePhp": 16882,
+     "priceEur": 242
+    }
+   ]
+  },
+  "wood-wood-cloud-pullover": {
+   "slug": "wood-wood-cloud-pullover",
+   "type": "clothing",
+   "name": "Wood Wood Cloud Pullover",
+   "pricePhp": 10359,
+   "priceEur": 148.5,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "M",
+      "L"
+     ],
+     "pricePhp": 10359,
+     "priceEur": 148.5
+    }
+   ]
+  },
+  "another-cotton-white-wine-society-oversized-sweatshirt": {
+   "slug": "another-cotton-white-wine-society-oversized-sweatshirt",
+   "type": "clothing",
+   "name": "Another Cotton White Wine Society Oversized Sweatshirt",
+   "pricePhp": 5364,
+   "priceEur": 76.89,
+   "variants": [
+    {
+     "name": "Burgundy",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS"
+     ],
+     "pricePhp": 5364,
+     "priceEur": 76.89
+    }
+   ]
+  },
+  "another-cotton-striped-longsleeve": {
+   "slug": "another-cotton-striped-longsleeve",
+   "type": "clothing",
+   "name": "Another Cotton Striped Longsleeve",
+   "pricePhp": 4597,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "Brown",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 4597,
+     "priceEur": 65.89
+    },
+    {
+     "name": "Butter",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 4597,
+     "priceEur": 65.89
+    },
+    {
+     "name": "Eggplant",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 4597,
+     "priceEur": 65.89
+    },
+    {
+     "name": "Blue",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 4597,
+     "priceEur": 65.89
+    },
+    {
+     "name": "Rose",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 4597,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "peso-raw-edge-knit": {
+   "slug": "peso-raw-edge-knit",
+   "type": "clothing",
+   "name": "Peso Raw Edge Knit",
+   "pricePhp": 8433,
+   "priceEur": 120.89,
+   "variants": [
+    {
+     "name": "Pink",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 8433,
+     "priceEur": 120.89
+    },
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 8433,
+     "priceEur": 120.89
+    }
+   ]
+  },
+  "peso-raglan-varsity": {
+   "slug": "peso-raglan-varsity",
+   "type": "clothing",
+   "name": "Peso Raglan Varsity",
+   "pricePhp": 9201,
+   "priceEur": 131.89,
+   "variants": [
+    {
+     "name": "Grey / Cream",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 9201,
+     "priceEur": 131.89
+    }
+   ]
+  },
+  "peso-knit-zip": {
+   "slug": "peso-knit-zip",
+   "type": "clothing",
+   "name": "Peso Knit Zip",
+   "pricePhp": 9201,
+   "priceEur": 131.89,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "S"
+     ],
+     "pricePhp": 9201,
+     "priceEur": 131.89
+    },
+    {
+     "name": "Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS"
+     ],
+     "pricePhp": 9201,
+     "priceEur": 131.89
+    },
+    {
+     "name": "Cream",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "S",
+      "M"
+     ],
+     "pricePhp": 9201,
+     "priceEur": 131.89
+    }
+   ]
+  },
+  "peso-raws-tanktop": {
+   "slug": "peso-raws-tanktop",
+   "type": "clothing",
+   "name": "Peso Raws Tanktop",
+   "pricePhp": 1911,
+   "priceEur": 27.39,
+   "variants": [
+    {
+     "name": "Vintage White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 1911,
+     "priceEur": 27.39
+    },
+    {
+     "name": "Washed Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 1911,
+     "priceEur": 27.39
+    },
+    {
+     "name": "Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "S",
+      "M"
+     ],
+     "pricePhp": 1911,
+     "priceEur": 27.39
+    }
+   ]
+  },
+  "peso-crucifixion-hoodie": {
+   "slug": "peso-crucifixion-hoodie",
+   "type": "clothing",
+   "name": "Peso Crucifixion Hoodie",
+   "pricePhp": 6899,
+   "priceEur": 98.89,
+   "variants": [
+    {
+     "name": "Washed Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 6899,
+     "priceEur": 98.89
+    }
+   ]
+  },
+  "peso-boulevard-flannel": {
+   "slug": "peso-boulevard-flannel",
+   "type": "clothing",
+   "name": "Peso Boulevard Flannel",
+   "pricePhp": 8433,
+   "priceEur": 120.89,
+   "variants": [
+    {
+     "name": "Grey",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XXL"
+     ],
+     "pricePhp": 8433,
+     "priceEur": 120.89
+    },
+    {
+     "name": "Navy",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XXL"
+     ],
+     "pricePhp": 8433,
+     "priceEur": 120.89
+    },
+    {
+     "name": "Brown",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 8433,
+     "priceEur": 120.89
+    },
+    {
+     "name": "Red",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "M"
+     ],
+     "pricePhp": 8433,
+     "priceEur": 120.89
+    }
+   ]
+  },
+  "peso-mechanic-shirt": {
+   "slug": "peso-mechanic-shirt",
+   "type": "clothing",
+   "name": "Peso Mechanic Shirt",
+   "pricePhp": 6515,
+   "priceEur": 93.39,
+   "variants": [
+    {
+     "name": "Olive",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "XXL"
+     ],
+     "pricePhp": 6515,
+     "priceEur": 93.39
+    }
+   ]
+  },
+  "peso-hugs-tee": {
+   "slug": "peso-hugs-tee",
+   "type": "clothing",
+   "name": "Peso Hugs Tee",
+   "pricePhp": 4596,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "Faded Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "M"
+     ],
+     "pricePhp": 4596,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "peso-greatest-hits-tee": {
+   "slug": "peso-greatest-hits-tee",
+   "type": "clothing",
+   "name": "Peso Greatest Hits Tee",
+   "pricePhp": 4596,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "Washed Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS"
+     ],
+     "pricePhp": 4596,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "peso-aspen-waffle-longsleeve": {
+   "slug": "peso-aspen-waffle-longsleeve",
+   "type": "clothing",
+   "name": "Peso Aspen Waffle Longsleeve",
+   "pricePhp": 5748,
+   "priceEur": 82.39,
+   "variants": [
+    {
+     "name": "Stone",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "S",
+      "M"
+     ],
+     "pricePhp": 5748,
+     "priceEur": 82.39
+    }
+   ]
+  },
+  "peso-love-u-tee": {
+   "slug": "peso-love-u-tee",
+   "type": "clothing",
+   "name": "Peso Love U Tee",
+   "pricePhp": 4596,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "S"
+     ],
+     "pricePhp": 4596,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "peso-evolution-tee": {
+   "slug": "peso-evolution-tee",
+   "type": "clothing",
+   "name": "Peso Evolution Tee",
+   "pricePhp": 4596,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "Washed Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 4596,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "peso-puppy-longsleeve": {
+   "slug": "peso-puppy-longsleeve",
+   "type": "clothing",
+   "name": "Peso Puppy Longsleeve",
+   "pricePhp": 5748,
+   "priceEur": 82.39,
+   "variants": [
+    {
+     "name": "Vintage White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS",
+      "S"
+     ],
+     "pricePhp": 5748,
+     "priceEur": 82.39
+    }
+   ]
+  },
+  "peso-rose-bowl-jersey": {
+   "slug": "peso-rose-bowl-jersey",
+   "type": "clothing",
+   "name": "Peso Rose Bowl Jersey",
+   "pricePhp": 5364,
+   "priceEur": 76.89,
+   "variants": [
+    {
+     "name": "Navy",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "S"
+     ],
+     "pricePhp": 5364,
+     "priceEur": 76.89
+    }
+   ]
+  },
+  "peso-thank-you-tee": {
+   "slug": "peso-thank-you-tee",
+   "type": "clothing",
+   "name": "Peso Thank You Tee",
+   "pricePhp": 4596,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "White",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [
+      "XS"
+     ],
+     "pricePhp": 4596,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "peso-raglan-varsity-knit": {
+   "slug": "peso-raglan-varsity-knit",
+   "type": "clothing",
+   "name": "Peso Raglan Varsity Knit",
+   "pricePhp": 9201,
+   "priceEur": 131.89,
+   "variants": [
+    {
+     "name": "Light Blue / Navy",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 9201,
+     "priceEur": 131.89
+    }
+   ]
+  },
+  "han-kjobenhavn-printed-shirt-short-sleeve": {
+   "slug": "han-kjobenhavn-printed-shirt-short-sleeve",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn Printed Shirt Short Sleeve",
+   "pricePhp": 13429,
+   "priceEur": 192.5,
+   "variants": [
+    {
+     "name": "Multi Colour",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 13429,
+     "priceEur": 192.5
+    }
+   ]
+  },
+  "han-kjobenhavn-zip-up-shirt": {
+   "slug": "han-kjobenhavn-zip-up-shirt",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn Zip-up Shirt",
+   "pricePhp": 15347,
+   "priceEur": 220,
+   "variants": [
+    {
+     "name": "Petrol Blue",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 15347,
+     "priceEur": 220
+    }
+   ]
+  },
+  "han-kjobenhavn-printed-shorts": {
+   "slug": "han-kjobenhavn-printed-shorts",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn Printed Shorts",
+   "pricePhp": 11510,
+   "priceEur": 165,
+   "variants": [
+    {
+     "name": "Multi Colour",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 11510,
+     "priceEur": 165
+    }
+   ]
+  },
+  "han-kjobenhavn-hk-x-mizuno-tech-gilet": {
+   "slug": "han-kjobenhavn-hk-x-mizuno-tech-gilet",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn HK x Mizuno Tech Gilet",
+   "pricePhp": 9976,
+   "priceEur": 143,
+   "variants": [
+    {
+     "name": "Matt Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 9976,
+     "priceEur": 143
+    }
+   ]
+  },
+  "han-kjobenhavn-hk-x-mizuno-t-shirt": {
+   "slug": "han-kjobenhavn-hk-x-mizuno-t-shirt",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn HK x Mizuno T-shirt",
+   "pricePhp": 6139,
+   "priceEur": 88,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 6139,
+     "priceEur": 88
+    }
+   ]
+  },
+  "han-kjobenhavn-hk-x-mizuno-jacket": {
+   "slug": "han-kjobenhavn-hk-x-mizuno-jacket",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn HK x Mizuno Jacket",
+   "pricePhp": 19184,
+   "priceEur": 275,
+   "variants": [
+    {
+     "name": "Matt Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 19184,
+     "priceEur": 275
+    }
+   ]
+  },
+  "han-kjobenhavn-hk-x-mizuno-long-sleeve": {
+   "slug": "han-kjobenhavn-hk-x-mizuno-long-sleeve",
+   "type": "clothing",
+   "name": "Han Kjøbenhavn HK x Mizuno Long Sleeve",
+   "pricePhp": 6523,
+   "priceEur": 93.5,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "soldout": [],
+     "pricePhp": 6523,
+     "priceEur": 93.5
+    }
+   ]
+  },
+  "wood-wood-wallau-cap": {
+   "slug": "wood-wood-wallau-cap",
+   "type": "accessories",
+   "name": "Wood Wood Wallau Cap",
+   "pricePhp": 4220,
+   "priceEur": 60.5,
+   "variants": [
+    {
+     "name": "Pirate Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 4220,
+     "priceEur": 60.5
+    },
+    {
+     "name": "Delicioso Brown",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 4220,
+     "priceEur": 60.5
+    }
+   ]
+  },
+  "wood-wood-field-studies-cap": {
+   "slug": "wood-wood-field-studies-cap",
+   "type": "accessories",
+   "name": "Wood Wood Field Studies Cap",
+   "pricePhp": 5372,
+   "priceEur": 77,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 5372,
+     "priceEur": 77
+    },
+    {
+     "name": "Pink",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 5372,
+     "priceEur": 77
+    }
+   ]
+  },
+  "wood-wood-eli-cap": {
+   "slug": "wood-wood-eli-cap",
+   "type": "accessories",
+   "name": "Wood Wood Eli Cap",
+   "pricePhp": 3453,
+   "priceEur": 49.5,
+   "variants": [
+    {
+     "name": "Black / Green",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 3453,
+     "priceEur": 49.5
+    },
+    {
+     "name": "Outer Space / Blue",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 3453,
+     "priceEur": 49.5
+    },
+    {
+     "name": "Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 3453,
+     "priceEur": 49.5
+    }
+   ]
+  },
+  "wood-wood-plato-bag": {
+   "slug": "wood-wood-plato-bag",
+   "type": "accessories",
+   "name": "Wood Wood Plato Bag",
+   "pricePhp": 7674,
+   "priceEur": 110,
+   "variants": [
+    {
+     "name": "Salute / Blue",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 7674,
+     "priceEur": 110
+    },
+    {
+     "name": "Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 7674,
+     "priceEur": 110
+    },
+    {
+     "name": "Grape Leaf / Green",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 7674,
+     "priceEur": 110
+    }
+   ]
+  },
+  "wood-wood-fernando-bum-bag": {
+   "slug": "wood-wood-fernando-bum-bag",
+   "type": "accessories",
+   "name": "Wood Wood Fernando Bum Bag",
+   "pricePhp": 6139,
+   "priceEur": 88,
+   "variants": [
+    {
+     "name": "Grape Leaf / Green",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 6139,
+     "priceEur": 88
+    },
+    {
+     "name": "Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 6139,
+     "priceEur": 88
+    },
+    {
+     "name": "Salute / Blue",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 6139,
+     "priceEur": 88
+    }
+   ]
+  },
+  "wood-wood-wade-bag": {
+   "slug": "wood-wood-wade-bag",
+   "type": "accessories",
+   "name": "Wood Wood Wade Bag",
+   "pricePhp": 3837,
+   "priceEur": 55,
+   "variants": [
+    {
+     "name": "Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 3837,
+     "priceEur": 55
+    }
+   ]
+  },
+  "peso-soho-cap": {
+   "slug": "peso-soho-cap",
+   "type": "accessories",
+   "name": "Peso SoHo Cap",
+   "pricePhp": 4596,
+   "priceEur": 65.89,
+   "variants": [
+    {
+     "name": "Chocolate",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 4596,
+     "priceEur": 65.89
+    }
+   ]
+  },
+  "han-kjobenhavn-hk-x-mizuno-cap": {
+   "slug": "han-kjobenhavn-hk-x-mizuno-cap",
+   "type": "accessories",
+   "name": "Han Kjøbenhavn HK x Mizuno Cap",
+   "pricePhp": 3837,
+   "priceEur": 55,
+   "variants": [
+    {
+     "name": "Matt Black",
+     "sizes": [
+      "One Size"
+     ],
+     "soldout": [],
+     "pricePhp": 3837,
+     "priceEur": 55
     }
    ]
   }
