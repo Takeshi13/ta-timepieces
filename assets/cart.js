@@ -48,7 +48,9 @@ function syncCart(c){
   var payload={sessionId:sessionId(),items:c.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}}),referrerPath:location.pathname};
   try{fetch('/api/cart',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),keepalive:true}).then(function(r){if(r.status===400)return r.json().then(function(d){cartError((d&&d.error)||'A selected size is unavailable. Please remove it and choose an available size.')})}).catch(function(){})}catch(e){}
 }
-function cartError(message){var t=$('.sh-added-toast');if(!t){t=document.createElement('div');t.className='sh-added-toast';t.setAttribute('role','alert');document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(t.__h);t.__h=setTimeout(function(){t.classList.remove('show')},4500)}
+function toastIsBlocked(){return !!((drawer&&drawer.classList.contains('open'))||(checkoutBox&&checkoutBox.classList.contains('open')))}
+function dismissToast(){var t=$('.sh-added-toast');if(t){clearTimeout(t.__h);t.__h=null;t.classList.remove('show')}}
+function cartError(message){if(toastIsBlocked())return;var t=$('.sh-added-toast');if(!t){t=document.createElement('div');t.className='sh-added-toast';t.setAttribute('role','alert');document.body.appendChild(t)}t.textContent=message;t.classList.add('show');clearTimeout(t.__h);t.__h=setTimeout(function(){t.classList.remove('show')},4500)}
 /* ---------- product extraction ---------- */
 function cardType(card){
   var link=$('a[href*="/clothing/"],a[href*="/accessories/"],a[href*="/watches/"]',card);
@@ -81,7 +83,7 @@ function cardItem(card,size){
     if(eEl)priceEur=Number(eEl.dataset.eur||priceEur);
     name=name.trim().replace(/\s*[·|–-]\s*Stilhaus\s*$/i,'').trim();
   }
-  return{slug:cardSlug(card),type:type,name:name.trim(),colour:v.name||'',size:size||'',requiresSize:!!(v.sizes&&v.sizes.length),soldout:v.soldout||[],pricePhp:pricePhp,priceEur:priceEur,img:img?img.src:'',url:location.origin+'/'+type+'/'+cardSlug(card)+'/'};
+  return{slug:cardSlug(card),type:type,name:name.trim(),colour:v.name||'',size:size||'',requiresSize:!!(v.sizes&&v.sizes.length),soldout:v.soldout||[],pricePhp:pricePhp,priceEur:priceEur,img:(card.querySelector('.cc-slide[data-variant="'+vi+'"][data-view="Front"] img')||card.querySelector('.cc-slide[data-variant="'+vi+'"] img')||img)?.src||'',url:location.origin+'/'+type+'/'+cardSlug(card)+'/'};
 }
 function needsSize(card){
   var variants=parseVariants(card),v=variants[Number(card.dataset.selectedVariant||0)]||{};
@@ -121,6 +123,7 @@ function buildUI(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();checkoutBox.classList.remove('open');updateScrollLock()}});
 }
 function showAdded(item){
+  if(toastIsBlocked())return;
   var t=$('.sh-added-toast');if(!t){t=document.createElement('div');t.className='sh-added-toast';t.setAttribute('aria-live','polite');document.body.appendChild(t)}
   t.innerHTML='<span>Added to cart: '+esc(item.name)+'</span><button type="button">View cart</button>';
   t.querySelector('button').addEventListener('click',function(){t.classList.remove('show');callLive('openDrawer')});
@@ -154,9 +157,9 @@ function renderDrawer(){
 }
 function rehydrateCart(){cart=loadCart();renderCount();if(drawer)renderDrawer()}
 function updateScrollLock(){document.body.style.overflow=(drawer&&drawer.classList.contains('open'))||(checkoutBox&&checkoutBox.classList.contains('open'))?'hidden':''}
-function openDrawer(){renderDrawer();drawer.classList.add('open');overlay.classList.add('open');updateScrollLock()}
+function openDrawer(){dismissToast();renderDrawer();drawer.classList.add('open');overlay.classList.add('open');updateScrollLock()}
 function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');updateScrollLock()}
-function openCheckout(){closeDrawer();checkoutBox.classList.add('open');updateScrollLock();$('.sh-result',checkoutBox).hidden=true;loadNextNumber();renderTurnstile()}
+function openCheckout(){dismissToast();closeDrawer();checkoutBox.classList.add('open');updateScrollLock();$('.sh-result',checkoutBox).hidden=true;loadNextNumber();renderTurnstile()}
 function selectChannel(ch){checkoutBox.dataset.channel=ch;$('.sh-form-error',checkoutBox).textContent='';var contactInput=$('[name="contact"]',checkoutBox);contactInput.removeAttribute('aria-invalid');$$('.sh-channel-choice',checkoutBox).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.channel===ch))});var label=$('.sh-contact-label',checkoutBox),input=$('[name="contact"]',checkoutBox),cfg={whatsapp:['Phone number','tel','tel'],viber:['Phone number','tel','tel'],messenger:['Messenger username','text','username'],instagram:['Instagram handle','text','username'],email:['Email address','email','email']}[ch];label.textContent=cfg[0];input.type=cfg[1];input.autocomplete=cfg[2];updateSendLabel()}
 function loadNextNumber(){fetch('/api/orders?next=1',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.nextCartNumber)nextCartNumber=d.nextCartNumber;updateSendLabel()}).catch(function(){})}
 function updateSendLabel(){var b=$('.sh-send',checkoutBox);if(b&&!b.disabled)b.textContent='Send '+(nextCartNumber||'Cart')}
@@ -268,7 +271,7 @@ function detailItem(){
  var path=location.pathname.match(/^\/(clothing|accessories|watches)\/([^/]+)\/?$/);
  var colourEl=$('#detailColourLabel .colour-name')||$('#detailColourLabel');
  var pricePhp=Number((($('#detailPrice')||{}).textContent||'').replace(/[^0-9]/g,''))||0;
- return {slug:slug||(path&&path[2])||(brand+' '+model).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),type:path?path[1]:(location.pathname.indexOf('/accessories')===0?'accessories':'clothing'),name:(brand+' '+model).trim(),colour:colourEl?colourEl.textContent.replace(/^Colour:\s*/,'').trim():'',size:sizeBtn?sizeBtn.textContent.trim():'',pricePhp:pricePhp,priceEur:Math.round(pricePhp/69.76*100)/100,img:($('#detailTrack img')||{}).src||'',url:location.href.split('#')[0],requiresSize:allSizes.length>0,soldout:[]};
+ return {slug:slug||(path&&path[2])||(brand+' '+model).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),type:path?path[1]:(location.pathname.indexOf('/accessories')===0?'accessories':'clothing'),name:(brand+' '+model).trim(),colour:colourEl?colourEl.textContent.replace(/^Colour:\s*/,'').trim():'',size:sizeBtn?sizeBtn.textContent.trim():'',pricePhp:pricePhp,priceEur:Math.round(pricePhp/69.76*100)/100,img:(($('#detailTrack .cc-slide[data-variant="'+(Number(card&&card.dataset.selectedVariant||0))+'"][data-view="Front"] img')||$('#detailTrack .cc-slide img'))||{}).src||'',url:location.href.split('#')[0],requiresSize:allSizes.length>0,soldout:[]};
 }
 /* ---------- injection ---------- */
 function injectHeader(){
@@ -286,7 +289,7 @@ function injectCards(){
     if(!card.dataset.name&&!$('.model',card)&&!$('h3',card))return;
     $$('.ask-us.reserve-now',card).forEach(function(el){el.remove()});
     $$('.card-actions a.button',card).forEach(function(el){if(/reserve/i.test(el.textContent))el.remove()});
-    var b=document.createElement('button');b.className='sh-add-btn sh-card-add';b.textContent='Add to cart';
+    var b=document.createElement('button');b.className='sh-add-btn sh-card-add';b.textContent='Add to Cart';
     b.addEventListener('click',function(e){
       e.stopPropagation();e.preventDefault();
       if(needsSize(card)){card.click();setTimeout(injectDetail,60);return}
@@ -304,21 +307,21 @@ function injectCards(){
 function injectDetail(){
   var reserve=$('#detailReserve');
   if(reserve&&!$('.sh-detail-add')){
-    var b=document.createElement('button');b.className='sh-add-btn sh-detail-add';b.textContent='Add to cart';
+    var b=document.createElement('button');b.className='sh-add-btn sh-detail-add';b.textContent='Add to Cart';
     b.addEventListener('click',function(){
       var item=detailItem();
-      if(!item){b.textContent='Select a size to add';setTimeout(function(){b.textContent='Add to cart'},1800);var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Add to cart.';return}
+      if(!item){b.textContent='Select a size to Add to Cart';setTimeout(function(){b.textContent='Add to Cart'},1800);var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Add to Cart.';return}
       callLive('addItem',[item]);
     });
-    var dd=makeDropdown('Reserve now',function(){
+    var dd=makeDropdown('Reserve Now',function(){
       var item=detailItem();
-      if(!item){var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Reserve now.';return null}
+      if(!item){var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Reserve Now.';return null}
       return reserveMsg(item);
     },'sh-reserve-dd');
     reserve.parentNode.insertBefore(b,reserve);reserve.parentNode.insertBefore(dd,reserve);
     ['detailReserve','detailInsta','detailMsg','detailAsk'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
   }
-  /* watch product page: Add to cart + one Reserve now dropdown (old solid ask-us removed) */
+  /* watch product page: Add to Cart + one Reserve Now dropdown (old solid ask-us removed) */
   if(/^\/watches\/[^/]+\/$/.test(location.pathname)&&!$('.sh-watch-add')){
     $$('.buy-actions .ask-us').forEach(function(el){el.remove()});
     var buy=$('.buy-actions');
@@ -330,9 +333,9 @@ function injectDetail(){
         var name=(document.title||slug).replace(/\s*(?:·|–|-|\|)\s*Stilhaus\s*$/i,'').trim();
         return {slug:slug,type:'watches',name:name,colour:'',size:'',pricePhp:pricePhp,priceEur:priceEur,img:($('main img')||{}).src||'',url:location.href.split('#')[0]};
       };
-      var wb=document.createElement('button');wb.className='sh-add-btn sh-watch-add';wb.textContent='Add to cart';
+      var wb=document.createElement('button');wb.className='sh-add-btn sh-watch-add';wb.textContent='Add to Cart';
       wb.addEventListener('click',function(){addItem(watchItem())});
-      var wdd=makeDropdown('Reserve now',function(){return reserveMsg(watchItem())},'sh-reserve-dd');
+      var wdd=makeDropdown('Reserve Now',function(){return reserveMsg(watchItem())},'sh-reserve-dd');
       buy.appendChild(wb);buy.appendChild(wdd);
     }
   }
