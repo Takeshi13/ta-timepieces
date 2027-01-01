@@ -9,8 +9,6 @@ export const CONFIG = {
   clothingDeposit: false,
   cartRetentionDays: 14,
   abandonedAfterHours: 24,
-  gcashNumber: '+63 952 411 1556', // StilHaus number for now, may change to Al
-  gcashName: null, // never invent; say account name shown in GCash app
   adminEmail: 'ta.stilhaus@gmail.com',
   notifyEmail: 'ta.stilhaus@gmail.com',
 };
