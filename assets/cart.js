@@ -107,7 +107,7 @@ function buildUI(){
   drawer.innerHTML='<div class="sh-cart-head"><h2>Your cart</h2><button class="sh-cart-close" aria-label="Close cart">×</button></div>'+
   '<div class="sh-cart-items"></div>'+
   '<div class="sh-cart-foot"><div class="sh-cart-subtotal"><span>Product subtotal</span><span class="sh-sub-val"></span></div>'+
-  '<div class="sh-payment-breakdown" hidden></div><p class="sh-cart-note">Shipping and import charges are agreed in chat. Nothing is charged until we confirm everything together.</p>'+
+  '<div class="sh-payment-breakdown" hidden></div><p class="sh-cart-note">You pay shipping and Philippine import charges on top of the product price. We quote and confirm both with you before payment. Nothing is charged until we confirm everything together.</p>'+
   '<p class="sh-cart-note">Your cart is saved on this device and an anonymous copy of the items is stored for up to 14 days so we can see what you added and help when you message us. We cannot contact you from a cart alone.</p>'+
   '<button class="sh-cart-talk">Send cart</button></div>';
   document.body.appendChild(overlay);document.body.appendChild(drawer);

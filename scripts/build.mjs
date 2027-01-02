@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20270102cart2',cssVersion='20270102cart2',check=args.includes('--check');
+const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20270102cart3',cssVersion='20270102cart2',check=args.includes('--check');
 if(!jsVersion||!/^[-\w.]+$/.test(jsVersion))throw new Error('Use --version with a simple cache tag');
 const readJson=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data={watches:readJson('data/watches.json'),clothing:readJson('data/clothing.json'),accessories:readJson('data/accessories.json'),site:readJson('data/site.json')};
@@ -38,7 +38,8 @@ for(const category of ['clothing','accessories'])for(const r of data[category]){
 })}
 // Watch page data and detail OG metadata share the watch records as their canonical source.
 add('assets/watches-data.js',()=>`window.STILHAUS_WATCHES=${JSON.stringify(data.watches.map(({seoTitle,seoDescription,seoOgTitle,seoOgDescription,...watch})=>watch))};\n`);
-for(const w of data.watches){const file=`watches/${w.slug}/index.html`;if(!fs.existsSync(file))throw Error(`Missing watch detail ${file}`);add(file,s=>syncSeo(s,w))}
+for(const w of data.watches){const file=`watches/${w.slug}/index.html`;if(!fs.existsSync(file))throw Error(`Missing watch detail ${file}`);add(file,s=>syncSeo(s,w).replace('We&#x27;ll tell you the exact amount before you pay the balance.','We&#x27;ll tell you the exact amount before payment.'))}
+add('watches/index.html',s=>s.replace('We&#x27;ll tell you the exact amount before you pay the balance.','We&#x27;ll tell you the exact amount before payment.').replace('import charges explained before you pay the balance.','shipping and import charges quoted and confirmed before payment.').replace('and explain import charges upfront.','and quote and confirm shipping and import charges with you before payment.'));
 // Preserve the explicitly reviewed sitemap order in site data.
 const sitemapUrls=data.site.sitemapUrls;
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemapUrls.map(u=>`<url><loc>https://tastilhaus.pages.dev${u}</loc></url>`).join('\n')+'\n</urlset>\n';
