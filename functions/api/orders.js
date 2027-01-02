@@ -85,7 +85,7 @@ export async function onRequestPost({ request, env }) {
   if (!name || name.length > 120) return json({ error: 'name is required (maximum 120 characters)' }, 400);
   const city = String(body.city || '').trim(), message = String(body.message || '').trim();
   if (!city || city.length > 120) return json({ error: 'city is required (maximum 120 characters)' }, 400);
-  if (!message || message.length > 1000) return json({ error: 'message is required (maximum 1000 characters)' }, 400);
+  if (message.length > 1000) return json({ error: 'message must be at most 1000 characters' }, 400);
   if (!['whatsapp','messenger','instagram','viber','email'].includes(channel)) return json({ error: 'invalid contact app' }, 400);
   if (!contact || contact.length > 120) return json({ error: 'contact is required (maximum 120 characters)' }, 400);
   if (channel === 'email' && !EMAIL_RE.test(contact)) return json({ error: 'valid email required' }, 400);
