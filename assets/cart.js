@@ -62,6 +62,16 @@ function cardType(card){
   return'watches';
 }
 function parseVariants(card){try{return JSON.parse(card.dataset.variants||'[]')}catch(e){return[]}}
+function normalizedSize(s){return String(s==null?'':s).trim().toLowerCase()}
+function variantAvailable(v){
+  var sizes=Array.isArray(v&&v.sizes)?v.sizes:[],sold=Array.isArray(v&&v.soldout)?v.soldout.map(normalizedSize):[];
+  var mode=v&&v.sizeMode||'select';
+  if(mode==='none')return sold.length===0;
+  if(mode==='one'){var one=sizes[0]||'One size';return sold.indexOf(normalizedSize(one))<0&&sold.indexOf('one size')<0&&sold.indexOf('one')<0}
+  return sizes.some(function(s){return sold.indexOf(normalizedSize(s))<0});
+}
+function productSoldOut(card){var vs=parseVariants(card);return vs.length>0&&vs.every(function(v){return !variantAvailable(v)})}
+function selectedVariantAvailable(card){var vs=parseVariants(card);if(!vs.length)return true;var v=vs[Number(card&&card.dataset.selectedVariant||0)];return !!v&&variantAvailable(v)}
 function cardSlug(card){
   if(card.dataset.slug)return card.dataset.slug;
   var a=$('a[href*="/clothing/"],a[href*="/accessories/"],a[href*="/watches/"]',card);
@@ -255,6 +265,11 @@ function reserveMsg(item){
  var pay=item.type==='watches'?((item.pricePhp>100000?'50':'30')+'% deposit '+php(Math.round(item.pricePhp*(item.pricePhp>100000?0.5:0.3)))):'full payment upfront';
  return 'Hi StilHaus, I want to reserve the '+item.name+([item.colour,item.size].filter(Boolean).length?' ('+[item.colour,item.size].filter(Boolean).join(', ')+')':'')+'. Price '+php(item.pricePhp)+', '+pay+'. '+item.url+' Please confirm availability.';
 }
+function setTextIfChanged(el,value){if(el&&el.textContent!==value)el.textContent=value}
+function setDisabledIfChanged(el,value){if(el&&el.disabled!==value)el.disabled=value}
+function setAttrIfChanged(el,name,value){if(el&&el.getAttribute(name)!==value)el.setAttribute(name,value)}
+function setClassIfChanged(el,name,on){if(el&&el.classList.contains(name)!==on)el.classList.toggle(name,on)}
+function setHiddenIfChanged(el,value){if(el&&el.hidden!==value)el.hidden=value}
 function detailItem(){
  var sizeBtn=$('#detailSizes .sizebtn.sel');
  var allSizes=$$('#detailSizes .sizebtn'),sizes=allSizes.filter(function(x){return !x.disabled});
@@ -268,7 +283,7 @@ function detailItem(){
   var pathMatch=location.pathname.match(/^\/(clothing|accessories|watches)\/([^/]+)\/?$/);
   if(pathMatch)card=$$('.card').filter(function(c){return c.dataset.slug===pathMatch[2]||c.dataset.url===location.pathname})[0]||null;
  }
- if(card)return cardItem(card,sizeBtn?sizeBtn.textContent.trim():'');
+ if(card){if(!selectedVariantAvailable(card))return null;var cv=parseVariants(card)[Number(card.dataset.selectedVariant||0)]||{},chosen=sizeBtn?sizeBtn.textContent.trim():'';if(chosen&&Array.isArray(cv.soldout)&&cv.soldout.some(function(x){return normalizedSize(x)===normalizedSize(chosen)}))return null;return cardItem(card,chosen)}
  var brand=($('#detailBrand')||{}).textContent||'',model=($('#detailModel')||{}).textContent||'';
  var path=location.pathname.match(/^\/(clothing|accessories|watches)\/([^/]+)\/?$/);
  var colourEl=$('#detailColourLabel .colour-name')||$('#detailColourLabel');
@@ -287,13 +302,19 @@ function injectHeader(){
 }
 function injectCards(){
   $$('.card').forEach(function(card){
+    var soldOut=productSoldOut(card);
+    setClassIfChanged(card,'sh-soldout-card',soldOut);
+    $$('.colour-circle',card).forEach(function(circle){setClassIfChanged(circle,'stock-soldout',soldOut||!variantAvailable(parseVariants(card)[Number(circle.dataset.variant||0)]))});
     if($('.sh-card-add',card))return;
     if(!card.dataset.name&&!$('.model',card)&&!$('h3',card))return;
     $$('.ask-us.reserve-now',card).forEach(function(el){el.remove()});
     $$('.card-actions a.button',card).forEach(function(el){if(/reserve/i.test(el.textContent))el.remove()});
-    var b=document.createElement('button');b.className='sh-add-btn sh-card-add';b.textContent='Add to Cart';
+    if(soldOut&&!$('.sh-soldout-badge',card)){var badge=document.createElement('span');badge.className='sh-soldout-badge';badge.textContent='Sold out';badge.setAttribute('role','status');var photo=$('.watch-photo',card)||card;photo.appendChild(badge)}
+    var b=document.createElement('button');b.className='sh-add-btn sh-card-add';b.textContent=soldOut?'Sold out':'Add to Cart';if(soldOut){b.disabled=true;b.setAttribute('aria-disabled','true')}
     b.addEventListener('click',function(e){
       e.stopPropagation();e.preventDefault();
+      if(productSoldOut(card)){return}
+      if(!selectedVariantAvailable(card))return;
       if(needsSize(card)){card.click();setTimeout(injectDetail,60);return}
       if((cardType(card)==='clothing'||cardType(card)==='accessories')&&!parseVariants(card).length){location.href='/'+cardType(card)+'/'+cardSlug(card)+'/';return}
       callLive('addItem',[cardItem(card,'')]);
@@ -301,27 +322,47 @@ function injectCards(){
     var act=$('.card-actions',card);if(act)act.insertBefore(b,act.firstChild);else card.appendChild(b);
     if(act&&!$('.sh-reserve-dd',act)){
       $$('.card-actions button',act).forEach(function(old){if(/reserve\s*now/i.test(old.textContent))old.remove()});
-      var reserve=makeDropdown('Reserve Now',function(){if((cardType(card)==='clothing'||cardType(card)==='accessories')&&!parseVariants(card).length){location.href='/'+cardType(card)+'/'+cardSlug(card)+'/';return null}return reserveMsg(cardItem(card,''))},'sh-reserve-dd');
+      var reserve=soldOut?document.createElement('span'):makeDropdown('Reserve Now',function(){if(!selectedVariantAvailable(card))return null;if((cardType(card)==='clothing'||cardType(card)==='accessories')&&!parseVariants(card).length){location.href='/'+cardType(card)+'/'+cardSlug(card)+'/';return null}return reserveMsg(cardItem(card,''))},'sh-reserve-dd');
+      if(soldOut){reserve.className='sh-soldout-action';reserve.textContent='Sold out';reserve.setAttribute('role','status')}
       var details=$$('.card-actions [data-action="open-detail"]',act).slice(-1)[0];if(details)act.insertBefore(reserve,details);else act.appendChild(reserve);
     }
+    function syncCardButtons(){var unavailable=productSoldOut(card)||!selectedVariantAvailable(card),add=$('.sh-card-add',card),reserveButton=$('.sh-reserve-dd .sh-drop-btn',card);if(add&&!productSoldOut(card)){var addUnavailable=!selectedVariantAvailable(card);setDisabledIfChanged(add,addUnavailable);setAttrIfChanged(add,'aria-disabled',String(addUnavailable));setTextIfChanged(add,'Add to Cart')}if(reserveButton){setDisabledIfChanged(reserveButton,unavailable);setAttrIfChanged(reserveButton,'aria-disabled',String(unavailable));setTextIfChanged(reserveButton,unavailable?'Sold out':'Reserve Now')}}
+    syncCardButtons();
+    if(!card.__shStockObserver){card.__shStockObserver=new MutationObserver(syncCardButtons);card.__shStockObserver.observe(card,{attributes:true,attributeFilter:['data-selected-variant']})}
   });
 }
+function syncDetailAvailability(){
+  var view=$('#detailView');if(!view)return;
+  var card=window.__shCurrentCard,slug=view.dataset.slug||'';
+  if(!card||card.dataset.slug!==slug)card=$$('.card').filter(function(c){return c.dataset.slug===slug})[0]||null;
+  if(!card)return;
+  var label=$('#detailColourLabel',view),actions=$$('.sh-detail-add,.sh-reserve-dd .sh-drop-btn',view),full=productSoldOut(card),available=selectedVariantAvailable(card);
+  setClassIfChanged(view,'sh-detail-soldout',full);
+  $$('.colour-circle',view).forEach(function(circle){setClassIfChanged(circle,'stock-soldout',full||!variantAvailable(parseVariants(card)[Number(circle.dataset.variant||0)]))});
+  var note=$('.sh-detail-stock',view);
+  if(!note){note=document.createElement('p');note.className='sh-detail-stock';note.setAttribute('role','status');if(label)label.insertAdjacentElement('afterend',note);else view.appendChild(note)}
+  var message=full?'Sold out':(!available?'Sold out in this colour':'');setTextIfChanged(note,message);setHiddenIfChanged(note,!message);
+  actions.forEach(function(el){var blocked=full||!available;setDisabledIfChanged(el,blocked);setAttrIfChanged(el,'aria-disabled',String(blocked));if(el.classList.contains('sh-detail-add'))setTextIfChanged(el,full?'Sold out':'Add to Cart');else setTextIfChanged(el,blocked?'Sold out':'Reserve Now')});
+}
+document.addEventListener('sh:variant-change',syncDetailAvailability);
 function injectDetail(){
   var reserve=$('#detailReserve');
+  syncDetailAvailability();
   if(reserve&&!$('.sh-detail-add')){
     var b=document.createElement('button');b.className='sh-add-btn sh-detail-add';b.textContent='Add to Cart';
     b.addEventListener('click',function(){
       var item=detailItem();
-      if(!item){b.textContent='Select a size to Add to Cart';setTimeout(function(){b.textContent='Add to Cart'},1800);var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Add to Cart.';return}
+      if(!item){b.textContent='Select an available size';setTimeout(function(){b.textContent='Add to Cart'},1800);var pick=$('#detailPick');if(pick)pick.textContent='Please select an available size before adding this item.';return}
       callLive('addItem',[item]);
     });
     var dd=makeDropdown('Reserve Now',function(){
       var item=detailItem();
-      if(!item){var pick=$('#detailPick');if(pick)pick.textContent='Please select a size first, then Reserve Now.';return null}
+      if(!item){var pick=$('#detailPick');if(pick)pick.textContent='Please select an available size before reserving.';return null}
       return reserveMsg(item);
     },'sh-reserve-dd');
     reserve.parentNode.insertBefore(b,reserve);reserve.parentNode.insertBefore(dd,reserve);
     ['detailReserve','detailInsta','detailMsg','detailAsk'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
+    syncDetailAvailability();
   }
   /* watch product page: Add to Cart + one Reserve Now dropdown (old solid ask-us removed) */
   if(/^\/watches\/[^/]+\/$/.test(location.pathname)&&!$('.sh-watch-add')){

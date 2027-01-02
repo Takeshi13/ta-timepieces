@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clothing | Stilhaus</title><meta name="description" content="Brand-new European clothing, hoodies, tees and pants sourced in Europe for the Philippines. Reserve free for priority."><link rel="canonical" href="https://tastilhaus.pages.dev/clothing/"><meta property="og:type" content="website"><meta property="og:site_name" content="Stilhaus"><meta property="og:title" content="Clothing | Stilhaus"><meta property="og:description" content="Brand-new hoodies, tees and pants sourced in Europe."><meta property="og:url" content="https://tastilhaus.pages.dev/clothing/"><meta property="og:image" content="https://tastilhaus.pages.dev/og/generic.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="/favicon.ico?v=20261217a" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/assets/logo-clean.svg?v=20270102logo1"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217a"><link rel="stylesheet" href="/assets/fonts.css?v=20261226cart2"><link rel="stylesheet" href="/assets/cart.css?v=20270102cart1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clothing | Stilhaus</title><meta name="description" content="Brand-new European clothing, hoodies, tees and pants sourced in Europe for the Philippines. Reserve free for priority."><link rel="canonical" href="https://tastilhaus.pages.dev/clothing/"><meta property="og:type" content="website"><meta property="og:site_name" content="Stilhaus"><meta property="og:title" content="Clothing | Stilhaus"><meta property="og:description" content="Brand-new hoodies, tees and pants sourced in Europe."><meta property="og:url" content="https://tastilhaus.pages.dev/clothing/"><meta property="og:image" content="https://tastilhaus.pages.dev/og/generic.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="/favicon.ico?v=20261217a" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/assets/logo-clean.svg?v=20270102logo1"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217a"><link rel="stylesheet" href="/assets/fonts.css?v=20261226cart2"><link rel="stylesheet" href="/assets/cart.css?v=20270102cart2">
 
 
 <link rel="stylesheet" href="/assets/search.css?v=20261226cart2"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#6E1423"><link rel="preload" href="/assets/fonts/dm-sans-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/clothing-catalog.css?v=20261226cart2"></head><body>
@@ -368,7 +368,7 @@ resetDetailGallery(detailTarget)}
 function renderDetailVariant(resetSize=true){if(!currentCard)return;let variants=getVariants(currentCard);
 if(!variants.length){document.getElementById('detailColours').style.display='none';document.getElementById('detailSizeHeading').style.display='none';document.getElementById('detailSizes').style.display='none';document.getElementById('detailPick').textContent='Product options are unavailable. Please message us for help.';return}
 if(selectedVariant>=variants.length)selectedVariant=0;
-const v=variants[selectedVariant];if(!v)return;if(resetSize)selectedSize=null;else if(selectedSize&&((v.soldout||[]).includes(selectedSize)||(v.sizes&&v.sizes.length&&!v.sizes.includes(selectedSize))))selectedSize=null;
+const v=variants[selectedVariant];if(!v)return;if(resetSize)selectedSize=null;else if(selectedSize&&selectedSize!=='__none__'&&((v.soldout||[]).some(z=>String(z).trim().toLowerCase()===String(selectedSize).trim().toLowerCase())||(v.sizes&&v.sizes.length&&!v.sizes.some(z=>String(z).trim().toLowerCase()===String(selectedSize).trim().toLowerCase()))))selectedSize=null;
 document.getElementById('detailSpec').textContent=v.spec;
 document.getElementById('detailColourLabel').innerHTML='Colour: <span class="colour-name" style="color:#241611">'+v.name+'</span>';
 const dc=document.getElementById('detailColours');
@@ -377,19 +377,19 @@ dc.innerHTML=variants.map((x,i)=>
 '<button type="button" class="colour-circle'+(i===selectedVariant?' sel':'')+'" title="'+x.name+'" aria-label="Colour '+x.name+'" aria-pressed="'+(i===selectedVariant)+'" style="background:'+x.hex+';width:34px;height:34px;border-radius:50%;border:2px solid #c9b896;display:inline-block;flex:none;cursor:pointer;padding:0;position:relative;z-index:21;pointer-events:auto;touch-action:manipulation" data-action="pick-detail-colour" data-variant="'+i+'"></button>').join('');
 const mode=v.sizeMode||'select';const sizes=v.sizes||[];const soldout=v.soldout||[];
 const head=document.getElementById('detailSizeHeading');
-if(mode==='one'){selectedSize=sizes[0]||'ONE SIZE';if(head){head.style.display='';head.innerHTML='<b>Size</b>'}document.getElementById('detailSizes').style.display='';
-document.getElementById('detailSizes').innerHTML='<button class="sizebtn sel" type="button" aria-pressed="true">'+selectedSize+'</button>';
-document.getElementById('detailPick').textContent='Selected: '+v.name+', size '+selectedSize+'. Your WhatsApp and Viber messages will include colour and size.'}
+if(mode==='one'){selectedSize=sizes[0]||'ONE SIZE';const oneSold=(soldout||[]).some(z=>String(z).trim().toLowerCase()===String(selectedSize).trim().toLowerCase());if(oneSold)selectedSize='';if(head){head.style.display='';head.innerHTML='<b>Size</b>'}document.getElementById('detailSizes').style.display='';
+document.getElementById('detailSizes').innerHTML=oneSold?'<button class="sizebtn" type="button" disabled aria-disabled="true" title="Sold out">'+(sizes[0]||'One size')+' (sold out)</button>':'<button class="sizebtn sel" type="button" aria-pressed="true">'+selectedSize+'</button>';
+document.getElementById('detailPick').textContent=oneSold?v.name+' is currently sold out. Message us and we will tell you if it comes back.':'Selected: '+v.name+', size '+selectedSize+'. Your WhatsApp and Viber messages will include colour and size.'}
 else if(mode==='none'){selectedSize='__none__';if(head)head.style.display='none';document.getElementById('detailSizes').style.display='none';
 document.getElementById('detailPick').textContent='Colour: '+v.name+'. Reserve and Ask are ready.'}
 else{if(head){head.style.display='';head.innerHTML='<b>Select size</b>'}document.getElementById('detailSizes').style.display='';
-document.getElementById('detailSizes').innerHTML=sizes.map(z=>soldout.includes(z)?
+document.getElementById('detailSizes').innerHTML=sizes.map(z=>soldout.some(q=>String(q).trim().toLowerCase()===String(z).trim().toLowerCase())?
 '<button class="sizebtn" type="button" disabled aria-disabled="true" title="Sold out">'+z+'</button>':
 '<button class="sizebtn'+(selectedSize===z?' sel':'')+'" type="button" data-action="pick-size" data-size="'+z+'">'+z+'</button>').join('');
 document.getElementById('detailPick').textContent=selectedSize?
 'Selected: '+v.name+', size '+selectedSize+'. Your WhatsApp and Viber messages will include colour and size.':
 'Please select a size first. Reserve and Ask unlock after you pick a size.'}
-updateCardColourUI(currentCard,selectedVariant);updateDetailLinks()}
+updateCardColourUI(currentCard,selectedVariant);updateDetailLinks();document.dispatchEvent(new Event('sh:variant-change'))}
 function pickDetailColour(vi,event){if(event){event.preventDefault();event.stopPropagation()}if(!currentCard)return false;
 selectedVariant=vi;renderDetailVariant(false);
 const track=document.getElementById('detailTrack');const target=variantFrontIndex(currentCard,vi);
@@ -488,6 +488,6 @@ function autoOpen(){
       applyFilters();if(st.scrollY)setTimeout(()=>window.scrollTo(0,st.scrollY),50);
       sessionStorage.removeItem('stilhaus-list-state')}}catch(e){}}
 document.addEventListener('DOMContentLoaded',autoOpen);
-autoOpen();</script><script src="/assets/cart.js?v=20270102cart1" defer></script><script src="/assets/search.js?v=20270101search1" defer></script><script defer src="/assets/pwa.js?v=20261226cart2"></script><link rel="stylesheet" href="/assets/catalog-tools.css?v=20270101catalog1"><link rel="stylesheet" href="/assets/luxury-redesign.css?v=20261227lux2">
+autoOpen();</script><script src="/assets/cart.js?v=20270102cart2" defer></script><script src="/assets/search.js?v=20270101search1" defer></script><script defer src="/assets/pwa.js?v=20261226cart2"></script><link rel="stylesheet" href="/assets/catalog-tools.css?v=20270101catalog1"><link rel="stylesheet" href="/assets/luxury-redesign.css?v=20261227lux2">
 <link rel="stylesheet" href="/assets/arch-background.css?v=20261227arch6">
-<script defer src="/assets/arch-background.js?v=20261227arch6"></script><script defer src="/assets/catalog-tools.js?v=20270101catalog1"></script><script defer src="/assets/luxury-redesign.js?v=20270101search1"></script></body></html>
+<script defer src="/assets/arch-background.js?v=20261227arch6"></script><script defer src="/assets/catalog-tools.js?v=20270102catalog2"></script><script defer src="/assets/luxury-redesign.js?v=20270101search1"></script></body></html>

@@ -6,6 +6,16 @@
 .sh-add-btn:hover{background:#57101c}
 .sh-add-btn[disabled]{opacity:.45;cursor:not-allowed}
 .sh-card-add{width:calc(100% - 24px);margin:0 12px 14px}
+.sh-soldout-badge{position:absolute;z-index:24;top:12px;left:12px;display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;background:#6E1423;color:#FFFDF7;font-size:12px;font-weight:700;line-height:1.1;letter-spacing:.02em;box-shadow:0 2px 8px #24161130;pointer-events:none}
+.sh-soldout-action{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:999px;background:#efe6d4;color:#6E1423;font-size:13px;font-weight:700;box-sizing:border-box}
+.sh-soldout-card .watch-photo{filter:grayscale(1);opacity:.45}
+.sh-soldout-card .card-body>*{opacity:.45}
+.sh-soldout-card .colour-circle,.stock-soldout{filter:grayscale(1);opacity:.45!important}
+.sh-soldout-card .sh-soldout-badge{opacity:1!important;filter:none}
+.sh-detail-soldout .colour-circle{filter:grayscale(1);opacity:.45!important}
+.sh-mobile-actions button:disabled{opacity:.55;cursor:not-allowed}
+.sh-detail-stock{margin:8px 0;color:#6E1423;font-weight:750}
+.sh-detail-stock[hidden]{display:none}
 .sh-cart-overlay{position:fixed;inset:0;background:rgba(36,22,17,.45);z-index:900;opacity:0;pointer-events:none;transition:opacity .25s}
 .sh-cart-overlay.open{opacity:1;pointer-events:auto}
 .sh-cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:#FFF8EC;color:#241611;z-index:901;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(36,22,17,.25);font-family:inherit}
