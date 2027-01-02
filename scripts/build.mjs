@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20270102cart3',cssVersion='20270102cart4',check=args.includes('--check');
+const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20270102cart5',cssVersion='20270102cart4',check=args.includes('--check');
 if(!jsVersion||!/^[-\w.]+$/.test(jsVersion))throw new Error('Use --version with a simple cache tag');
 const readJson=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data={watches:readJson('data/watches.json'),clothing:readJson('data/clothing.json'),accessories:readJson('data/accessories.json'),site:readJson('data/site.json')};
@@ -47,6 +47,8 @@ add('sitemap.xml',()=>sitemap);
 // Cart assets get a dedicated cache tag; other reviewed image and script URLs retain their own tags.
 const candidates=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(['.git','node_modules','.tmp-work'].includes(e.name))continue;const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else if(/\.(?:html|js|json)$/.test(f)&&!f.startsWith('scripts/'))candidates.push(f)}}walk('.');
 const heldLegalPaths=new Set(['terms/index.html','privacy/index.html','impressum/index.html','faq/index.html']);
-for(const file of candidates)if(!heldLegalPaths.has(file))add(file,s=>s.replace(/((?:src|href)="[^"]*\/cart\.(css|js))(?:\?v=[^"\s]*)?"/g,(_,asset,ext)=>`${asset}?v=${ext==='js'?jsVersion:cssVersion}"`));
+for(const file of candidates)add(file,s=>heldLegalPaths.has(file)
+  ?s.replace(/((?:src|href)="[^"]*\/cart\.js)(?:\?v=[^"\s]*)?"/g,`$1?v=${jsVersion}"`)
+  :s.replace(/((?:src|href)="[^"]*\/cart\.(css|js))(?:\?v=[^"\s]*)?"/g,(_,asset,ext)=>`${asset}?v=${ext==='js'?jsVersion:cssVersion}"`));
 for(const file of candidates.filter(file=>file.endsWith('.html')))add(file,s=>{let html=s.replace(/\s*<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'][^"']*\/assets\/arch-background\.css(?:\?[^"']*)?["'])[^>]*>/gi,'').replace(/\s*<script\b(?=[^>]*\bsrc=["'][^"']*\/assets\/arch-background\.js(?:\?[^"']*)?["'])[^>]*>\s*<\/script>/gi,'');const tag='<link rel="stylesheet" href="/assets/arch-background.css?v=20261227arch6">\n<script defer src="/assets/arch-background.js?v=20261227arch6"></script>';const links=[...html.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>/gi)];if(links.length){const last=links.at(-1),end=last.index+last[0].length;html=html.slice(0,end)+'\n'+tag+html.slice(end)}else html=html.replace(/<\/head>/i,`${tag}</head>`);return html});
 if(check){if(changes.size){console.error(`DRIFT: ${changes.size} generated file(s)`);for(const [f,v] of changes)console.error(` - ${f} (${crypto.createHash('sha256').update(v.before).digest('hex').slice(0,8)} → ${crypto.createHash('sha256').update(v.after).digest('hex').slice(0,8)})`);process.exitCode=1}else console.log(`PASS: no drift; watches ${data.watches.length}, clothing ${data.clothing.length}, accessories ${data.accessories.length}; cart.js ${jsVersion}, cart.css ${cssVersion}.`)}else{for(const [file,x] of changes)fs.writeFileSync(file,x.after);console.log(`Synced ${changes.size} generated files; watches ${data.watches.length}, clothing ${data.clothing.length}, accessories ${data.accessories.length}; cart.js ${jsVersion}, cart.css ${cssVersion}.`)}
