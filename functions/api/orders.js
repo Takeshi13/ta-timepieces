@@ -9,11 +9,11 @@ async function insertOrder(env, values, emailChannel) {
   const withContactApp = `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at,contact_app) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'New cart request',?,?,?)`;
   const base = `INSERT INTO orders (order_id,cart_session_hash,customer_name,phone,city,channel,notes,items_json,subtotal_php,subtotal_eur_cents,deposit_due_php,remainder_php,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'New cart request',?,?)`;
   const bind = (sql, ch, notes, app) => {
-    const params = [values.id, values.hash, values.name, values.contact, '', ch, notes, values.items, values.php, values.eur, values.depositDuePhp, values.remainderPhp, values.now, values.now];
+    const params = [values.id, values.hash, values.name, values.contact, values.city, ch, notes, values.items, values.php, values.eur, values.depositDuePhp, values.remainderPhp, values.now, values.now];
     if (app !== undefined) params.push(app);
     return env.DB.prepare(sql).bind(...params).run();
   };
-  let notes = emailChannel ? 'Contact app: Email' : '';
+  let notes = (emailChannel ? 'Contact app: Email' : '') + (values.message ? (emailChannel ? ' | ' : '') + 'Message: ' + values.message : '');
   try { await bind(withContactApp, values.channel, notes, values.channel); return; }
   catch (e) {
     // Older production schemas may not yet have contact_app or may reject email in channel CHECK.
@@ -21,7 +21,7 @@ async function insertOrder(env, values, emailChannel) {
     catch (e2) {
       try { await bind(base, emailChannel ? 'copy' : values.channel, notes); return; }
       catch (e3) {
-        if (emailChannel) { await bind(base, 'copy', 'Contact app: Email'); return; }
+        if (emailChannel) { await bind(base, 'copy', notes); return; }
         throw e3;
       }
     }
@@ -83,6 +83,9 @@ export async function onRequestPost({ request, env }) {
 
   const channel = String(body.channel || '').trim(), contact = String(body.contact || '').trim();
   if (!name || name.length > 120) return json({ error: 'name is required (maximum 120 characters)' }, 400);
+  const city = String(body.city || '').trim(), message = String(body.message || '').trim();
+  if (!city || city.length > 120) return json({ error: 'city is required (maximum 120 characters)' }, 400);
+  if (!message || message.length > 1000) return json({ error: 'message is required (maximum 1000 characters)' }, 400);
   if (!['whatsapp','messenger','instagram','viber','email'].includes(channel)) return json({ error: 'invalid contact app' }, 400);
   if (!contact || contact.length > 120) return json({ error: 'contact is required (maximum 120 characters)' }, 400);
   if (channel === 'email' && !EMAIL_RE.test(contact)) return json({ error: 'valid email required' }, 400);
@@ -95,12 +98,12 @@ export async function onRequestPost({ request, env }) {
     number = Number(row?.assigned);
   } catch (_) { return json({ error: 'cart numbering unavailable' }, 503); }
   const cartNumber = cartLabel(number), autoReply = confirmation(name.slice(0,120), cartNumber);
-  const values = { id: cartNumber, hash, name: name.slice(0,120), contact: contact.slice(0,120), channel, items: JSON.stringify(v.items), php: v.subtotalPhp, eur: Math.round(v.subtotalEur*100), depositDuePhp: v.depositDuePhp, remainderPhp: v.remainderPhp, now };
+  const values = { id: cartNumber, hash, name: name.slice(0,120), contact: contact.slice(0,120), channel, city: city.slice(0,120), message: message.slice(0,1000), items: JSON.stringify(v.items), php: v.subtotalPhp, eur: Math.round(v.subtotalEur*100), depositDuePhp: v.depositDuePhp, remainderPhp: v.remainderPhp, now };
   try { await insertOrder(env, values, channel === 'email'); }
   catch (_) { return json({ error: 'cart could not be saved' }, 500); }
   try { await env.DB.prepare("UPDATE carts SET status='converted',converted_order_id=? WHERE session_hash=?").bind(cartNumber, hash).run(); } catch (_) {}
   const subject = cartNumber + ' received';
-  await notifyNewRequest(env, { requestId: cartNumber, cartNumber, channel, contactApp: channel, contact, customerName: name.slice(0,120), ...(channel === 'email' ? { customerEmail: contact } : {}), customerConfirmationSubject: subject, customerConfirmationBody: autoReply, sendCustomerConfirmation: channel === 'email', subtotalPhp: v.subtotalPhp, items: v.items });
+  await notifyNewRequest(env, { requestId: cartNumber, cartNumber, channel, contactApp: channel, contact, city: city.slice(0,120), message: message.slice(0,1000), customerName: name.slice(0,120), ...(channel === 'email' ? { customerEmail: contact } : {}), customerConfirmationSubject: subject, customerConfirmationBody: autoReply, sendCustomerConfirmation: channel === 'email', subtotalPhp: v.subtotalPhp, items: v.items });
   const provider = channel === 'email' ? await sendCustomerEmail(env, contact, subject, autoReply, cartNumber, name.slice(0,120)) : null;
   return json({ ok: true, cartNumber, requestId: cartNumber, channel, customerEmailSent: !!provider, customerEmailProvider: provider, subtotalPhp: v.subtotalPhp, subtotalEur: v.subtotalEur, depositDuePhp: v.depositDuePhp, depositDueEur: v.depositDueEur, remainderPhp: v.remainderPhp, remainderEur: v.remainderEur, watchDepositPhp: v.watchDepositPhp, watchDepositEur: v.watchDepositEur, fullPaymentPhp: v.fullPaymentPhp, fullPaymentEur: v.fullPaymentEur });
 }

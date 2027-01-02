@@ -54,7 +54,7 @@ export function validateItems(raw) {
     const pricePhp = variant.pricePhp ?? product.pricePhp;
     const priceEur = variant.priceEur ?? product.priceEur;
     const linePhp = pricePhp * qty, lineEur = priceEur * qty;
-    const depositRate = product.type === 'watches' ? (pricePhp >= 100000 ? 0.5 : 0.3) : 1;
+    const depositRate = product.type === 'watches' ? (pricePhp > 100000 ? 0.5 : 0.3) : 1;
     const depositPhp = product.type === 'watches' ? Math.round(linePhp * depositRate) : linePhp;
     const depositEur = Math.round(lineEur * depositRate * 100) / 100;
     items.push({ slug: product.slug, type: product.type, name: String(product.name || '').replace(/\s*[·|–-]\s*Stilhaus\s*$/i, '').trim(), colour, size, qty, pricePhp, priceEur, depositRate, depositPhp, depositEur });

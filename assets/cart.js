@@ -109,6 +109,8 @@ function buildUI(){
   '<div class="sh-contact-options" role="group" aria-label="Choose a contact app">'+[['whatsapp','WhatsApp'],['messenger','Messenger'],['instagram','Instagram'],['viber','Viber'],['email','Email']].map(function(c){return '<button type="button" class="sh-channel-choice" data-channel="'+c[0]+'" aria-pressed="false">'+c[1]+'</button>'}).join('')+'</div>'+
   '<label for="sh-name">Your name</label><input id="sh-name" name="name" autocomplete="name" maxlength="120" required>'+
   '<label class="sh-contact-label" for="sh-contact">Phone number</label><input id="sh-contact" name="contact" type="tel" autocomplete="tel" maxlength="120" required>'+
+  '<label for="sh-city">City</label><input id="sh-city" name="city" autocomplete="address-level2" maxlength="120" required>'+
+  '<label for="sh-message">Message</label><textarea id="sh-message" name="message" maxlength="1000" placeholder="Tell us anything we should know (delivery area, questions...)" required></textarea>'+
   '<input type="text" name="hp_field_9x" tabindex="-1" autocomplete="off" aria-hidden="true" class="sh-honeypot">'+
   '<p class="sh-cart-note">This is a talk-first request. No payment is taken here.</p>'+
   '<p class="sh-cart-note sh-form-error" aria-live="polite"></p>'+
@@ -119,7 +121,7 @@ function buildUI(){
   $('.sh-close-co',checkoutBox).addEventListener('click',function(){checkoutBox.classList.remove('open');updateScrollLock()});
   $('.sh-send',checkoutBox).addEventListener('click',submitRequest);
   $$('.sh-channel-choice',checkoutBox).forEach(function(b){b.addEventListener('click',function(){selectChannel(b.dataset.channel)})});
-  $$('input',checkoutBox).forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid')})});
+  $$('input,textarea',checkoutBox).forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid')})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();checkoutBox.classList.remove('open');updateScrollLock()}});
 }
 function showAdded(item){
@@ -147,10 +149,10 @@ function renderDrawer(){
     '<button class="sh-remove" data-r="'+idx+'">Remove</button></div></div>';
   }).join('');
   $('.sh-sub-val',drawer).textContent=cur==='EUR'?eur(sub.eur):php(sub.php);
-  var watches=cart.filter(function(i){return i.type==='watches'}).reduce(function(a,i){var rate=Number(i.pricePhp)>=100000?.5:.3;return{php:a.php+Math.round(i.pricePhp*i.qty*rate),eur:a.eur+Math.round(i.priceEur*i.qty*rate*100)/100}},{php:0,eur:0});
+  var watches=cart.filter(function(i){return i.type==='watches'}).reduce(function(a,i){var rate=Number(i.pricePhp)>100000?.5:.3;return{php:a.php+Math.round(i.pricePhp*i.qty*rate),eur:a.eur+Math.round(i.priceEur*i.qty*rate*100)/100}},{php:0,eur:0});
   var full=cart.filter(function(i){return i.type!=='watches'}).reduce(function(a,i){return{php:a.php+i.pricePhp*i.qty,eur:a.eur+i.priceEur*i.qty}},{php:0,eur:0});
   var due={php:watches.php+full.php,eur:Math.round((watches.eur+full.eur)*100)/100},rem={php:sub.php-due.php,eur:Math.round((sub.eur-due.eur)*100)/100};
-  var bd=$('.sh-payment-breakdown',drawer);if(bd){bd.hidden=!cart.length;bd.innerHTML=(watches.php||watches.eur?'<div><span>Watch deposit (30% under ₱100k / 50% at ₱100k+)</span><strong>'+(cur==='EUR'?eur(watches.eur):php(watches.php))+'</strong></div>':'')+(full.php||full.eur?'<div><span>Clothing &amp; accessories (full payment upfront)</span><strong>'+(cur==='EUR'?eur(full.eur):php(full.php))+'</strong></div>':'')+'<div class="sh-breakdown-total"><span>Due upfront after confirmation</span><strong>'+(cur==='EUR'?eur(due.eur):php(due.php))+'</strong></div>'+(rem.php||rem.eur?'<div><span>Remaining watch balance upon delivery</span><strong>'+(cur==='EUR'?eur(rem.eur):php(rem.php))+'</strong></div>':'')+'</div>'}
+  var bd=$('.sh-payment-breakdown',drawer);if(bd){bd.hidden=!cart.length;bd.innerHTML=(watches.php||watches.eur?'<div><span>Watch deposit (30% up to ₱100,000 / 50% over ₱100,000)</span><strong>'+(cur==='EUR'?eur(watches.eur):php(watches.php))+'</strong></div>':'')+(full.php||full.eur?'<div><span>Clothing &amp; accessories (full payment upfront)</span><strong>'+(cur==='EUR'?eur(full.eur):php(full.php))+'</strong></div>':'')+'<div class="sh-breakdown-total"><span>Due upfront after confirmation</span><strong>'+(cur==='EUR'?eur(due.eur):php(due.php))+'</strong></div>'+(rem.php||rem.eur?'<div><span>Remaining watch balance before shipping</span><strong>'+(cur==='EUR'?eur(rem.eur):php(rem.php))+'</strong></div>':'')+'</div>'}
   $('.sh-cart-talk',drawer).disabled=!cart.length;
   $$('[data-q]',wrap).forEach(function(b){b.addEventListener('click',function(){var fresh=loadCart();if(JSON.stringify(fresh)!==renderedCartSnapshot){cart=fresh;renderDrawer();return}cart=fresh;var i=Number(b.dataset.i);if(!cart[i]){renderDrawer();return}cart[i].qty+=Number(b.dataset.q);if(cart[i].qty<1)cart.splice(i,1);if(cart[i]&&cart[i].qty>10)cart[i].qty=10;saveCart(cart);renderDrawer()})});
   $$('[data-r]',wrap).forEach(function(b){b.addEventListener('click',function(){var fresh=loadCart();if(JSON.stringify(fresh)!==renderedCartSnapshot){cart=fresh;renderDrawer();return}cart=fresh;var i=Number(b.dataset.r);if(!cart[i]){renderDrawer();return}cart.splice(i,1);saveCart(cart);renderDrawer()})});
@@ -187,15 +189,15 @@ function submitRequest(){
   var sendBtn=$('.sh-send',checkoutBox),popup=null,ch=checkoutBox.dataset.channel;
   var f=function(n){return checkoutBox.querySelector('[name="'+n+'"]').value.trim()};
   var errEl=$('.sh-form-error',checkoutBox),missing=[];
-  if(!ch)missing.push('a contact app');if(!f('name'))missing.push('your name');if(!f('contact'))missing.push($('.sh-contact-label',checkoutBox).textContent.toLowerCase());
-  ['name','contact'].forEach(function(n){$('[name="'+n+'"]',checkoutBox).removeAttribute('aria-invalid')});
-  if(missing.length){if(popup)popup.close();var fieldsMissing=missing.filter(function(x){return x!=='a contact app'});errEl.textContent=!ch?(fieldsMissing.length?'Please choose a contact app and enter '+fieldsMissing.join(' and ')+'.':'Please choose a contact app.'):'Please enter '+fieldsMissing.join(' and ')+'.';if(!f('name'))$('[name="name"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('contact'))$('[name="contact"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('name'))$('[name="name"]',checkoutBox).focus();else if(!f('contact'))$('[name="contact"]',checkoutBox).focus();else if(!ch)$$('.sh-channel-choice',checkoutBox)[0].focus();return}
+  if(!ch)missing.push('a contact app');if(!f('name'))missing.push('your name');if(!f('contact'))missing.push($('.sh-contact-label',checkoutBox).textContent.toLowerCase());if(!f('city'))missing.push('your city');if(!f('message'))missing.push('a message');
+  ['name','contact','city','message'].forEach(function(n){$('[name="'+n+'"]',checkoutBox).removeAttribute('aria-invalid')});
+  if(missing.length){if(popup)popup.close();var fieldsMissing=missing.filter(function(x){return x!=='a contact app'});errEl.textContent=!ch?(fieldsMissing.length?'Please choose a contact app and enter '+fieldsMissing.join(' and ')+'.':'Please choose a contact app.'):'Please enter '+fieldsMissing.join(' and ')+'.';if(!f('name'))$('[name="name"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('contact'))$('[name="contact"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('city'))$('[name="city"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('message'))$('[name="message"]',checkoutBox).setAttribute('aria-invalid','true');if(!f('name'))$('[name="name"]',checkoutBox).focus();else if(!f('contact'))$('[name="contact"]',checkoutBox).focus();else if(!f('city'))$('[name="city"]',checkoutBox).focus();else if(!f('message'))$('[name="message"]',checkoutBox).focus();else if(!ch)$$('.sh-channel-choice',checkoutBox)[0].focus();return}
   if(ch==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f('contact'))){errEl.textContent='Enter a valid email address.';$('[name="contact"]',checkoutBox).setAttribute('aria-invalid','true');return}
   var sizeless=cart.filter(function(i){return (i.type==='clothing'||i.type==='accessories')&&!i.size});
   if(sizeless.length){if(popup)popup.close();errEl.textContent='Size needed for '+sizeless.map(function(i){return i.name}).join(', ')+'. Remove it from the cart and add it again with a size selected.';return}
   errEl.textContent='';
   if(!turnstileToken){renderTurnstile();turnstileStatus('Please complete verification first, then tap Send Cart again.');if(popup)popup.close();return}
-  var req={sessionId:sessionId(),turnstileToken:turnstileToken,name:f('name'),contact:f('contact'),channel:ch,website:'',items:cart.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}})};
+  var req={sessionId:sessionId(),turnstileToken:turnstileToken,name:f('name'),contact:f('contact'),city:f('city'),message:f('message'),channel:ch,website:'',items:cart.map(function(i){return{slug:i.slug,type:i.type,colour:i.colour||'',size:i.size||'',qty:i.qty}})};
   if(ch&&ch!=='email'&&ch!=='viber')popup=window.open('about:blank','_blank');
   sendBtn.disabled=true;
   fetch('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(req)})
@@ -250,7 +252,7 @@ function makeDropdown(label,msgFn,cls,channels){
  wrap.appendChild(btn);wrap.appendChild(menu);return wrap;
 }
 function reserveMsg(item){
- var pay=item.type==='watches'?((item.pricePhp>=100000?'50':'30')+'% deposit '+php(Math.round(item.pricePhp*(item.pricePhp>=100000?0.5:0.3)))):'full payment upfront';
+ var pay=item.type==='watches'?((item.pricePhp>100000?'50':'30')+'% deposit '+php(Math.round(item.pricePhp*(item.pricePhp>100000?0.5:0.3)))):'full payment upfront';
  return 'Hi StilHaus, I want to reserve the '+item.name+([item.colour,item.size].filter(Boolean).length?' ('+[item.colour,item.size].filter(Boolean).join(', ')+')':'')+'. Price '+php(item.pricePhp)+', '+pay+'. '+item.url+' Please confirm availability.';
 }
 function detailItem(){

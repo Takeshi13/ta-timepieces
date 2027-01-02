@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20270101cart1',cssVersion='20270101cart1',check=args.includes('--check');
+const args=process.argv.slice(2),vi=args.indexOf('--version'),jsVersion=vi>=0?args[vi+1]:'20270102cart1',cssVersion='20270102cart1',check=args.includes('--check');
 if(!jsVersion||!/^[-\w.]+$/.test(jsVersion))throw new Error('Use --version with a simple cache tag');
 const readJson=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const data={watches:readJson('data/watches.json'),clothing:readJson('data/clothing.json'),accessories:readJson('data/accessories.json'),site:readJson('data/site.json')};
@@ -22,7 +22,7 @@ const syncSeo=(s,r)=>s.replace(/<title>[^<]*<\/title>/,`<title>${r.seoTitle}</ti
 for(const category of ['clothing','accessories'])for(const r of data[category]){const slug=r['data-slug'],file=`${category}/${slug}/index.html`;if(!fs.existsSync(file))throw Error(`Missing ${category} detail ${file}`);const url=`https://tastilhaus.pages.dev/${category}/${slug}/`;add(file,s=>syncSeo(s,r).replace(/(<meta property="og:url" content=")[^"]*(">)/,`$1${url}$2`).replace(/(<link rel="canonical" href=")[^"]*(">)/,`$1${url}$2`))}
 // Keep legal/navigation links available in the raw detail response without
 // changing the loading paragraph or showing a second footer after the loader runs.
-const fallbackFooter='<footer class="footer"><div class="wrap"><img class="footer-logo" src="/assets/logo-clean.svg?v=20261217a" alt="TA Stilhaus, European Accessories" decoding="async"><span>TA Stilhaus, brand-new watches, clothing and accessories from Europe, reserve free for priority.</span><span class="footer-links"><a href="/faq/">FAQ</a><a href="/reserve/">Reserve</a><a href="/terms/">Terms and Conditions</a><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy Policy</a></span></div></footer>';
+const fallbackFooter='<footer class="footer"><div class="wrap"><img class="footer-logo" src="/assets/logo-clean.svg?v=20270102logo1" alt="TA Stilhaus, Watches, Clothing and Accessories" decoding="async"><span>TA Stilhaus, brand-new watches, clothing and accessories from Europe, reserve free for priority.</span><span class="footer-links"><a href="/faq/">FAQ</a><a href="/reserve/">Reserve</a><a href="/terms/">Terms and Conditions</a><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy Policy</a></span></div></footer>';
 const fallbackMarker='<!-- stilhaus-generated-detail-fallback -->';
 const fallbackStyles='<style>.footer{box-sizing:border-box;width:100vw;margin-left:calc(50% - 50vw);padding:22px 18px 32px;background:#4A0E18;color:#FAF5EC;font:13px/1.5 Arial,sans-serif}.footer .wrap{width:100%;max-width:none;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-logo{display:block;width:140px;height:auto}.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>';
 const fallbackBlock=`<noscript data-stilhaus-detail-fallback>${fallbackMarker}${fallbackStyles}${fallbackFooter}</noscript>`;
