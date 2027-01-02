@@ -117,8 +117,28 @@ export async function notifyNewRequest(env, req) {
           customerConfirmationSubject: req.customerConfirmationSubject,
           customerConfirmationBody: req.customerConfirmationBody,
           sendCustomerConfirmation: req.sendCustomerConfirmation === true,
+          customerReplyText: req.customerReplyText,
+          readyToSendReplyBlock: req.readyToSendReplyBlock,
         } : {}),
       }),
     });
   } catch (_) { /* order already saved, notification is best-effort */ }
 }
+
+export function customerReply(o) {
+  // Takeshi's approved copy-paste reply (Jan 2 Sync Chat, 17:38 CET). Never sent to customers automatically.
+  const fmt = n => Number(n || 0).toLocaleString('en-US');
+  const items = Array.isArray(o.items) ? o.items : [];
+  const hasWatch = items.some(i => i && i.type === 'watches');
+  const lines = items.map(i => {
+    const qty = Math.max(1, Number(i.qty) || 1);
+    const opts = [i.size, i.colour].map(x => String(x || '').trim()).filter(Boolean).join(' / ');
+    return '- ' + String(i.name || '') + (opts ? ' - ' + opts : '') + (qty > 1 ? ' x' + qty : '') + ' - PHP ' + fmt(Number(i.pricePhp || 0) * qty);
+  });
+  const city = String(o.city || '').trim() || 'your city';
+  const out = ['Hi ' + String(o.name || '').trim() + ', thanks for reaching out to TA Stilhaus! We received your request (' + o.ref + '):', '', ...lines, 'Items subtotal: PHP ' + fmt(o.subtotalPhp), '', 'How payment works for this order:', '- Amount due to confirm: PHP ' + fmt(o.depositDuePhp)];
+  if (hasWatch) out.push('- Remaining watch balance (before shipping from Germany): PHP ' + fmt(o.remainderPhp));
+  out.push('- Shipping to ' + city + " and PH import charges are separate - we'll quote and confirm those with you before you pay anything.", '', 'We accept PH bank transfer, SEPA EUR bank transfer, or Wise (quotes stay locked for 24-48 hours once sent).', '', "Checking live European stock for your items now - I'll send the full shipping quote and payment details once confirmed!");
+  return out.join('\n');
+}
+export const READY_REPLY_HEADING = '--- Ready-to-send customer reply ---';

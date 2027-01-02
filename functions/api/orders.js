@@ -1,4 +1,4 @@
-import { json, sha256, validateItems, rateLimit, verifyTurnstile, notifyNewRequest } from '../_lib.js';
+import { json, sha256, validateItems, rateLimit, verifyTurnstile, notifyNewRequest, customerReply, READY_REPLY_HEADING } from '../_lib.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function cartLabel(n) { return 'Cart #' + String(n).padStart(4, '0'); }
@@ -103,7 +103,8 @@ export async function onRequestPost({ request, env }) {
   catch (_) { return json({ error: 'cart could not be saved' }, 500); }
   try { await env.DB.prepare("UPDATE carts SET status='converted',converted_order_id=? WHERE session_hash=?").bind(cartNumber, hash).run(); } catch (_) {}
   const subject = cartNumber + ' received';
-  await notifyNewRequest(env, { requestId: cartNumber, cartNumber, channel, contactApp: channel, contact, city: city.slice(0,120), message: message.slice(0,1000), customerName: name.slice(0,120), ...(channel === 'email' ? { customerEmail: contact } : {}), customerConfirmationSubject: subject, customerConfirmationBody: autoReply, sendCustomerConfirmation: channel === 'email', subtotalPhp: v.subtotalPhp, items: v.items });
+  const replyText = customerReply({ name: name.slice(0,120), ref: cartNumber, city: city.slice(0,120), items: v.items, subtotalPhp: v.subtotalPhp, depositDuePhp: v.depositDuePhp, remainderPhp: v.remainderPhp });
+  await notifyNewRequest(env, { requestId: cartNumber, cartNumber, channel, contactApp: channel, contact, city: city.slice(0,120), message: message.slice(0,1000), customerName: name.slice(0,120), ...(channel === 'email' ? { customerEmail: contact } : {}), customerConfirmationSubject: subject, customerConfirmationBody: autoReply, sendCustomerConfirmation: channel === 'email', customerReplyText: replyText, readyToSendReplyBlock: READY_REPLY_HEADING + '\n' + replyText, subtotalPhp: v.subtotalPhp, items: v.items });
   const provider = channel === 'email' ? await sendCustomerEmail(env, contact, subject, autoReply, cartNumber, name.slice(0,120)) : null;
   return json({ ok: true, cartNumber, requestId: cartNumber, channel, customerEmailSent: !!provider, customerEmailProvider: provider, subtotalPhp: v.subtotalPhp, subtotalEur: v.subtotalEur, depositDuePhp: v.depositDuePhp, depositDueEur: v.depositDueEur, remainderPhp: v.remainderPhp, remainderEur: v.remainderEur, watchDepositPhp: v.watchDepositPhp, watchDepositEur: v.watchDepositEur, fullPaymentPhp: v.fullPaymentPhp, fullPaymentEur: v.fullPaymentEur });
 }
